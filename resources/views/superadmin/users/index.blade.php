@@ -14,10 +14,10 @@
     </div>
 
     <x-ui.card class="mb-6" title="Filter users" icon="fa-filter">
-        <form method="GET" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5 xl:items-end">
+        <form method="GET" data-auto-filter class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-6 xl:items-end">
             <div class="xl:col-span-2">
                 <label for="search" class="field-label">Search</label>
-                <input id="search" type="text" name="search" value="{{ request('search') }}" placeholder="Name or email" class="field-input">
+                <input id="search" type="search" name="search" value="{{ request('search') }}" placeholder="Name or email" class="field-input" autocomplete="off">
             </div>
             <div>
                 <label for="role" class="field-label">Role</label>
@@ -38,9 +38,17 @@
                     @endforeach
                 </select>
             </div>
+            <div>
+                <label for="sort" class="field-label">Sort</label>
+                <select id="sort" name="sort" class="field-select">
+                    <option value="latest" @selected(request('sort','latest')==='latest')>Newest first</option>
+                    <option value="oldest" @selected(request('sort')==='oldest')>Oldest first</option>
+                    <option value="name_asc" @selected(request('sort')==='name_asc')>Name A–Z</option>
+                    <option value="name_desc" @selected(request('sort')==='name_desc')>Name Z–A</option>
+                </select>
+            </div>
             <div class="flex gap-2">
-                <x-ui.button type="submit" variant="primary" icon="fa-magnifying-glass" class="flex-1">Filter</x-ui.button>
-                <x-ui.button :href="route('superadmin.users.index')" variant="secondary" icon="fa-rotate-left">Reset</x-ui.button>
+                <x-ui.button :href="route('superadmin.users.index')" variant="secondary" icon="fa-rotate-left" class="w-full">Reset</x-ui.button>
             </div>
         </form>
     </x-ui.card>

@@ -33,6 +33,15 @@
 
     $navSections = [];
 
+    $recycleCount = 0;
+    if ($role === 'superadmin') {
+        try {
+            $recycleCount = \App\Models\RecycleBinEntry::whereNull('restored_at')->count();
+        } catch (\Throwable $e) {
+            $recycleCount = 0;
+        }
+    }
+
     if ($role === 'superadmin') {
         $navSections = [
             'Overview' => [
@@ -43,6 +52,13 @@
                 ['label' => 'All schools', 'route' => 'superadmin.tenants.index', 'icon' => 'fa-school', 'active' => 'superadmin.tenants.index'],
                 ['label' => 'Verification queue', 'route' => 'superadmin.tenants.pending', 'icon' => 'fa-hourglass-half', 'active' => 'superadmin.tenants.pending', 'badge' => $pendingCount],
                 ['label' => 'Add school', 'route' => 'superadmin.tenants.create', 'icon' => 'fa-plus', 'active' => 'superadmin.tenants.create'],
+                ['label' => 'Recycle bin', 'route' => 'superadmin.recycle-bin.index', 'icon' => 'fa-trash-arrow-up', 'active' => 'superadmin.recycle-bin.*', 'badge' => $recycleCount],
+            ],
+            'Finance' => [
+                ['label' => 'Finance overview', 'route' => 'superadmin.finance.index', 'icon' => 'fa-wallet', 'active' => 'superadmin.finance.index'],
+                ['label' => 'School payments', 'route' => 'superadmin.finance.payments', 'icon' => 'fa-receipt', 'active' => 'superadmin.finance.payments'],
+                ['label' => 'Registration fees', 'route' => 'superadmin.finance.registrations', 'icon' => 'fa-file-invoice-dollar', 'active' => 'superadmin.finance.registrations'],
+                ['label' => 'Plans & pricing', 'route' => 'superadmin.plans.index', 'icon' => 'fa-tags', 'active' => 'superadmin.plans.*'],
             ],
             'Platform' => [
                 ['label' => 'All users', 'route' => 'superadmin.users.index', 'icon' => 'fa-users', 'active' => 'superadmin.users.*'],

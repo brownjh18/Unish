@@ -21,16 +21,25 @@
 
     <x-ui.card title="Directory" :subtitle="$users->total().' accounts'" icon="fa-address-book" :padded="false">
         <x-slot name="actions">
-            <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap items-center gap-2">
+            <form method="GET" action="{{ route('admin.users.index') }}" data-auto-filter class="flex flex-wrap items-center gap-2">
                 <input type="search" name="search" value="{{ request('search') }}" placeholder="Search name or email"
-                       class="field-input !w-56 !py-2 text-xs">
+                       class="field-input !w-56 !py-2 text-xs" autocomplete="off">
                 <select name="role" class="field-input !w-auto !py-2 text-xs">
                     <option value="">All roles</option>
                     @foreach (['student' => 'Students', 'teacher' => 'Teachers', 'admin' => 'Administrators'] as $value => $label)
                         <option value="{{ $value }}" @selected(request('role') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+                <select name="sort" class="field-input !w-auto !py-2 text-xs">
+                    <option value="latest" @selected(request('sort','latest')==='latest')>Newest first</option>
+                    <option value="oldest" @selected(request('sort')==='oldest')>Oldest first</option>
+                    <option value="name_asc" @selected(request('sort')==='name_asc')>Name A–Z</option>
+                    <option value="name_desc" @selected(request('sort')==='name_desc')>Name Z–A</option>
+                </select>
+                <noscript><button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button></noscript>
+                @if(request('search') || request('role') || (request('sort') && request('sort')!=='latest'))
+                    <a href="{{ route('admin.users.index') }}" class="btn btn-ghost btn-sm" title="Clear"><i class="fas fa-xmark"></i></a>
+                @endif
             </form>
         </x-slot>
 

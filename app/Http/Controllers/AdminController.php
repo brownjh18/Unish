@@ -78,7 +78,15 @@ class AdminController extends Controller
             $query->where('role', $request->get('role'));
         }
 
-        $users = $query->latest()->paginate(15)->withQueryString();
+        $sort = $request->get('sort', 'latest');
+        match ($sort) {
+            'oldest' => $query->orderBy('created_at'),
+            'name_asc' => $query->orderBy('name'),
+            'name_desc' => $query->orderByDesc('name'),
+            default => $query->orderByDesc('created_at'),
+        };
+
+        $users = $query->paginate(15)->withQueryString();
 
         $stats = [
             'total' => User::where('tenant_id', $tenantId)->count(),

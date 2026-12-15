@@ -103,12 +103,12 @@
     @endif
 
     <x-ui.card class="mb-6" title="Filter" icon="fa-filter">
-        <form method="GET" class="flex flex-wrap items-end gap-3">
+        <form method="GET" data-auto-filter class="flex flex-wrap items-end gap-3">
             <div>
                 <label class="field-label">Date</label>
                 <input type="date" name="date" value="{{ $date }}" class="field-input">
             </div>
-            <x-ui.button type="submit" variant="primary" size="sm" icon="fa-rotate">Load</x-ui.button>
+            <noscript><x-ui.button type="submit" variant="primary" size="sm" icon="fa-rotate">Load</x-ui.button></noscript>
         </form>
     </x-ui.card>
 

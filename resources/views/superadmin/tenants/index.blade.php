@@ -33,16 +33,25 @@
 
     <x-ui.card title="All schools" :subtitle="$tenants->total().' schools'" icon="fa-list" :padded="false">
         <x-slot name="actions">
-            <form method="GET" action="{{ route('superadmin.tenants.index') }}" class="flex flex-wrap items-center gap-2">
+            <form method="GET" action="{{ route('superadmin.tenants.index') }}" data-auto-filter class="flex flex-wrap items-center gap-2">
                 <input type="search" name="search" value="{{ request('search') }}" placeholder="Search name, domain or ID"
-                       class="field-input !w-56 !py-2 text-xs">
+                       class="field-input !w-56 !py-2 text-xs" autocomplete="off">
                 <select name="status" class="field-input !w-auto !py-2 text-xs">
                     <option value="">All statuses</option>
                     @foreach (['verified' => 'Verified', 'pending' => 'Pending', 'rejected' => 'Rejected', 'suspended' => 'Suspended'] as $value => $label)
                         <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+                <select name="sort" class="field-input !w-auto !py-2 text-xs">
+                    <option value="latest" @selected(request('sort','latest')==='latest')>Newest first</option>
+                    <option value="oldest" @selected(request('sort')==='oldest')>Oldest first</option>
+                    <option value="name_asc" @selected(request('sort')==='name_asc')>Name A–Z</option>
+                    <option value="name_desc" @selected(request('sort')==='name_desc')>Name Z–A</option>
+                </select>
+                <noscript><button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button></noscript>
+                @if(request()->hasAny(['search','status','sort']) && (request('search') || request('status') || (request('sort') && request('sort')!=='latest')))
+                    <a href="{{ route('superadmin.tenants.index') }}" class="btn btn-ghost btn-sm" title="Clear"><i class="fas fa-xmark"></i></a>
+                @endif
             </form>
         </x-slot>
 

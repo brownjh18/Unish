@@ -31,6 +31,8 @@ class Tenant extends Model
         'payment_status',
         'paid_at',
         'logo',
+        'archived_at',
+        'archived_by',
     ];
 
     protected $casts = [
@@ -42,7 +44,44 @@ class Tenant extends Model
         'paid_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'archived_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        // Archived (recycle-bin) schools are hidden from every normal query.
+        static::addGlobalScope('not_archived', function ($query) {
+            $query->whereNull('tenants.archived_at');
+        });
+    }
+
+    public function scopeWithArchived($query)
+    {
+        return $query->withoutGlobalScope('not_archived');
+    }
+
+    public function scopeOnlyArchived($query)
+    {
+        return $query->withoutGlobalScope('not_archived')->whereNotNull('archived_at');
+    }
+
+    public function isArchived(): bool
+    {
+        return $this->archived_at !== null;
+    }
+
+    /**
+     * IDs of schools currently sitting in the recycle bin.
+     *
+     * @return array<int, string>
+     */
+    public static function archivedIds(): array
+    {
+        return static::withoutGlobalScopes()
+            ->whereNotNull('archived_at')
+            ->pluck('id')
+            ->all();
+    }
 
     public function users()
     {

@@ -123,6 +123,24 @@ Route::middleware('auth')->group(function () {
         Route::post('/tenants/{id}/suspend', [SuperAdminController::class, 'suspendTenant'])->name('tenants.suspend');
         Route::post('/tenants/{id}/activate', [SuperAdminController::class, 'activateTenant'])->name('tenants.activate');
 
+        // Platform finance / payments
+        Route::get('/finance', [SuperAdminController::class, 'finance'])->name('finance.index');
+        Route::get('/finance/payments', [SuperAdminController::class, 'payments'])->name('finance.payments');
+        Route::get('/finance/registrations', [SuperAdminController::class, 'registrationPayments'])->name('finance.registrations');
+
+        // Subscription plans
+        Route::get('/plans', [SuperAdminController::class, 'plans'])->name('plans.index');
+        Route::get('/plans/create', [SuperAdminController::class, 'createPlan'])->name('plans.create');
+        Route::post('/plans', [SuperAdminController::class, 'storePlan'])->name('plans.store');
+        Route::get('/plans/{plan}/edit', [SuperAdminController::class, 'editPlan'])->name('plans.edit');
+        Route::put('/plans/{plan}', [SuperAdminController::class, 'updatePlan'])->name('plans.update');
+        Route::delete('/plans/{plan}', [SuperAdminController::class, 'destroyPlan'])->name('plans.destroy');
+
+        // Recycle bin
+        Route::get('/recycle-bin', [SuperAdminController::class, 'recycleBin'])->name('recycle-bin.index');
+        Route::post('/recycle-bin/{entry}/restore', [SuperAdminController::class, 'restoreRecycleBin'])->name('recycle-bin.restore');
+        Route::delete('/recycle-bin/{entry}', [SuperAdminController::class, 'purgeRecycleBin'])->name('recycle-bin.purge');
+
         // Test route
         Route::get('/test-update', [SuperAdminController::class, 'testUpdate'])->name('test.update');
     });

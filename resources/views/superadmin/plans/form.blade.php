@@ -1,0 +1,75 @@
+<x-app-layout>
+    <x-ui.page-header
+        :title="$plan->exists ? 'Edit plan' : 'Create plan'"
+        :subtitle="$plan->exists ? 'Update pricing and details shown during school registration.' : 'Add a subscription plan for school registration.'"
+        icon="fa-tags"
+        eyebrow="Superadmin workspace"
+    >
+        <x-ui.button :href="route('superadmin.plans.index')" variant="secondary" icon="fa-arrow-left" size="sm">All plans</x-ui.button>
+    </x-ui.page-header>
+
+    <x-ui.card :title="$plan->exists ? 'Plan details' : 'New plan'" icon="fa-pen-to-square">
+        <form method="POST" action="{{ $plan->exists ? route('superadmin.plans.update', $plan) : route('superadmin.plans.store') }}" class="space-y-5">
+            @csrf
+            @if($plan->exists)
+                @method('PUT')
+            @endif
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                    <label class="field-label" for="name">Plan name</label>
+                    <input id="name" name="name" type="text" class="field-input" value="{{ old('name', $plan->name) }}" required>
+                    @error('name')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="field-label" for="tagline">Tagline</label>
+                    <input id="tagline" name="tagline" type="text" class="field-input" value="{{ old('tagline', $plan->tagline) }}" placeholder="Short description shown under the name">
+                    @error('tagline')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="field-label" for="price">Price</label>
+                    <input id="price" name="price" type="number" step="0.01" min="0" class="field-input" value="{{ old('price', $plan->price ?? 0) }}" required>
+                    <p class="mt-1 text-[11px] text-slate-400">Use 0 for a free plan.</p>
+                    @error('price')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="field-label" for="currency">Currency</label>
+                    <input id="currency" name="currency" type="text" class="field-input" value="{{ old('currency', $plan->currency ?: config('registration.currency', 'UGX')) }}" required>
+                    @error('currency')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="field-label" for="period">Billing period</label>
+                    <input id="period" name="period" type="text" class="field-input" value="{{ old('period', $plan->period ?: 'term') }}" placeholder="term / month / year / forever" required>
+                    @error('period')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="field-label" for="sort_order">Display order</label>
+                    <input id="sort_order" name="sort_order" type="number" min="0" class="field-input" value="{{ old('sort_order', $plan->sort_order ?? 0) }}">
+                    @error('sort_order')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+            </div>
+
+            <div>
+                <label class="field-label" for="features_text">Features (one per line)</label>
+                <textarea id="features_text" name="features_text" rows="7" class="field-input" placeholder="Up to 150 students&#10;Classes, streams and attendance&#10;Email support">{{ old('features_text', implode("\n", (array) ($plan->features ?? []))) }}</textarea>
+                @error('features_text')<p class="field-error">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="flex flex-wrap gap-6">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                    <input type="checkbox" name="popular" value="1" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" @checked(old('popular', $plan->popular))>
+                    Mark as popular
+                </label>
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                    <input type="checkbox" name="active" value="1" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" @checked(old('active', $plan->exists ? $plan->active : true))>
+                    Active (visible during registration)
+                </label>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+                <x-ui.button :href="route('superadmin.plans.index')" variant="secondary">Cancel</x-ui.button>
+                <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">{{ $plan->exists ? 'Save changes' : 'Create plan' }}</x-ui.button>
+            </div>
+        </form>
+    </x-ui.card>
+</x-app-layout>

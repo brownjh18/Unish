@@ -134,10 +134,10 @@
                         </button>
                     </form>
 
-                    <form method="POST" action="{{ route('superadmin.tenants.delete', $tenant->id) }}" onsubmit="return confirm('Permanently delete this school? This cannot be undone.')">
+                    <form method="POST" action="{{ route('superadmin.tenants.delete', $tenant->id) }}" onsubmit="return confirm('Move this school to the recycle bin? Its data will be preserved and its email addresses can be reused for new accounts.')">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger w-full justify-center"><i class="fas fa-trash"></i> Delete school</button>
+                        <button type="submit" class="btn btn-danger w-full justify-center"><i class="fas fa-trash-can"></i> Move to recycle bin</button>
                     </form>
                 </div>
             </x-ui.card>

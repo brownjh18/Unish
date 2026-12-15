@@ -72,6 +72,28 @@
                         setTimeout(function () { alert.remove(); }, 350);
                     });
                 }, 6000);
+
+                // Auto-apply search/sort/filter forms (no button click required).
+                document.querySelectorAll('form[data-auto-filter]').forEach(function (form) {
+                    var timer = null;
+                    var submit = function (delay) {
+                        clearTimeout(timer);
+                        timer = setTimeout(function () {
+                            if (form.dataset.submitting === '1') return;
+                            form.dataset.submitting = '1';
+                            if (form.requestSubmit) { form.requestSubmit(); } else { form.submit(); }
+                        }, typeof delay === 'number' ? delay : 350);
+                    };
+
+                    form.querySelectorAll('select, input[type="date"], input[type="checkbox"], input[type="radio"]').forEach(function (el) {
+                        el.addEventListener('change', function () { submit(0); });
+                    });
+
+                    form.querySelectorAll('input[type="search"], input[data-autosearch]').forEach(function (el) {
+                        el.addEventListener('input', function () { submit(450); });
+                        el.addEventListener('search', function () { submit(0); }); // clear button
+                    });
+                });
             });
         </script>
         @stack('scripts')

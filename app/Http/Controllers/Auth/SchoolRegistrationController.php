@@ -240,7 +240,7 @@ class SchoolRegistrationController extends Controller
                 ->with('error', 'Confirm your school email with the 6-digit code before choosing a plan.');
         }
 
-        $plans = config('registration.plans', []);
+        $plans = \App\Models\Plan::registrationPlans();
 
         return view('auth.register-plans', compact('tenant', 'plans'));
     }
@@ -262,7 +262,7 @@ class SchoolRegistrationController extends Controller
         }
 
         $validated = $request->validate([
-            'payment_plan' => 'required|in:'.implode(',', array_keys(config('registration.plans', []))),
+            'payment_plan' => 'required|in:'.implode(',', array_keys(\App\Models\Plan::registrationPlans())),
         ], [
             'payment_plan.required' => 'Choose a plan to finish setting up your school.',
         ]);
