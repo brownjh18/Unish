@@ -78,10 +78,6 @@
 
             <!-- User Menu -->
             <div class="hidden sm:flex sm:items-center sm:ms-6 sm:gap-2">
-                <button type="button" onclick="window.toggleTheme && window.toggleTheme()" class="theme-toggle text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode" title="Toggle dark mode">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:inline"></i>
-                </button>
                 <div class="relative">
                     <button @click="open = !open" class="flex items-center space-x-3 text-sm rounded-lg focus:outline-none focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 transition-all duration-200 hover:bg-white/50 dark:hover:bg-slate-800 p-2">
                         @if(Auth::user()->profile_picture_url)
@@ -122,10 +118,6 @@
 
             <!-- Mobile menu button -->
             <div class="flex items-center sm:hidden gap-2">
-                <button type="button" onclick="window.toggleTheme && window.toggleTheme()" class="theme-toggle text-gray-500 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800" aria-label="Toggle dark mode">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:inline"></i>
-                </button>
                 <button @click="open = !open" class="inline-flex items-center justify-center p-2 rounded-lg text-gray-400 dark:text-slate-300 hover:text-gray-500 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 transition-all duration-200">
                     <svg class="h-6 w-6" :class="{'hidden': open, 'block': !open}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>

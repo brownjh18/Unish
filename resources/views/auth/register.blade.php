@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script>(function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();</script>
+    @include('components.theme-init')
     <title>Register - Unish</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -84,8 +85,6 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 <style>
-.theme-toggle-auth{position:fixed;top:16px;right:16px;z-index:50;width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,0,0,.1);background:#fff;color:#334155;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.dark .theme-toggle-auth{background:#1e293b;color:#e2e8f0;border-color:#475569}
 .dark body{background:linear-gradient(135deg,#0f172a 0%,#312e81 100%) !important;color:#e2e8f0}
 .dark .auth-container,.dark .card,.dark .register-card,.dark .login-card{background:#1e293b !important;color:#e2e8f0}
 .dark .auth-right,.dark .auth-left-form,.dark .form-section{background:#1e293b !important}
@@ -97,8 +96,6 @@
 </style>
 </head>
 <body>
-    <button type="button" class="theme-toggle-auth" onclick="(function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}})()" aria-label="Toggle theme"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
-    <style>.dark .theme-toggle-auth .fa-moon{display:none!important}.dark .theme-toggle-auth .fa-sun{display:inline!important}.theme-toggle-auth .fa-sun{display:none}.theme-toggle-auth-btn{}</style>
     <div class="brand-logo">
         <a href="{{ route('welcome') }}"><i class="fas fa-graduation-cap"></i> Unish </a>
     </div>

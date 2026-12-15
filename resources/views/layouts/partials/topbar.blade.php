@@ -36,11 +36,6 @@
         </div>
 
         <div class="flex items-center gap-2">
-            <button type="button" class="theme-toggle" onclick="window.toggleTheme()" aria-label="Toggle theme" title="Toggle theme">
-                <i class="fas fa-moon dark:hidden"></i>
-                <i class="fas fa-sun hidden dark:inline"></i>
-            </button>
-
             <a href="{{ route('notifications.index') }}"
                class="relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                aria-label="Notifications">

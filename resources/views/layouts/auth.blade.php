@@ -4,17 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('components.theme-init')
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
         <link rel="alternate icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <script>
-        (function () {
-            try {
-                var stored = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                document.documentElement.classList.toggle('dark', stored ? stored === 'dark' : prefersDark);
-            } catch (e) {}
-        })();
-    </script>
     <title>@yield('title', 'Unish')</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -146,11 +138,6 @@
 
                 <div class="ml-auto flex items-center gap-2 sm:gap-3">
                     @yield('toplinks')
-                    <button type="button" onclick="toggleAuthTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"
-                        class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
-                        <i class="fas fa-moon dark:hidden"></i>
-                        <i class="fas fa-sun hidden dark:inline"></i>
-                    </button>
                 </div>
             </header>
 
@@ -169,12 +156,6 @@
         </main>
     </div>
 
-    <script>
-        function toggleAuthTheme() {
-            var dark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-        }
-    </script>
     @stack('scripts')
 </body>
 </html>

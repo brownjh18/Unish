@@ -2,18 +2,9 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
     <head>
         <meta charset="utf-8">
-        <script>
-            (function () {
-                try {
-                    var stored = localStorage.getItem('theme');
-                    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    var dark = stored ? stored === 'dark' : prefersDark;
-                    document.documentElement.classList.toggle('dark', dark);
-                } catch (e) {}
-            })();
-        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        @include('components.theme-init')
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
         <link rel="alternate icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <title>@isset($title){{ $title }} ? @endisset{{ config('app.name', 'Unish') }}</title>
@@ -73,15 +64,6 @@
         </div>
 
         <script>
-            window.setTheme = function (theme) {
-                var dark = theme === 'dark';
-                document.documentElement.classList.toggle('dark', dark);
-                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-                document.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: dark } }));
-            };
-            window.toggleTheme = function () {
-                window.setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
-            };
             document.addEventListener('DOMContentLoaded', function () {
                 setTimeout(function () {
                     document.querySelectorAll('.alert-auto-hide').forEach(function (alert) {
