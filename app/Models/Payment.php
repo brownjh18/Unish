@@ -2,19 +2,31 @@
 
 namespace App\Models;
 
+use App\Traits\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 class Payment extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant, HasTenantScope;
 
     protected $fillable = [
+        'tenant_id',
         'invoice_id',
         'amount',
         'payment_method',
         'transaction_id',
+        'reference',
+        'notes',
         'status',
+        'processed_at',
+        'refunded_at',
+    ];
+
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'processed_at' => 'datetime',
+        'refunded_at' => 'datetime',
     ];
 
     public function invoice()

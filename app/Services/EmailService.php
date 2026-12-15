@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Mail\WelcomeEmail;
 use App\Mail\AssignmentNotification;
 use App\Mail\GradeNotification;
 use App\Mail\PaymentReminder;
-use App\Models\User;
+use App\Mail\WelcomeEmail;
 use App\Models\Assignment;
+use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 
 class EmailService
@@ -19,9 +19,11 @@ class EmailService
     {
         try {
             Mail::to($user->email)->send(new WelcomeEmail($user));
+
             return true;
         } catch (\Exception $e) {
-            \Log::error('Failed to send welcome email: ' . $e->getMessage());
+            \Log::error('Failed to send welcome email: '.$e->getMessage());
+
             return false;
         }
     }
@@ -33,9 +35,11 @@ class EmailService
     {
         try {
             Mail::to($student->email)->send(new AssignmentNotification($assignment, $student));
+
             return true;
         } catch (\Exception $e) {
-            \Log::error('Failed to send assignment notification: ' . $e->getMessage());
+            \Log::error('Failed to send assignment notification: '.$e->getMessage());
+
             return false;
         }
     }
@@ -47,9 +51,11 @@ class EmailService
     {
         try {
             Mail::to($student->email)->send(new GradeNotification($student, $grade, $assignment));
+
             return true;
         } catch (\Exception $e) {
-            \Log::error('Failed to send grade notification: ' . $e->getMessage());
+            \Log::error('Failed to send grade notification: '.$e->getMessage());
+
             return false;
         }
     }
@@ -61,9 +67,11 @@ class EmailService
     {
         try {
             Mail::to($user->email)->send(new PaymentReminder($user, $invoice));
+
             return true;
         } catch (\Exception $e) {
-            \Log::error('Failed to send payment reminder: ' . $e->getMessage());
+            \Log::error('Failed to send payment reminder: '.$e->getMessage());
+
             return false;
         }
     }
@@ -85,6 +93,7 @@ class EmailService
         }
 
         \Log::info("Bulk assignment notifications sent: {$successCount} success, {$failureCount} failures");
+
         return ['success' => $successCount, 'failed' => $failureCount];
     }
 }

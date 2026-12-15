@@ -1,110 +1,85 @@
+@php
+    $roleTone = ['student' => 'success', 'teacher' => 'violet', 'admin' => 'warning', 'superadmin' => 'info'];
+@endphp
+
 <x-app-layout>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('User Management') }}
-    </h2>
-</x-slot>
+    <x-ui.page-header
+        title="Users"
+        subtitle="Manage every student, teacher and administrator in your school."
+        icon="fa-users"
+        eyebrow="School workspace"
+    >
+        <x-ui.button :href="route('admin.users.create')" variant="primary" icon="fa-user-plus" size="sm">Add user</x-ui.button>
+    </x-ui.page-header>
 
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <!-- Header Section -->
-        <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 overflow-hidden shadow-2xl sm:rounded-2xl mb-8 border border-blue-500">
-            <div class="p-6 lg:p-8 bg-gradient-to-r from-blue-600/90 to-blue-800/90 backdrop-blur-sm">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <i class="fas fa-users text-black text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h1 class="text-2xl font-bold text-black">
-                                User Management
-                            </h1>
-                            <p class="mt-2 text-blue-100 leading-relaxed">
-                                Manage all users in your school portal including students, teachers, and administrators.
-                            </p>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.users.create') }}" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-black font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105">
-                        <i class="fas fa-plus mr-2"></i>Add New User
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Users Table -->
-        <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-            <div class="p-6 border-b border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-900">All Users</h3>
-                <p class="text-sm text-gray-600 mt-1">Total: {{ $users->count() }} users</p>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach($users as $user)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center">
-                                        <span class="text-white font-semibold">{{ substr($user->name, 0, 1) }}</span>
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900">{{ $user->name }}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $user->email }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                    @if($user->role === 'admin') bg-purple-100 text-purple-800
-                                    @elseif($user->role === 'teacher') bg-green-100 text-green-800
-                                    @else bg-blue-100 text-blue-800 @endif">
-                                    {{ ucfirst($user->role) }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $user->created_at->format('M d, Y') }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex space-x-2">
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="text-blue-600 hover:text-blue-900">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900" onclick="return confirm('Are you sure?')">
-                                            <i class="fas fa-trash"></i> Delete
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            @if($users->isEmpty())
-            <div class="text-center py-12">
-                <div class="w-16 h-16 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-users text-white text-xl"></i>
-                </div>
-                <p class="text-gray-500 font-medium">No users found</p>
-                <p class="text-sm text-gray-400 mt-1">Start by adding your first user</p>
-                <a href="{{ route('admin.users.create') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-200">
-                    <i class="fas fa-plus mr-2"></i>Add User
-                </a>
-            </div>
-            @endif
-        </div>
+    <div class="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <x-ui.stat label="All users" :value="number_format($stats['total'])" icon="fa-users" tone="accent" />
+        <x-ui.stat label="Students" :value="number_format($stats['students'])" icon="fa-user-graduate" tone="emerald" />
+        <x-ui.stat label="Teachers" :value="number_format($stats['teachers'])" icon="fa-chalkboard-user" tone="violet" />
+        <x-ui.stat label="Administrators" :value="number_format($stats['admins'])" icon="fa-user-shield" tone="amber" />
     </div>
-</div>
+
+    <x-ui.card title="Directory" :subtitle="$users->total().' accounts'" icon="fa-address-book" :padded="false">
+        <x-slot name="actions">
+            <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-wrap items-center gap-2">
+                <input type="search" name="search" value="{{ request('search') }}" placeholder="Search name or email"
+                       class="field-input !w-56 !py-2 text-xs">
+                <select name="role" class="field-input !w-auto !py-2 text-xs">
+                    <option value="">All roles</option>
+                    @foreach (['student' => 'Students', 'teacher' => 'Teachers', 'admin' => 'Administrators'] as $value => $label)
+                        <option value="{{ $value }}" @selected(request('role') === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+            </form>
+        </x-slot>
+
+        <div class="overflow-x-auto">
+            <table class="table-premium">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($users as $user)
+                        <tr>
+                            <td>
+                                <div class="flex items-center gap-2.5">
+                                    <x-ui.avatar :name="$user->name" :url="$user->profile_picture_url" size="sm" />
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $user->name }}</p>
+                                        <p class="text-[11px] text-slate-400">{{ $user->phone_number ?: 'No phone' }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-xs text-slate-500">{{ $user->email }}</td>
+                            <td><x-ui.badge :tone="$roleTone[$user->role] ?? 'neutral'">{{ ucfirst($user->role) }}</x-ui.badge></td>
+                            <td class="text-xs text-slate-500">{{ $user->created_at?->format('M d, Y') }}</td>
+                            <td class="text-right">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-ghost btn-sm" title="Edit"><i class="fas fa-pen"></i></a>
+                                    @if ($user->id !== auth()->id())
+                                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Delete this user? This cannot be undone.')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-ghost btn-sm text-rose-600 dark:text-rose-400" title="Delete"><i class="fas fa-trash"></i></button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5"><x-ui.empty-state icon="fa-users" title="No users found" message="Try a different search, or add your first user." /></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <x-slot name="footer">{{ $users->links() }}</x-slot>
+    </x-ui.card>
 </x-app-layout>

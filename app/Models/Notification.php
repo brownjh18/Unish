@@ -2,14 +2,16 @@
 
 namespace App\Models;
 
+use App\Traits\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 class Notification extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant, HasTenantScope;
 
     protected $fillable = [
+        'tenant_id',
         'user_id',
         'title',
         'message',
@@ -36,6 +38,7 @@ class Notification extends Model
     public function markAsRead()
     {
         $this->update(['read_at' => now()]);
+
         return $this;
     }
 

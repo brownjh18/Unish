@@ -2,25 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LibraryResource;
 use App\Models\Course;
+use App\Models\LibraryResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class TeacherLibraryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'teacher', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $teacherId = Auth::id();
 
         $resources = LibraryResource::where('uploaded_by', $teacherId)
-                                   ->orWhereHas('course', function ($query) use ($teacherId) {
-                                       $query->where('teacher_id', $teacherId);
-                                   })
-                                   ->with('course')
-                                   ->orderBy('created_at', 'desc')
-                                   ->get();
+            ->orWhereHas('course', function ($query) use ($teacherId) {
+                $query->where(function($q) use ($teacherId){ $q->where('teacher_id',$teacherId)->orWhere('co_teacher_id',$teacherId); });
+            })
+            ->with('course')
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('teacher.library.index', compact('resources'));
     }
@@ -28,7 +37,7 @@ class TeacherLibraryController extends Controller
     public function create()
     {
         $teacherId = Auth::id();
-        $courses = Course::where('teacher_id', $teacherId)->get();
+        $courses = Course::where(function($q) use ($teacherId){ $q->where('teacher_id',$teacherId)->orWhere('co_teacher_id',$teacherId); })->get();
 
         return view('teacher.library.create', compact('courses'));
     }
@@ -49,8 +58,8 @@ class TeacherLibraryController extends Controller
         // Verify course ownership if specified
         if ($request->course_id) {
             $course = Course::where('id', $request->course_id)
-                           ->where('teacher_id', $teacherId)
-                           ->firstOrFail();
+                ->where(function($q) use ($teacherId){ $q->where('teacher_id',$teacherId)->orWhere('co_teacher_id',$teacherId); })
+                ->firstOrFail();
         }
 
         $filePath = $request->file('file')->store('library', 'public');
@@ -78,7 +87,7 @@ class TeacherLibraryController extends Controller
 
         // Check if teacher owns this resource or it's from their course
         if ($resource->uploaded_by !== $teacherId &&
-            (!$resource->course || $resource->course->teacher_id !== $teacherId)) {
+            (! $resource->course || ! $resource->course->hasTeacher($teacherId))) {
             abort(403);
         }
 
@@ -94,7 +103,7 @@ class TeacherLibraryController extends Controller
             abort(403);
         }
 
-        $courses = Course::where('teacher_id', $teacherId)->get();
+        $courses = Course::where(function($q) use ($teacherId){ $q->where('teacher_id',$teacherId)->orWhere('co_teacher_id',$teacherId); })->get();
 
         return view('teacher.library.edit', compact('resource', 'courses'));
     }
@@ -120,8 +129,8 @@ class TeacherLibraryController extends Controller
         // Verify course ownership if specified
         if ($request->course_id) {
             $course = Course::where('id', $request->course_id)
-                           ->where('teacher_id', $teacherId)
-                           ->firstOrFail();
+                ->where(function($q) use ($teacherId){ $q->where('teacher_id',$teacherId)->orWhere('co_teacher_id',$teacherId); })
+                ->firstOrFail();
         }
 
         $updateData = [
@@ -170,10 +179,13 @@ class TeacherLibraryController extends Controller
 
         // Check if teacher owns this resource or it's from their course
         if ($resource->uploaded_by !== $teacherId &&
-            (!$resource->course || $resource->course->teacher_id !== $teacherId)) {
+            (! $resource->course || ! $resource->course->hasTeacher($teacherId))) {
             abort(403);
         }
 
-        return Storage::disk('public')->download($resource->file_path, $resource->title . '.' . pathinfo($resource->file_path, PATHINFO_EXTENSION));
+        abort_unless($resource->file_path && Storage::disk('public')->exists($resource->file_path), 404);
+        \App\Support\Audit::log('resource.downloaded', $resource);
+
+        return Storage::disk('public')->download($resource->file_path, $resource->title.'.'.pathinfo($resource->file_path, PATHINFO_EXTENSION));
     }
 }

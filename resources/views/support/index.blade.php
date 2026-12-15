@@ -20,7 +20,7 @@
                     <h3 class="ml-4 text-lg font-semibold text-gray-900">Contact Support</h3>
                 </div>
                 <p class="text-gray-600 mb-4">Get in touch with our support team for personalized assistance.</p>
-                <a href="mailto:support@unish.com" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
+                <a href="mailto:brownjh18@gmail.com" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                     </svg>
@@ -137,7 +137,7 @@
                     <h4 class="text-lg font-medium text-gray-900 mb-2">Technical Support</h4>
                     <p class="text-gray-600 mb-2">For technical issues and system problems:</p>
                     <p class="text-sm text-gray-600">
-                        <strong>Email:</strong> tech@unish.com<br>
+                        <strong>Email:</strong> brownjh18@gmail.com<br>
                         <strong>Phone:</strong> +1 (555) 123-4567<br>
                         <strong>Hours:</strong> Mon-Fri 9AM-6PM EST
                     </p>
@@ -146,7 +146,7 @@
                     <h4 class="text-lg font-medium text-gray-900 mb-2">General Inquiries</h4>
                     <p class="text-gray-600 mb-2">For general questions and feedback:</p>
                     <p class="text-sm text-gray-600">
-                        <strong>Email:</strong> info@unish.com<br>
+                        <strong>Email:</strong> brownjh18@gmail.com<br>
                         <strong>Phone:</strong> +1 (555) 987-6543<br>
                         <strong>Hours:</strong> Mon-Fri 8AM-8PM EST
                     </p>

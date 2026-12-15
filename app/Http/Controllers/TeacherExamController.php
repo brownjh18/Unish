@@ -2,14 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Exam;
 use App\Models\Course;
+use App\Models\Exam;
 use App\Models\ExamResult;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TeacherExamController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'teacher', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $teacherId = Auth::id();
@@ -45,8 +54,8 @@ class TeacherExamController extends Controller
 
         // Verify the teacher owns this course
         $course = Course::where('id', $request->course_id)
-                       ->where('teacher_id', $teacherId)
-                       ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         Exam::create($request->all());
 
@@ -102,8 +111,8 @@ class TeacherExamController extends Controller
 
         // Verify the teacher owns the new course
         $course = Course::where('id', $request->course_id)
-                       ->where('teacher_id', $teacherId)
-                       ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         $exam->update($request->all());
 
@@ -148,7 +157,7 @@ class TeacherExamController extends Controller
         }
 
         $request->validate([
-            'marks_obtained' => 'required|numeric|min:0|max:' . $result->exam->total_marks,
+            'marks_obtained' => 'required|numeric|min:0|max:'.$result->exam->total_marks,
             'remarks' => 'nullable|string',
         ]);
 

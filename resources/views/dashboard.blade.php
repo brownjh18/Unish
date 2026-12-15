@@ -1,25 +1,22 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    @if(auth()->user()->role === 'admin')
-                        <p>Welcome, Admin! <a href="{{ route('admin.dashboard') }}" class="text-blue-500">Go to Admin Dashboard</a></p>
-                    @elseif(auth()->user()->role === 'teacher')
-                        <p>Welcome, Teacher! <a href="{{ route('teacher.dashboard') }}" class="text-blue-500">Go to Teacher Dashboard</a></p>
-                    @elseif(auth()->user()->role === 'student')
-                        <p>Welcome, Student! <a href="{{ route('dashboard') }}" class="text-blue-500">Go to Student Dashboard</a></p>
-                    @else
-                        {{ __("You're logged in!") }}
-                    @endif
-                </div>
+﻿<x-app-layout>
+    <x-ui.page-header title="Dashboard" subtitle="Welcome back to your workspace." icon="fa-house" eyebrow="Overview" />
+    <x-ui.card>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm text-slate-600 dark:text-slate-300">You're logged in as <span class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</span>.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Use the sidebar to navigate your workspace.</p>
             </div>
+            @php
+                $role = auth()->user()->role;
+                $route = match ($role) {
+                    'admin' => route('admin.dashboard'),
+                    'teacher' => route('teacher.dashboard'),
+                    'superadmin' => route('superadmin.dashboard'),
+                    'student' => route('student.dashboard'),
+                    default => route('dashboard'),
+                };
+            @endphp
+            <x-ui.button :href="$route" variant="primary" icon="fa-arrow-right">Go to dashboard</x-ui.button>
         </div>
-    </div>
+    </x-ui.card>
 </x-app-layout>

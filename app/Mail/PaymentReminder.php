@@ -2,8 +2,8 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -13,37 +13,36 @@ class PaymentReminder extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct()
-    {
+    public function __construct(
+        public User $user,
+        public mixed $invoice = null,
+    ) {
         //
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Payment Reminder',
+            subject: 'Payment reminder for your school account',
         );
     }
 
-    /**
-     * Get the message content definition.
-     */
     public function content(): Content
     {
+        $tenant = $this->user->tenant ?? null;
+
         return new Content(
-            markdown: 'emails.payment-reminder',
+            view: 'emails.payment-reminder',
+            with: [
+                'user' => $this->user,
+                'invoice' => $this->invoice,
+                'schoolName' => $tenant?->school_name ?? config('app.name', 'Unish'),
+                'url' => url('/dashboard'),
+            ],
         );
     }
 
     /**
-     * Get the attachments for the message.
-     *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array

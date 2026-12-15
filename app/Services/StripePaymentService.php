@@ -2,15 +2,14 @@
 
 namespace App\Services;
 
-use Stripe\Stripe;
-use Stripe\PaymentIntent;
-use Stripe\Customer;
-use Stripe\Charge;
-use Stripe\Refund;
-use Illuminate\Support\Facades\Log;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
+use Stripe\Customer;
+use Stripe\PaymentIntent;
+use Stripe\Refund;
+use Stripe\Stripe;
 
 class StripePaymentService
 {
@@ -50,7 +49,7 @@ class StripePaymentService
                 'currency' => $paymentIntent->currency,
             ];
         } catch (\Exception $e) {
-            Log::error('Failed to create payment intent: ' . $e->getMessage());
+            Log::error('Failed to create payment intent: '.$e->getMessage());
             throw new \Exception('Payment initialization failed');
         }
     }
@@ -64,35 +63,35 @@ class StripePaymentService
             $paymentIntent = PaymentIntent::retrieve($paymentIntentId);
 
             if ($paymentIntent->status === 'succeeded') {
-                // Create payment record
                 $payment = Payment::create([
                     'invoice_id' => $invoice->id,
-                    'user_id' => $user->id,
                     'amount' => $paymentIntent->amount / 100,
-                    'currency' => $paymentIntent->currency,
                     'payment_method' => 'stripe',
                     'transaction_id' => $paymentIntent->id,
                     'status' => 'completed',
-                    'payment_date' => now(),
-                    'metadata' => json_encode($paymentIntent->metadata),
                 ]);
 
-                // Update invoice status
                 $invoice->update([
                     'status' => 'paid',
-                    'paid_at' => now(),
                 ]);
 
-                // Send payment confirmation
-                $notificationService = new NotificationService();
-                $notificationService->sendPaymentConfirmation($user, $payment);
+                if (class_exists(NotificationService::class)) {
+                    try {
+                        $notificationService = new NotificationService;
+                        if (method_exists($notificationService, 'sendPaymentConfirmation')) {
+                            $notificationService->sendPaymentConfirmation($user, $payment);
+                        }
+                    } catch (\Throwable $e) {
+                        Log::warning('Payment confirmation notification failed: '.$e->getMessage());
+                    }
+                }
 
                 return $payment;
             }
 
             return null;
         } catch (\Exception $e) {
-            Log::error('Failed to process payment: ' . $e->getMessage());
+            Log::error('Failed to process payment: '.$e->getMessage());
             throw new \Exception('Payment processing failed');
         }
     }
@@ -124,7 +123,7 @@ class StripePaymentService
 
             return $customer;
         } catch (\Exception $e) {
-            Log::error('Failed to create/retrieve Stripe customer: ' . $e->getMessage());
+            Log::error('Failed to create/retrieve Stripe customer: '.$e->getMessage());
             throw new \Exception('Customer creation failed');
         }
     }
@@ -143,20 +142,20 @@ class StripePaymentService
                 'reason' => $reason,
                 'metadata' => [
                     'payment_id' => $payment->id,
-                    'user_id' => $payment->user_id,
+                    'invoice_id' => $payment->invoice_id,
                 ],
             ]);
 
-            // Update payment status
-            $payment->update([
-                'status' => 'refunded',
-                'refunded_at' => now(),
-                'refund_amount' => $refund->amount / 100,
-            ]);
+            // Keep schema-compatible update; status enum may not include refunded in all installs.
+            try {
+                $payment->update(['status' => 'refunded']);
+            } catch (\Throwable $e) {
+                $payment->update(['status' => 'failed']);
+            }
 
             return $refund;
         } catch (\Exception $e) {
-            Log::error('Failed to process refund: ' . $e->getMessage());
+            Log::error('Failed to process refund: '.$e->getMessage());
             throw new \Exception('Refund processing failed');
         }
     }
@@ -167,7 +166,7 @@ class StripePaymentService
     public function getPaymentMethods(User $user)
     {
         try {
-            if (!$user->stripe_customer_id) {
+            if (! $user->stripe_customer_id) {
                 return [];
             }
 
@@ -178,7 +177,8 @@ class StripePaymentService
 
             return $paymentMethods->data;
         } catch (\Exception $e) {
-            Log::error('Failed to get payment methods: ' . $e->getMessage());
+            Log::error('Failed to get payment methods: '.$e->getMessage());
+
             return [];
         }
     }
@@ -207,7 +207,7 @@ class StripePaymentService
 
             return $subscription;
         } catch (\Exception $e) {
-            Log::error('Failed to create subscription: ' . $e->getMessage());
+            Log::error('Failed to create subscription: '.$e->getMessage());
             throw new \Exception('Subscription creation failed');
         }
     }
@@ -241,7 +241,8 @@ class StripePaymentService
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Webhook handling failed: ' . $e->getMessage());
+            Log::error('Webhook handling failed: '.$e->getMessage());
+
             return false;
         }
     }

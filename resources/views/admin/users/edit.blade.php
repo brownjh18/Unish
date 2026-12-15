@@ -1,94 +1,60 @@
 <x-app-layout>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('Edit User') }}
-    </h2>
-</x-slot>
+    <x-ui.page-header
+        :title="'Edit '.$user->name"
+        subtitle="Update this account's details and role."
+        icon="fa-user-pen"
+        eyebrow="School workspace"
+    >
+        <x-ui.button :href="route('admin.users.index')" variant="secondary" icon="fa-arrow-left" size="sm">Back to users</x-ui.button>
+    </x-ui.page-header>
 
-<div class="py-12">
-    <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-        <!-- Header Section -->
-        <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 overflow-hidden shadow-2xl sm:rounded-2xl mb-8 border border-blue-500">
-            <div class="p-6 lg:p-8 bg-gradient-to-r from-blue-600/90 to-blue-800/90 backdrop-blur-sm">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
-                        <i class="fas fa-user-edit text-black text-xl"></i>
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div class="xl:col-span-2">
+            <x-ui.card title="Account details" icon="fa-id-card">
+                <form method="POST" action="{{ route('admin.users.update', $user) }}" class="space-y-5">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <x-ui.input name="name" label="Full name" :value="$user->name" required />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <x-ui.input name="email" type="email" label="Email address" :value="$user->email" required />
+                        </div>
+                        <x-ui.select name="role" label="Role" :options="['student' => 'Student', 'teacher' => 'Teacher', 'admin' => 'Administrator']" :selected="$user->role" required />
+                        <x-ui.input name="phone_number" label="Phone (optional)" :value="$user->phone_number" />
                     </div>
-                    <div class="ml-4">
-                        <h1 class="text-2xl font-bold text-black">
-                            Edit User
-                        </h1>
-                        <p class="mt-2 text-blue-100 leading-relaxed">
-                            Update user information and role permissions.
-                        </p>
+
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                        <x-ui.button :href="route('admin.users.index')" variant="secondary">Cancel</x-ui.button>
+                        <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
-                </div>
+                </form>
+            </x-ui.card>
+        </div>
+
+        <x-ui.card title="Account overview" icon="fa-circle-info">
+            <div class="flex flex-col items-center pb-4 text-center">
+                <x-ui.avatar :name="$user->name" :url="$user->profile_picture_url" size="xl" />
+                <p class="mt-3 text-sm font-bold text-slate-900 dark:text-white">{{ $user->name }}</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">{{ $user->email }}</p>
+                <div class="mt-2"><x-ui.badge tone="accent">{{ ucfirst($user->role) }}</x-ui.badge></div>
             </div>
-        </div>
-
-        <!-- Edit User Form -->
-        <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-            <form method="POST" action="{{ route('admin.users.update', $user) }}" class="p-6 lg:p-8">
-                @csrf
-                @method('PUT')
-
-                <!-- Name -->
-                <div class="mb-6">
-                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
-                        Full Name <span class="text-red-500">*</span>
-                    </label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('name') border-red-500 @enderror"
-                           placeholder="Enter full name" required>
-                    @error('name')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+            <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
+                <div class="flex items-center justify-between gap-3">
+                    <dt class="text-slate-500 dark:text-slate-400">Joined</dt>
+                    <dd class="font-semibold">{{ $user->created_at?->format('M d, Y') }}</dd>
                 </div>
-
-                <!-- Email -->
-                <div class="mb-6">
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                        Email Address <span class="text-red-500">*</span>
-                    </label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('email') border-red-500 @enderror"
-                           placeholder="Enter email address" required>
-                    @error('email')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <div class="flex items-center justify-between gap-3">
+                    <dt class="text-slate-500 dark:text-slate-400">Verified</dt>
+                    <dd class="font-semibold">{{ $user->email_verified_at ? 'Yes' : 'No' }}</dd>
                 </div>
-
-                <!-- Role -->
-                <div class="mb-8">
-                    <label for="role" class="block text-sm font-medium text-gray-700 mb-2">
-                        User Role <span class="text-red-500">*</span>
-                    </label>
-                    <select id="role" name="role"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('role') border-red-500 @enderror" required>
-                        <option value="">Select a role</option>
-                        <option value="student" {{ old('role', $user->role) == 'student' ? 'selected' : '' }}>Student</option>
-                        <option value="teacher" {{ old('role', $user->role) == 'teacher' ? 'selected' : '' }}>Teacher</option>
-                        <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Administrator</option>
-                    </select>
-                    @error('role')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
+                <div class="flex items-center justify-between gap-3">
+                    <dt class="text-slate-500 dark:text-slate-400">Phone</dt>
+                    <dd class="font-semibold">{{ $user->phone_number ?: '—' }}</dd>
                 </div>
-
-                <!-- Submit Buttons -->
-                <div class="flex items-center justify-between">
-                    <a href="{{ route('admin.users.index') }}"
-                       class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200">
-                        <i class="fas fa-arrow-left mr-2"></i>Back to Users
-                    </a>
-
-                    <button type="submit"
-                            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105">
-                        <i class="fas fa-save mr-2"></i>Update User
-                    </button>
-                </div>
-            </form>
-        </div>
+            </dl>
+        </x-ui.card>
     </div>
-</div>
 </x-app-layout>

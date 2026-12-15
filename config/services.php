@@ -47,4 +47,15 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    'pesapal' => [
+        'consumer_key' => env('PESAPAL_CONSUMER_KEY'),
+        'consumer_secret' => env('PESAPAL_CONSUMER_SECRET'),
+        'base_url' => env('PESAPAL_BASE_URL', 'https://cybqa.pesapal.com/pesapalv3'),
+        'ipn_id' => env('PESAPAL_IPN_ID'),
+        'callback_url' => env('PESAPAL_CALLBACK_URL'),
+        'ipn_url' => env('PESAPAL_IPN_URL'),
+        'mock' => (bool) env('PESAPAL_MOCK', false),
+        'timeout' => (int) env('PESAPAL_TIMEOUT', 30),
+    ],
+
 ];

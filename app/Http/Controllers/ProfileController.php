@@ -27,13 +27,12 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
-
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
-
-        $request->user()->save();
+        $user = $request->user();
+        $data = $request->validated();
+        // Email is not changeable once created; only security_email is editable.
+        unset($data['email']);
+        $user->fill($data);
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -72,11 +71,11 @@ class ProfileController extends Controller
 
         // Delete old profile picture if exists
         if ($user->profile_picture) {
-            Storage::disk('public')->delete('profile-pictures/' . $user->profile_picture);
+            Storage::disk('public')->delete('profile-pictures/'.$user->profile_picture);
         }
 
         // Store new profile picture
-        $fileName = time() . '_' . $user->id . '.' . $request->file('profile_picture')->getClientOriginalExtension();
+        $fileName = time().'_'.$user->id.'.'.$request->file('profile_picture')->getClientOriginalExtension();
         $path = $request->file('profile_picture')->storeAs('profile-pictures', $fileName, 'public');
 
         // Update user profile picture
@@ -94,7 +93,7 @@ class ProfileController extends Controller
 
         // Delete profile picture file if exists
         if ($user->profile_picture) {
-            Storage::disk('public')->delete('profile-pictures/' . $user->profile_picture);
+            Storage::disk('public')->delete('profile-pictures/'.$user->profile_picture);
             $user->update(['profile_picture' => null]);
         }
 

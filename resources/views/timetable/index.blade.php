@@ -1,70 +1,57 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Timetable') }}
-        </h2>
-    </x-slot>
+﻿<x-app-layout>
+    <x-ui.page-header
+        title="Timetable"
+        subtitle="Class schedules and session times."
+        icon="fa-calendar-week"
+        eyebrow="School workspace"
+    >
+        @if (in_array(auth()->user()->role, ['admin', 'superadmin']))
+            <x-ui.button :href="route('timetable.create')" variant="primary" icon="fa-plus" size="sm">Add entry</x-ui.button>
+        @endif
+    </x-ui.page-header>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <h3 class="text-lg font-semibold mb-6">Your Class Schedule</h3>
-
-                    @if($timetables->count() > 0)
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                                <thead class="bg-gray-50 dark:bg-gray-700">
-                                    <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                                            Day
-                                        </th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                                            Time
-                                        </th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                                            Subject
-                                        </th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                                            Class
-                                        </th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                                            Teacher
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
-                                    @foreach($timetables as $timetable)
-                                        <tr>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
-                                                {{ $timetable->day }}
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                                                {{ $timetable->start_time }} - {{ $timetable->end_time }}
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                                                {{ $timetable->course->name ?? 'N/A' }}
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                                                {{ $timetable->class->name ?? 'N/A' }}
-                                            </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                                                {{ $timetable->teacher->name ?? 'N/A' }}
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <div class="text-center py-12">
-                            <div class="text-gray-400 dark:text-gray-600 text-6xl mb-4">📅</div>
-                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">No timetable available</h3>
-                            <p class="text-gray-600 dark:text-gray-300">Your class schedule will appear here once it's set up.</p>
-                        </div>
-                    @endif
-                </div>
-            </div>
+    <x-ui.card title="Schedule" :subtitle="$timetables->count().' entries'" icon="fa-calendar-week" :padded="false">
+        <div class="overflow-x-auto">
+            <table class="table-premium">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Class</th>
+                        <th>Course</th>
+                        <th>Room</th>
+                        @if (in_array(auth()->user()->role, ['admin', 'superadmin']))
+                            <th class="text-right">Actions</th>
+                        @endif
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($timetables as $t)
+                        <tr>
+                            <td class="text-sm font-semibold text-slate-900 dark:text-white">{{ $t->day_of_week }}</td>
+                            <td class="text-xs text-slate-500">{{ \Illuminate\Support\Str::of($t->start_time)->limit(5, '') }} – {{ \Illuminate\Support\Str::of($t->end_time)->limit(5, '') }}</td>
+                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $t->class->name ?? 'N/A' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $t->course->name ?? '—' }}</td>
+                            <td class="text-xs text-slate-500">{{ $t->room ?: '—' }}</td>
+                            @if (in_array(auth()->user()->role, ['admin', 'superadmin']))
+                                <td class="text-right">
+                                    <div class="inline-flex gap-2">
+                                        <a href="{{ route('timetable.edit', $t) }}" class="btn btn-secondary btn-sm">Edit</a>
+                                        <form action="{{ route('timetable.destroy', $t) }}" method="POST" class="inline" onsubmit="return confirm('Delete this entry?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr><td colspan="{{ in_array(auth()->user()->role, ['admin','superadmin']) ? 6 : 5 }}"><x-ui.empty-state icon="fa-calendar-week" title="No timetable entries" message="Schedule entries will appear here once created." /></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </div>
+    </x-ui.card>
 </x-app-layout>
+

@@ -2,24 +2,19 @@
 
 namespace App\Services;
 
-use App\Models\Notification;
 use App\Models\User;
-use Illuminate\Support\Facades\Mail;
+use App\Notifications\PortalNotification;
 
 class NotificationService
 {
     /**
-     * Send a notification to a user
+     * Send a notification to a user.
      */
     public function sendNotification(User $user, string $title, string $message, string $type = 'general', array $data = [])
     {
-        return Notification::create([
-            'user_id' => $user->id,
-            'title' => $title,
-            'message' => $message,
-            'type' => $type,
-            'data' => $data,
-        ]);
+        $user->notify(new PortalNotification($title, $message, $type, $data));
+
+        return $user->notifications()->latest()->first();
     }
 
     /**
@@ -33,7 +28,7 @@ class NotificationService
             'assignment_graded' => "Your assignment '{$assignment->title}' has been graded",
         ];
 
-        $title = match($type) {
+        $title = match ($type) {
             'assignment_created' => 'New Assignment',
             'assignment_due' => 'Assignment Due Soon',
             'assignment_graded' => 'Assignment Graded',
@@ -57,7 +52,7 @@ class NotificationService
             'exam_graded' => "Your exam results for '{$exam->title}' are now available",
         ];
 
-        $title = match($type) {
+        $title = match ($type) {
             'exam_scheduled' => 'New Exam Scheduled',
             'exam_reminder' => 'Exam Reminder',
             'exam_graded' => 'Exam Results Available',
@@ -128,7 +123,7 @@ class NotificationService
      */
     public function getUnreadCount(User $user)
     {
-        return $user->notifications()->unread()->count();
+        return $user->unreadNotifications()->count();
     }
 
     /**
@@ -136,6 +131,6 @@ class NotificationService
      */
     public function markAllAsRead(User $user)
     {
-        return $user->notifications()->unread()->update(['read_at' => now()]);
+        return $user->unreadNotifications->markAsRead();
     }
 }

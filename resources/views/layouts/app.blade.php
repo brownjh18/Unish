@@ -1,185 +1,97 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
     <head>
         <meta charset="utf-8">
+        <script>
+            (function () {
+                try {
+                    var stored = localStorage.getItem('theme');
+                    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    var dark = stored ? stored === 'dark' : prefersDark;
+                    document.documentElement.classList.toggle('dark', dark);
+                } catch (e) {}
+            })();
+        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
-        <title>{{ config('app.name', 'Unish - School Portal System') }}</title>
-
-        <!-- Fonts -->
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="alternate icon" href="{{ asset('favicon.ico') }}" sizes="any">
+        <title>@isset($title){{ $title }} ? @endisset{{ config('app.name', 'Unish') }}</title>
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.bunny.net/css?family=poppins:400,500,600,700&display=swap" rel="stylesheet" />
-
-        <!-- Font Awesome for Icons -->
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|plus-jakarta-sans:500,600,700,800&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-        <style>
-            .gradient-bg {
-                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            }
-            .gradient-bg-alt {
-                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            }
-            .glass-effect {
-                backdrop-filter: blur(10px);
-                background: rgba(255, 255, 255, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-            }
-            .animate-fade-in {
-                animation: fadeIn 0.5s ease-in-out;
-            }
-            .animate-slide-up {
-                animation: slideUp 0.6s ease-out;
-            }
-            .animate-bounce-in {
-                animation: bounceIn 0.8s ease-out;
-            }
-            @keyframes fadeIn {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-            @keyframes slideUp {
-                from { transform: translateY(30px); opacity: 0; }
-                to { transform: translateY(0); opacity: 1; }
-            }
-            @keyframes bounceIn {
-                0% { transform: scale(0.3); opacity: 0; }
-                50% { transform: scale(1.05); }
-                70% { transform: scale(0.9); }
-                100% { transform: scale(1); opacity: 1; }
-            }
-            .hover-lift {
-                transition: all 0.3s ease;
-            }
-            .hover-lift:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            }
-            .scroll-smooth {
-                scroll-behavior: smooth;
-            }
-        </style>
+        <style>[x-cloak]{display:none !important}</style>
     </head>
-    <body class="font-['Inter'] antialiased scroll-smooth">
-        <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
-            @include('layouts.navigation')
+    <body data-role="{{ auth()->user()->role ?? 'student' }}" class="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+        <div x-data="{ sidebarOpen: false }" class="min-h-screen">
+            <div class="print:hidden">@include('layouts.partials.sidebar')</div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white/80 backdrop-blur-lg shadow-lg border-b border-white/20 animate-slide-up">
-                    <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-                        <div class="flex items-center justify-between">
-                            <div class="animate-fade-in">
-                                {{ $header }}
+            <div class="min-h-screen lg:pl-72 print:pl-0">
+                <div class="print:hidden">@include('layouts.partials.topbar')</div>
+
+                <main class="{{ ($fullWidth ?? false) ? 'px-0 py-0 sm:px-0 lg:px-0' : 'px-4 py-6 sm:px-6 lg:px-8' }} print:p-0">
+                    <div class="mx-auto w-full {{ $fullWidth ?? false ? 'max-w-none space-y-0' : 'max-w-[1600px] space-y-6' }} print:max-w-none print:space-y-4">
+                        @if (session('success'))
+                            <div class="print:hidden alert-auto-hide flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-200">
+                                <i class="fas fa-circle-check mt-0.5 text-emerald-500"></i>
+                                <span>{{ session('success') }}</span>
                             </div>
-                            <!-- Breadcrumb or additional header content can go here -->
-                        </div>
+                        @endif
+                        @if (session('error'))
+                            <div class="alert-auto-hide flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200">
+                                <i class="fas fa-circle-exclamation mt-0.5 text-rose-500"></i>
+                                <span>{{ session('error') }}</span>
+                            </div>
+                        @endif
+                        @if ($errors->any())
+                            <div class="print:hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200">
+                                <p class="font-semibold"><i class="fas fa-triangle-exclamation mr-1.5 text-rose-500"></i>Please fix the following</p>
+                                <ul class="mt-2 list-inside list-disc space-y-1">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        @isset($header)
+                            <div>{{ $header }}</div>
+                        @endisset
+
+                        {{ $slot }}
                     </div>
-                </header>
-            @endisset
+                </main>
 
-            <!-- Page Content -->
-            <main class="animate-fade-in">
-                {{ $slot }}
-            </main>
-
-            <!-- Floating Action Button for Mobile -->
-            <div class="fixed bottom-6 right-6 md:hidden">
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-                        class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110">
-                    <i class="fas fa-arrow-up"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        @include('layouts.footer')
-
-        <!-- Loading Overlay -->
-        <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-            <div class="bg-white rounded-lg p-6 flex items-center space-x-4">
-                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-                <span class="text-gray-700">Loading...</span>
+                <footer class="{{ ($fullWidth ?? false) ? 'px-2 pb-4 sm:px-2 lg:px-2' : 'px-4 pb-6 sm:px-6 lg:px-8' }} print:hidden">
+                    <div class="mx-auto {{ $fullWidth ?? false ? 'max-w-none' : 'max-w-[1600px]' }} border-t border-slate-200 pt-5 text-center text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                        &copy; {{ now()->format('Y') }} Unish ? School Portal System
+                    </div>
+                </footer>
             </div>
         </div>
 
         <script>
-            // Auto-hide alerts after 5 seconds
-            document.addEventListener('DOMContentLoaded', function() {
-                setTimeout(function() {
-                    const alerts = document.querySelectorAll('.alert-auto-hide');
-                    alerts.forEach(alert => {
-                        alert.style.transition = 'opacity 0.5s ease-out';
+            window.setTheme = function (theme) {
+                var dark = theme === 'dark';
+                document.documentElement.classList.toggle('dark', dark);
+                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+                document.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: dark } }));
+            };
+            window.toggleTheme = function () {
+                window.setTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+            };
+            document.addEventListener('DOMContentLoaded', function () {
+                setTimeout(function () {
+                    document.querySelectorAll('.alert-auto-hide').forEach(function (alert) {
+                        alert.style.transition = 'opacity .3s ease';
                         alert.style.opacity = '0';
-                        setTimeout(() => alert.remove(), 500);
+                        setTimeout(function () { alert.remove(); }, 350);
                     });
-                }, 5000);
-
-                // Add loading states to forms
-                document.querySelectorAll('form').forEach(form => {
-                    form.addEventListener('submit', function() {
-                        const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
-                        if (submitBtn) {
-                            submitBtn.disabled = true;
-                            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
-                        }
-                    });
-                });
-
-                // Smooth scrolling for anchor links
-                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                    anchor.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        const target = document.querySelector(this.getAttribute('href'));
-                        if (target) {
-                            target.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }
-                    });
-                });
+                }, 6000);
             });
-
-            // Utility functions
-            function showLoading() {
-                document.getElementById('loading-overlay').classList.remove('hidden');
-            }
-
-            function hideLoading() {
-                document.getElementById('loading-overlay').classList.add('hidden');
-            }
-
-            // Toast notification system
-            function showToast(message, type = 'success') {
-                const toast = document.createElement('div');
-                toast.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 ${
-                    type === 'success' ? 'bg-green-500' :
-                    type === 'error' ? 'bg-red-500' :
-                    type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'
-                } text-white`;
-                toast.innerHTML = `
-                    <div class="flex items-center">
-                        <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'} mr-2"></i>
-                        <span>${message}</span>
-                    </div>
-                `;
-                document.body.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.transform = 'translateX(0)';
-                }, 100);
-
-                setTimeout(() => {
-                    toast.style.transform = 'translateX(full)';
-                    setTimeout(() => toast.remove(), 300);
-                }, 3000);
-            }
         </script>
+        @stack('scripts')
     </body>
 </html>

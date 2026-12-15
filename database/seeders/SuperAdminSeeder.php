@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class SuperAdminSeeder extends Seeder
@@ -15,7 +14,7 @@ class SuperAdminSeeder extends Seeder
     public function run(): void
     {
         // Create superadmin user if it doesn't exist
-        if (!User::where('email', 'superadmin@unish.com')->exists()) {
+        if (! User::where('email', 'superadmin@unish.com')->exists()) {
             User::create([
                 'name' => 'Unish Super Admin',
                 'email' => 'superadmin@unish.com',

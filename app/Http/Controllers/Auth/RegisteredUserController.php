@@ -45,7 +45,7 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         // Send welcome email
-        $emailService = new EmailService();
+        $emailService = new EmailService;
         $emailService->sendWelcomeEmail($user);
 
         Auth::login($user);

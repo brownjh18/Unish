@@ -1,116 +1,56 @@
 <x-app-layout>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('Create New User') }}
-    </h2>
-</x-slot>
+    <x-ui.page-header
+        title="Add a user"
+        subtitle="Create a new account for a student, teacher or administrator."
+        icon="fa-user-plus"
+        eyebrow="School workspace"
+    >
+        <x-ui.button :href="route('admin.users.index')" variant="secondary" icon="fa-arrow-left" size="sm">Back to users</x-ui.button>
+    </x-ui.page-header>
 
-<div class="py-12">
-    <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-        <!-- Header Section -->
-        <div class="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 overflow-hidden shadow-2xl sm:rounded-2xl mb-8 border border-blue-500">
-            <div class="p-6 lg:p-8 bg-gradient-to-r from-blue-600/90 to-blue-800/90 backdrop-blur-sm">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
-                        <i class="fas fa-user-plus text-black text-xl"></i>
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <div class="xl:col-span-2">
+            <x-ui.card title="Account details" subtitle="The user can sign in immediately after creation." icon="fa-id-card">
+                <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-5">
+                    @csrf
+
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div class="sm:col-span-2">
+                            <x-ui.input name="name" label="Full name" :value="old('name')" required placeholder="e.g. Amina Okello" />
+                        </div>
+                        <div class="sm:col-span-2">
+                            <x-ui.input name="email" type="email" label="Email address" :value="old('email')" required placeholder="name@school.ac.ug" />
+                        </div>
+                        <x-ui.select name="role" label="Role" :options="['student' => 'Student', 'teacher' => 'Teacher', 'admin' => 'Administrator']" :selected="old('role')" required />
+                        <x-ui.input name="phone_number" label="Phone (optional)" :value="old('phone_number')" placeholder="+256 ..." />
+                        <x-ui.input name="password" type="password" label="Password" required hint="At least 8 characters" />
+                        <x-ui.input name="password_confirmation" type="password" label="Confirm password" required />
                     </div>
-                    <div class="ml-4">
-                        <h1 class="text-2xl font-bold text-black">
-                            Create New User
-                        </h1>
-                        <p class="mt-2 text-blue-100 leading-relaxed">
-                            Add a new user to your school portal with appropriate role and permissions.
-                        </p>
+
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                        <x-ui.button :href="route('admin.users.index')" variant="secondary">Cancel</x-ui.button>
+                        <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Create user</x-ui.button>
                     </div>
-                </div>
+                </form>
+            </x-ui.card>
+        </div>
+
+        <x-ui.card title="Role guide" icon="fa-circle-info">
+            <div class="space-y-3">
+                @foreach ([
+                    ['success', 'fa-user-graduate', 'Student', 'Learns, submits assignments and views results.'],
+                    ['violet', 'fa-chalkboard-user', 'Teacher', 'Runs classes, marks work and posts resources.'],
+                    ['warning', 'fa-user-shield', 'Administrator', 'Manages the whole school workspace.'],
+                ] as [$tone, $icon, $label, $description])
+                    <div class="flex items-start gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
+                        <span class="icon-tile h-9 w-9 shrink-0 text-xs"><i class="fas {{ $icon }}"></i></span>
+                        <div>
+                            <x-ui.badge :tone="$tone">{{ $label }}</x-ui.badge>
+                            <p class="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ $description }}</p>
+                        </div>
+                    </div>
+                @endforeach
             </div>
-        </div>
-
-        <!-- Create User Form -->
-        <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-            <form method="POST" action="{{ route('admin.users.store') }}" class="p-6 lg:p-8">
-                @csrf
-
-                <!-- Name -->
-                <div class="mb-6">
-                    <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
-                        Full Name <span class="text-red-500">*</span>
-                    </label>
-                    <input id="name" type="text" name="name" value="{{ old('name') }}"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('name') border-red-500 @enderror"
-                           placeholder="Enter full name" required>
-                    @error('name')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Email -->
-                <div class="mb-6">
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                        Email Address <span class="text-red-500">*</span>
-                    </label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('email') border-red-500 @enderror"
-                           placeholder="Enter email address" required>
-                    @error('email')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Role -->
-                <div class="mb-6">
-                    <label for="role" class="block text-sm font-medium text-gray-700 mb-2">
-                        User Role <span class="text-red-500">*</span>
-                    </label>
-                    <select id="role" name="role"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('role') border-red-500 @enderror" required>
-                        <option value="">Select a role</option>
-                        <option value="student" {{ old('role') == 'student' ? 'selected' : '' }}>Student</option>
-                        <option value="teacher" {{ old('role') == 'teacher' ? 'selected' : '' }}>Teacher</option>
-                        <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Administrator</option>
-                    </select>
-                    @error('role')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Password -->
-                <div class="mb-6">
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
-                        Password <span class="text-red-500">*</span>
-                    </label>
-                    <input id="password" type="password" name="password"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 @error('password') border-red-500 @enderror"
-                           placeholder="Enter password" required>
-                    @error('password')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                <!-- Confirm Password -->
-                <div class="mb-8">
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">
-                        Confirm Password <span class="text-red-500">*</span>
-                    </label>
-                    <input id="password_confirmation" type="password" name="password_confirmation"
-                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
-                           placeholder="Confirm password" required>
-                </div>
-
-                <!-- Submit Buttons -->
-                <div class="flex items-center justify-between">
-                    <a href="{{ route('admin.users.index') }}"
-                       class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200">
-                        <i class="fas fa-arrow-left mr-2"></i>Back to Users
-                    </a>
-
-                    <button type="submit"
-                            class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105">
-                        <i class="fas fa-save mr-2"></i>Create User
-                    </button>
-                </div>
-            </form>
-        </div>
+        </x-ui.card>
     </div>
-</div>
 </x-app-layout>

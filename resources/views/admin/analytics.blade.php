@@ -1,281 +1,148 @@
+﻿@php
+    $totalUsers = $totalStudents + $totalTeachers + $totalAdmins;
+    $gradedRate = $totalAssignments > 0 ? min(100, round(($gradedAssignments / max($totalAssignments, 1)) * 100)) : 0;
+    $maxRevenue = collect($monthlyData)->max('revenue') ?: 1;
+    $maxEnrolment = collect($monthlyData)->max('students') ?: 1;
+@endphp
+
 <x-app-layout>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('School Analytics') }}
-    </h2>
-</x-slot>
+    <x-ui.page-header
+        title="Analytics"
+        subtitle="A complete picture of enrolment, academics and finances at your school."
+        icon="fa-chart-pie"
+        eyebrow="School workspace"
+    >
+        <x-ui.button :href="route('admin.reports.index')" variant="secondary" icon="fa-file-export" size="sm">Reports</x-ui.button>
+        <x-ui.button :href="route('admin.finance.analytics')" variant="primary" icon="fa-chart-line" size="sm">Finance analytics</x-ui.button>
+    </x-ui.page-header>
 
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <!-- Welcome Section -->
-        <div class="bg-gradient-to-r from-purple-600 via-purple-700 to-purple-800 overflow-hidden shadow-2xl sm:rounded-2xl mb-8 border border-purple-500">
-            <div class="p-6 lg:p-8 bg-gradient-to-r from-purple-600/90 to-purple-800/90 backdrop-blur-sm">
-                <div class="flex items-center">
-                    <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-xl flex items-center justify-center shadow-lg">
-                        <i class="fas fa-chart-bar text-black text-xl"></i>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <x-ui.stat label="Students" :value="number_format($totalStudents)" icon="fa-user-graduate" tone="accent" :hint="$totalClasses.' classes'" />
+        <x-ui.stat label="Teachers" :value="number_format($totalTeachers)" icon="fa-chalkboard-user" tone="violet" :hint="$totalCourses.' courses'" />
+        <x-ui.stat label="Average grade" :value="$averageGrade ? number_format($averageGrade, 1).'%' : 'â€”'" icon="fa-ranking-star" tone="emerald" :hint="$gradedAssignments.' graded'" />
+        <x-ui.stat label="Revenue" :value="'$'.number_format($totalRevenue ?? 0, 0)" icon="fa-sack-dollar" tone="amber" :hint="'$'.number_format($monthlyRevenue ?? 0, 0).' this month'" />
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <x-ui.card class="xl:col-span-2" title="Revenue trend" subtitle="Completed payments over the last 6 months" icon="fa-chart-column">
+            <div class="flex h-56 items-end justify-between gap-3">
+                @foreach ($monthlyData as $month)
+                    @php $height = $maxRevenue > 0 ? max(4, round(($month['revenue'] / $maxRevenue) * 100)) : 4; @endphp
+                    <div class="flex flex-1 flex-col items-center justify-end gap-2">
+                        <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${{ number_format($month['revenue'], 0) }}</span>
+                        <div class="accent-gradient w-full rounded-t-lg transition-all duration-500" style="height: {{ $height }}%"></div>
+                        <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $month['month'] }}</span>
                     </div>
-                    <h1 class="ml-4 text-2xl font-bold text-black">
-                        School Analytics Dashboard
-                    </h1>
-                </div>
-
-                <p class="mt-4 text-purple-100 leading-relaxed">
-                    Comprehensive insights into your school's performance, student progress, and operational metrics.
-                </p>
+                @endforeach
             </div>
-        </div>
+        </x-ui.card>
 
-        <!-- Key Metrics -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="bg-gradient-to-r from-blue-500 to-blue-600 overflow-hidden shadow-2xl sm:rounded-2xl border border-blue-400">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-users text-black text-xl"></i>
-                        </div>
-                        <div class="ml-5 w-0 flex-1">
-                            <dl>
-                                <dt class="text-sm font-medium text-blue-100 truncate">
-                                    Total Students
-                                </dt>
-                                <dd class="text-2xl font-bold text-black">
-                                    {{ $totalStudents ?? 0 }}
-                                </dd>
-                            </dl>
-                        </div>
-                    </div>
-                </div>
+        <x-ui.card title="User distribution" subtitle="Accounts by role" icon="fa-chart-pie">
+            <div class="space-y-4">
+                <x-ui.progress :value="$totalStudents" :max="max($totalUsers, 1)" label="Students" :hint="$totalStudents.' accounts'" />
+                <x-ui.progress :value="$totalTeachers" :max="max($totalUsers, 1)" label="Teachers" :hint="$totalTeachers.' accounts'" />
+                <x-ui.progress :value="$totalAdmins" :max="max($totalUsers, 1)" label="Administrators" :hint="$totalAdmins.' accounts'" />
             </div>
+            <x-slot name="footer">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-500 dark:text-slate-400">Total accounts</span>
+                    <span class="font-bold text-slate-900 dark:text-white">{{ number_format($totalUsers) }}</span>
+                </div>
+            </x-slot>
+        </x-ui.card>
+    </div>
 
-            <div class="bg-gradient-to-r from-green-500 to-green-600 overflow-hidden shadow-2xl sm:rounded-2xl border border-green-400">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-user-tag text-black text-xl"></i>
-                        </div>
-                        <div class="ml-5 w-0 flex-1">
-                            <dl>
-                                <dt class="text-sm font-medium text-green-100 truncate">
-                                    Total Teachers
-                                </dt>
-                                <dd class="text-2xl font-bold text-black">
-                                    {{ $totalTeachers ?? 0 }}
-                                </dd>
-                            </dl>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-r from-orange-500 to-orange-600 overflow-hidden shadow-2xl sm:rounded-2xl border border-orange-400">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-building text-black text-xl"></i>
-                        </div>
-                        <div class="ml-5 w-0 flex-1">
-                            <dl>
-                                <dt class="text-sm font-medium text-orange-100 truncate">
-                                    Total Classes
-                                </dt>
-                                <dd class="text-2xl font-bold text-black">
-                                    {{ $totalClasses ?? 0 }}
-                                </dd>
-                            </dl>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-r from-purple-500 to-purple-600 overflow-hidden shadow-2xl sm:rounded-2xl border border-purple-400">
-                <div class="p-6">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-book text-black text-xl"></i>
-                        </div>
-                        <div class="ml-5 w-0 flex-1">
-                            <dl>
-                                <dt class="text-sm font-medium text-purple-100 truncate">
-                                    Total Courses
-                                </dt>
-                                <dd class="text-2xl font-bold text-black">
-                                    {{ $totalCourses ?? 0 }}
-                                </dd>
-                            </dl>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            <!-- User Distribution Chart -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-chart-pie text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">User Distribution</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
-                        <div class="text-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-chart-pie text-black text-xl"></i>
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <x-ui.card class="xl:col-span-2" title="Class performance" subtitle="Average grade by class" icon="fa-chart-line">
+            <div class="space-y-4">
+                @forelse ($classPerformance as $performance)
+                    <div>
+                        <div class="mb-1.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                    <i class="fas fa-layer-group"></i>
+                                </span>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ $performance['class']->name }}</p>
+                                    <p class="text-[11px] text-slate-400">{{ $performance['student_count'] }} students</p>
+                                </div>
                             </div>
-                            <p class="text-gray-500 font-medium">User Analytics Chart</p>
-                            <p class="text-sm text-gray-400 mt-1">Interactive chart will be displayed here</p>
-                            <p class="text-xs text-gray-300 mt-2">Students: {{ $totalStudents ?? 0 }} | Teachers: {{ $totalTeachers ?? 0 }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Performance Trends -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-chart-line text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">Performance Trends</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
-                        <div class="text-center">
-                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-chart-line text-black text-xl"></i>
-                            </div>
-                            <p class="text-gray-500 font-medium">Performance Analytics Chart</p>
-                            <p class="text-sm text-gray-400 mt-1">Interactive chart will be displayed here</p>
-                            <p class="text-xs text-gray-300 mt-2">Track student performance over time</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Detailed Analytics -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Recent Activity -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-clock text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">Recent Activity</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="space-y-4">
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                                <i class="fas fa-user-plus text-blue-600 text-xs"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium text-gray-900">New student enrolled</p>
-                                <p class="text-xs text-gray-500">2 hours ago</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                                <i class="fas fa-clipboard-list text-green-600 text-xs"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium text-gray-900">Assignment submitted</p>
-                                <p class="text-xs text-gray-500">4 hours ago</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center space-x-3">
-                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                                <i class="fas fa-graduation-cap text-purple-600 text-xs"></i>
-                            </div>
-                            <div class="flex-1">
-                                <p class="text-sm font-medium text-gray-900">Course completed</p>
-                                <p class="text-xs text-gray-500">1 day ago</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- System Health -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-green-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-heartbeat text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">System Health</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Database</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                <i class="fas fa-check-circle mr-1"></i>Healthy
+                            <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                {{ $performance['average_grade'] ? number_format($performance['average_grade'], 1).'%' : 'No data' }}
                             </span>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Storage</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                <i class="fas fa-check-circle mr-1"></i>Healthy
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Email Service</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                                <i class="fas fa-check-circle mr-1"></i>Healthy
-                            </span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Payment Gateway</span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                <i class="fas fa-exclamation-triangle mr-1"></i>Configure
-                            </span>
-                        </div>
+                        <x-ui.progress :value="$performance['average_grade'] ?? 0" />
                     </div>
-                </div>
+                @empty
+                    <x-ui.empty-state icon="fa-layer-group" title="No classes" message="Add classes to see performance analytics." />
+                @endforelse
             </div>
+        </x-ui.card>
 
-            <!-- Quick Stats -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-chart-bar text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">Quick Stats</h3>
+        <div class="space-y-6">
+            <x-ui.card title="Assignment completion" icon="fa-tasks">
+                <x-ui.progress :value="$gradedRate" label="Graded vs created" :hint="$gradedRate.'%'" />
+                <div class="mt-4 grid grid-cols-2 gap-3 text-center">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                        <p class="text-lg font-bold text-slate-900 dark:text-white">{{ number_format($totalAssignments) }}</p>
+                        <p class="text-[11px] text-slate-500">Assignments</p>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                        <p class="text-lg font-bold text-slate-900 dark:text-white">{{ number_format($totalExams) }}</p>
+                        <p class="text-[11px] text-slate-500">Exams</p>
                     </div>
                 </div>
-                <div class="p-6">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Active Sessions</span>
-                            <span class="text-sm font-semibold text-gray-900">{{ rand(10, 50) }}</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Assignments Due</span>
-                            <span class="text-sm font-semibold text-gray-900">{{ rand(5, 20) }}</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Pending Grades</span>
-                            <span class="text-sm font-semibold text-gray-900">{{ rand(10, 30) }}</span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-sm text-gray-600">Storage Used</span>
-                            <span class="text-sm font-semibold text-gray-900">{{ rand(20, 80) }}%</span>
-                        </div>
+            </x-ui.card>
+
+            <x-ui.card title="Financial summary" icon="fa-wallet">
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-slate-500 dark:text-slate-400">Total revenue</span>
+                        <span class="font-bold text-slate-900 dark:text-white">${{ number_format($totalRevenue ?? 0, 2) }}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-slate-500 dark:text-slate-400">This month</span>
+                        <span class="font-bold text-slate-900 dark:text-white">${{ number_format($monthlyRevenue ?? 0, 2) }}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-slate-500 dark:text-slate-400">Pending invoices</span>
+                        <x-ui.badge tone="warning">${{ number_format($pendingPayments ?? 0, 2) }}</x-ui.badge>
                     </div>
                 </div>
-            </div>
+            </x-ui.card>
         </div>
     </div>
-</div>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <x-ui.card title="Most active courses" subtitle="Ranked by assignment volume" icon="fa-fire">
+            <div class="space-y-3">
+                @forelse ($topCourses as $index => $course)
+                    <div class="flex items-center gap-3">
+                        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{{ $index + 1 }}</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $course->name }}</p>
+                            <p class="text-[11px] text-slate-400">{{ $course->teacher->name ?? 'Unassigned' }}</p>
+                        </div>
+                        <x-ui.badge tone="violet">{{ $course->assignments_count }} assignments</x-ui.badge>
+                    </div>
+                @empty
+                    <x-ui.empty-state icon="fa-book-open" title="No courses" message="Course activity will appear here." />
+                @endforelse
+            </div>
+        </x-ui.card>
+
+        <x-ui.card title="Enrolment trend" subtitle="New students over the last 6 months" icon="fa-user-plus">
+            <div class="flex h-48 items-end justify-between gap-3">
+                @foreach ($monthlyData as $month)
+                    @php $height = $maxEnrolment > 0 ? max(4, round(($month['students'] / $maxEnrolment) * 100)) : 4; @endphp
+                    <div class="flex flex-1 flex-col items-center justify-end gap-2">
+                        <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{{ $month['students'] }}</span>
+                        <div class="w-full rounded-t-lg bg-emerald-400/80 transition-all duration-500 dark:bg-emerald-500/70" style="height: {{ $height }}%"></div>
+                        <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $month['month'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </x-ui.card>
+    </div>
 </x-app-layout>
+

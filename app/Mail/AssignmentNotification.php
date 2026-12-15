@@ -2,20 +2,20 @@
 
 namespace App\Mail;
 
+use App\Models\Assignment;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
-use App\Models\Assignment;
-use App\Models\User;
 
 class AssignmentNotification extends Mailable
 {
     use Queueable, SerializesModels;
 
     public $assignment;
+
     public $student;
 
     /**
@@ -33,7 +33,7 @@ class AssignmentNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Assignment: ' . $this->assignment->title,
+            subject: 'New Assignment: '.$this->assignment->title,
         );
     }
 

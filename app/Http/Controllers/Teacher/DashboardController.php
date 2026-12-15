@@ -3,15 +3,23 @@
 namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
-use App\Models\SchoolClass;
-use App\Models\Course;
 use App\Models\Assignment;
+use App\Models\Course;
 use App\Models\Exam;
-use Illuminate\Http\Request;
+use App\Models\SchoolClass;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'teacher', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $teacherId = Auth::id();
@@ -69,7 +77,7 @@ class DashboardController extends Controller
             return [
                 'class' => $class,
                 'student_count' => $class->students->count(),
-                'average_grade' => $averageGrade
+                'average_grade' => $averageGrade,
             ];
         });
 

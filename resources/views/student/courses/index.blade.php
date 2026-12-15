@@ -1,90 +1,91 @@
-<x-purity-layout>
-    <div class="purity-section">
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="purity-section-title">
-                <i class="fas fa-book mr-3"></i>My Courses
-            </h1>
-        </div>
+@php
+    $tenant = auth()->user()->tenant;
+    $label = $tenant?->courseLabel() ?? 'Course';
+    $labelPlural = $tenant?->courseLabel(true) ?? 'Courses';
+@endphp
+<x-app-layout>
+    <x-ui.page-header
+        :title="'My '.strtolower($labelPlural)"
+        :subtitle="'The '.strtolower($labelPlural).' you\'re enrolled in and available '.strtolower($labelPlural).' you can join.'"
+        icon="fa-book-open"
+        eyebrow="Student workspace"
+    />
 
-        @if($courses->count() > 0)
-            <div class="purity-grid purity-grid-2">
-                @foreach($courses as $course)
-                    <div class="purity-card">
-                        <div class="p-6">
-                            <div class="flex items-start justify-between mb-4">
-                                <div class="flex-1">
-                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                                        {{ $course->name }}
-                                    </h3>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                                        <i class="fas fa-building mr-1"></i>{{ $course->schoolClass->name }}
-                                    </p>
-                                    <p class="text-sm text-gray-500 dark:text-gray-500 mb-3">
-                                        <i class="fas fa-chalkboard-teacher mr-1"></i>Teacher: {{ $course->teacher->name ?? 'Not assigned' }}
-                                    </p>
-                                    @if($course->description)
-                                        <p class="text-sm text-gray-600 dark:text-gray-400">
-                                            {{ Str::limit($course->description, 120) }}
-                                        </p>
-                                    @endif
-                                </div>
-                                <div class="ml-4">
-                                    <div class="purity-icon-box">
-                                        <i class="fas fa-graduation-cap text-white text-lg"></i>
-                                    </div>
-                                </div>
-                            </div>
+    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <x-ui.stat :label="$labelPlural" :value="$courses->count()" icon="fa-book-open" tone="accent" />
+        <x-ui.stat label="Assignments" :value="$courses->sum(fn ($c) => $c->assignments->count())" icon="fa-tasks" tone="violet" />
+        <x-ui.stat label="Available to join" :value="$availableCourses->count()" icon="fa-circle-plus" tone="emerald" />
+    </div>
 
-                            <div class="flex items-center justify-between">
-                                <div class="text-sm text-gray-500 dark:text-gray-400">
-                                    <i class="fas fa-calendar mr-1"></i>Enrolled
-                                </div>
-                                <a href="{{ route('student.courses.show', $course) }}"
-                                   class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                    <i class="fas fa-eye mr-2"></i>View Course
-                                </a>
-                            </div>
+    <div class="space-y-8">
+        <section>
+            <h2 class="mb-4 font-display text-lg font-semibold text-slate-900 dark:text-white">Enrolled {{ strtolower($labelPlural) }}</h2>
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                @forelse ($courses as $course)
+                    <div class="surface group flex flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="icon-tile h-11 w-11"><i class="fas fa-book"></i></span>
+                            <x-ui.badge :tone="$course->is_compulsory ? 'amber' : 'neutral'">{{ $course->is_compulsory ? 'Core' : 'Elective' }}</x-ui.badge>
+                        </div>
+                        <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $course->name }}</h3>
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
+                        <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $course->description ?: 'No description provided.' }}</p>
+
+                        <div class="mt-4 flex items-center gap-2">
+                            <x-ui.badge tone="violet">{{ $course->assignments->count() }} assignments</x-ui.badge>
+                            <span class="text-[11px] text-slate-400">{{ $course->schoolClass->name ?? '' }}</span>
+                        </div>
+
+                        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+                            @if (! $course->is_compulsory)
+                                <form method="POST" action="{{ route('student.courses.unenroll', $course) }}" onsubmit="return confirm('Unenroll from this {{ strtolower($label) }}?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400">Unenroll</button>
+                                </form>
+                            @else
+                                <span></span>
+                            @endif
+                            <a href="{{ route('student.courses.show', $course) }}" class="text-xs font-semibold accent-text">Open {{ strtolower($label) }} <i class="fas fa-arrow-right ml-1 text-[10px]"></i></a>
                         </div>
                     </div>
-                @endforeach
-            </div>
-
-            <!-- Course Statistics -->
-            <div class="purity-card mt-8">
-                <div class="p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                        <i class="fas fa-chart-bar mr-2"></i>Course Overview
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-indigo-600">
-                                {{ $courses->count() }}
-                            </div>
-                            <div class="text-sm text-gray-500 dark:text-gray-400">Total Courses</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-green-600">
-                                {{ $courses->whereNotNull('teacher')->count() }}
-                            </div>
-                            <div class="text-sm text-gray-500 dark:text-gray-400">With Teachers</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-blue-600">
-                                {{ $courses->unique('schoolClass.id')->count() }}
-                            </div>
-                            <div class="text-sm text-gray-500 dark:text-gray-400">Classes</div>
-                        </div>
+                @empty
+                    <div class="md:col-span-2 xl:col-span-3">
+                        <x-ui.card>
+                            <x-ui.empty-state icon="fa-book-open" :title="'No enrolled '.strtolower($labelPlural)" :message="$labelPlural.' you\'re enrolled in will appear here.'" />
+                        </x-ui.card>
                     </div>
-                </div>
+                @endforelse
             </div>
-        @else
-            <div class="purity-card">
-                <div class="p-12 text-center">
-                    <i class="fas fa-book text-6xl text-gray-300 mb-4"></i>
-                    <h3 class="text-lg font-medium text-gray-900 dark:text-white mb-2">No Courses Yet</h3>
-                    <p class="text-gray-500 dark:text-gray-400">You are not enrolled in any courses at the moment.</p>
+        </section>
+
+        @if ($availableCourses->isNotEmpty())
+            <section>
+                <h2 class="mb-4 font-display text-lg font-semibold text-slate-900 dark:text-white">Available {{ strtolower($labelPlural) }} to join</h2>
+                <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+                    @foreach ($availableCourses as $course)
+                        <div class="surface flex flex-col p-5">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="icon-tile h-11 w-11"><i class="fas fa-book"></i></span>
+                                <x-ui.badge tone="neutral">Elective</x-ui.badge>
+                            </div>
+                            <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $course->name }}</h3>
+                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
+                            <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $course->description ?: 'No description provided.' }}</p>
+                            <div class="mt-4 flex items-center gap-2">
+                                <span class="text-[11px] text-slate-400">{{ $course->schoolClass->name ?? '' }}</span>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+                                <a href="{{ route('student.courses.show', $course) }}" class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">View details</a>
+                                <form method="POST" action="{{ route('student.courses.enroll', $course) }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i> Enrol</button>
+                                </form>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-            </div>
+            </section>
         @endif
     </div>
-</x-purity-layout>
+</x-app-layout>

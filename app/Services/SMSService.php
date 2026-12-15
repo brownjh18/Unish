@@ -25,8 +25,9 @@ class SMSService
     public function sendSMS($phoneNumber, $message)
     {
         try {
-            if (!$this->AT) {
+            if (! $this->AT) {
                 Log::warning('Africa\'s Talking not configured');
+
                 return false;
             }
 
@@ -34,21 +35,22 @@ class SMSService
             $result = $sms->send([
                 'to' => $this->formatPhoneNumber($phoneNumber),
                 'message' => $message,
-                'from' => config('services.africastalking.sender_id', env('AFRICASTALKING_SENDER_ID', 'UNISH'))
+                'from' => config('services.africastalking.sender_id', env('AFRICASTALKING_SENDER_ID', 'UNISH')),
             ]);
 
             Log::info('SMS sent successfully', [
                 'recipient' => $phoneNumber,
                 'status' => $result['status'],
-                'message_id' => $result['data']->SMSMessageData->Recipients[0]->messageId ?? null
+                'message_id' => $result['data']->SMSMessageData->Recipients[0]->messageId ?? null,
             ]);
 
             return true;
         } catch (\Exception $e) {
-            Log::error('Failed to send SMS: ' . $e->getMessage(), [
+            Log::error('Failed to send SMS: '.$e->getMessage(), [
                 'recipient' => $phoneNumber,
-                'message' => substr($message, 0, 100) . '...'
+                'message' => substr($message, 0, 100).'...',
             ]);
+
             return false;
         }
     }
@@ -70,6 +72,7 @@ class SMSService
         }
 
         Log::info("Bulk SMS sent: {$successCount} success, {$failureCount} failures");
+
         return ['success' => $successCount, 'failed' => $failureCount];
     }
 
@@ -82,7 +85,7 @@ class SMSService
         if ($dueDate) {
             $message .= ". Due: {$dueDate->format('M d, Y')}";
         }
-        $message .= ". Login to view details.";
+        $message .= '. Login to view details.';
 
         return $this->sendSMS($phoneNumber, $message);
     }
@@ -140,12 +143,12 @@ class SMSService
 
         // If it starts with 0, replace with +256 (Uganda)
         if (strpos($phoneNumber, '0') === 0) {
-            $phoneNumber = '+256' . substr($phoneNumber, 1);
+            $phoneNumber = '+256'.substr($phoneNumber, 1);
         }
 
         // If it doesn't start with +, add +
         if (strpos($phoneNumber, '+') !== 0) {
-            $phoneNumber = '+' . $phoneNumber;
+            $phoneNumber = '+'.$phoneNumber;
         }
 
         return $phoneNumber;
@@ -157,7 +160,7 @@ class SMSService
     public function checkBalance()
     {
         try {
-            if (!$this->AT) {
+            if (! $this->AT) {
                 return null;
             }
 
@@ -166,7 +169,8 @@ class SMSService
 
             return $result['data']->UserData->balance ?? null;
         } catch (\Exception $e) {
-            Log::error('Failed to check SMS balance: ' . $e->getMessage());
+            Log::error('Failed to check SMS balance: '.$e->getMessage());
+
             return null;
         }
     }

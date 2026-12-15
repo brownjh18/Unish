@@ -1,92 +1,77 @@
+@php
+    $unreadCount = auth()->user()->unreadNotifications()->count();
+@endphp
+
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Notifications') }}
-        </h2>
-    </x-slot>
+    <x-ui.page-header
+        title="Notifications"
+        subtitle="Stay up to date with activity across your workspace."
+        icon="fa-bell"
+        eyebrow="{{ ucfirst(auth()->user()->role) }} workspace"
+    >
+        <x-ui.button :href="route('notifications.preferences.edit')" variant="secondary" icon="fa-sliders" size="sm">Preferences</x-ui.button>
+        @if ($unreadCount > 0)
+            <form method="POST" action="{{ route('notifications.mark-all-read') }}">
+                @csrf
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-check-double"></i> Mark all read</button>
+            </form>
+        @endif
+    </x-ui.page-header>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900 dark:text-gray-100">
-                    <div class="flex justify-between items-center mb-6">
-                        <h3 class="text-lg font-semibold">Your Notifications</h3>
-                        <button onclick="markAllAsRead()"
-                                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
-                            Mark All as Read
-                        </button>
-                    </div>
-
-                    @if($notifications->count() > 0)
-                        <div class="space-y-4">
-                            @foreach($notifications as $notification)
-                                <div class="border rounded-lg p-4 {{ $notification->read_at ? 'bg-gray-50 dark:bg-gray-700' : 'bg-blue-50 dark:bg-blue-900/20 border-blue-200' }}">
-                                    <div class="flex justify-between items-start">
-                                        <div class="flex-1">
-                                            <h4 class="font-semibold text-gray-900 dark:text-white">
-                                                {{ $notification->title }}
-                                            </h4>
-                                            <p class="text-gray-600 dark:text-gray-300 mt-1">
-                                                {{ $notification->message }}
-                                            </p>
-                                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">
-                                                {{ $notification->created_at->diffForHumans() }}
-                                            </p>
-                                        </div>
-                                        @if(!$notification->read_at)
-                                            <button onclick="markAsRead({{ $notification->id }})"
-                                                    class="ml-4 px-3 py-1 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition">
-                                                Mark as Read
-                                            </button>
-                                        @endif
-                                    </div>
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-4">
+        <div class="xl:col-span-3">
+            <x-ui.card title="Inbox" :subtitle="$unreadCount.' unread · '.$notifications->total().' total'" icon="fa-inbox" :padded="false">
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                    @forelse ($notifications as $notification)
+                        <div class="flex items-start gap-3.5 px-5 py-4 {{ $notification->read_at ? '' : 'bg-slate-50/70 dark:bg-slate-800/40' }}">
+                            <span class="icon-tile h-10 w-10 shrink-0 text-xs">
+                                <i class="fas {{ ($notification->data['type'] ?? '') === 'payment' ? 'fa-receipt' : (($notification->data['type'] ?? '') === 'assignment_created' ? 'fa-tasks' : 'fa-bell') }}"></i>
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p class="text-sm font-bold text-slate-900 dark:text-white">{{ $notification->data['title'] ?? 'Notification' }}</p>
+                                    @if (! $notification->read_at)
+                                        <x-ui.badge tone="accent" dot>New</x-ui.badge>
+                                    @endif
                                 </div>
-                            @endforeach
+                                <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $notification->data['message'] ?? '' }}</p>
+                                <p class="mt-1.5 text-[11px] text-slate-400">{{ $notification->created_at->diffForHumans() }}</p>
+                            </div>
+                            @if (! $notification->read_at)
+                                <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-ghost btn-sm" title="Mark as read"><i class="fas fa-check"></i></button>
+                                </form>
+                            @endif
                         </div>
-
-                        <div class="mt-6">
-                            {{ $notifications->links() }}
-                        </div>
-                    @else
-                        <div class="text-center py-12">
-                            <div class="text-gray-400 dark:text-gray-600 text-6xl mb-4">🔔</div>
-                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">No notifications yet</h3>
-                            <p class="text-gray-600 dark:text-gray-300">You'll see your notifications here when you receive them.</p>
-                        </div>
-                    @endif
+                    @empty
+                        <x-ui.empty-state icon="fa-bell-slash" title="No notifications" message="You're all caught up. New updates will appear here." />
+                    @endforelse
                 </div>
-            </div>
+                <x-slot name="footer">{{ $notifications->links() }}</x-slot>
+            </x-ui.card>
+        </div>
+
+        <div class="space-y-6">
+            <x-ui.card title="Inbox summary" icon="fa-chart-simple">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Unread</span>
+                        <x-ui.badge :tone="$unreadCount > 0 ? 'accent' : 'neutral'">{{ $unreadCount }}</x-ui.badge>
+                    </div>
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
+                        <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Total</span>
+                        <x-ui.badge tone="neutral">{{ $notifications->total() }}</x-ui.badge>
+                    </div>
+                </div>
+            </x-ui.card>
+
+            <x-ui.card title="Delivery preferences" subtitle="Choose what reaches your inbox." icon="fa-sliders">
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Control email alerts for assignments, grades, payments and announcements.</p>
+                <x-slot name="footer">
+                    <x-ui.button :href="route('notifications.preferences.edit')" variant="soft" size="sm" icon="fa-gear">Manage preferences</x-ui.button>
+                </x-slot>
+            </x-ui.card>
         </div>
     </div>
-
-    <script>
-        function markAsRead(notificationId) {
-            fetch(`/notifications/${notificationId}/read`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    location.reload();
-                }
-            });
-        }
-
-        function markAllAsRead() {
-            fetch('/notifications/mark-all-read', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                }
-            })
-            .then(() => {
-                location.reload();
-            });
-        }
-    </script>
 </x-app-layout>

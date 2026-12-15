@@ -2,8 +2,8 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -13,37 +13,42 @@ class GradeNotification extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct()
+    public $student;
+
+    public $grade;
+
+    public $assignment;
+
+    public function __construct($student = null, $grade = null, $assignment = null)
     {
-        //
+        $this->student = $student;
+        $this->grade = $grade;
+        $this->assignment = $assignment;
     }
 
-    /**
-     * Get the message envelope.
-     */
     public function envelope(): Envelope
     {
+        $title = $this->assignment->title ?? 'Your assignment';
+
         return new Envelope(
-            subject: 'Grade Notification',
+            subject: 'Grade posted: '.$title,
         );
     }
 
-    /**
-     * Get the message content definition.
-     */
     public function content(): Content
     {
         return new Content(
-            markdown: 'emails.grade-notification',
+            view: 'emails.grade-notification',
+            with: [
+                'student' => $this->student,
+                'grade' => $this->grade,
+                'assignment' => $this->assignment,
+                'url' => url('/dashboard'),
+            ],
         );
     }
 
     /**
-     * Get the attachments for the message.
-     *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array

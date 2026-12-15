@@ -1,109 +1,88 @@
+@php
+    $totalStudents = $classes->sum('students_count');
+    $totalCourses = $classes->sum('courses_count');
+    $totalStreams = $classes->sum(fn ($class) => $class->streams->count());
+@endphp
+
 <x-app-layout>
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-black leading-tight">
-        {{ __('Class Management') }}
-    </h2>
-</x-slot>
+    <x-ui.page-header
+        title="Classes"
+        subtitle="Organise learners into classes, assign teachers and manage streams."
+        icon="fa-layer-group"
+        eyebrow="School workspace"
+    >
+        <x-ui.button :href="route('admin.classes.create')" variant="primary" icon="fa-plus" size="sm">Add class</x-ui.button>
+    </x-ui.page-header>
 
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <!-- Header Section -->
-        <div class="bg-gradient-to-r from-green-600 via-green-700 to-green-800 overflow-hidden shadow-2xl sm:rounded-2xl mb-8 border border-green-500">
-            <div class="p-6 lg:p-8 bg-gradient-to-r from-green-600/90 to-green-800/90 backdrop-blur-sm">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center">
-                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
-                            <i class="fas fa-building text-black text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h1 class="text-2xl font-bold text-black">
-                                Class Management
-                            </h1>
-                            <p class="mt-2 text-green-100 leading-relaxed">
-                                Manage school classes, assign teachers, and organize student groups.
-                            </p>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.classes.create') }}" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-black font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-200 transform hover:scale-105">
-                        <i class="fas fa-plus mr-2"></i>Add New Class
-                    </a>
-                </div>
-            </div>
-        </div>
+    <div class="mb-6 grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <x-ui.stat label="Classes" :value="$classes->count()" icon="fa-layer-group" tone="accent" />
+        <x-ui.stat label="Students" :value="number_format($totalStudents)" icon="fa-user-graduate" tone="emerald" />
+        <x-ui.stat label="Courses" :value="$totalCourses" icon="fa-book-open" tone="violet" />
+        <x-ui.stat label="Streams" :value="$totalStreams" icon="fa-code-branch" tone="sky" />
+    </div>
 
-        <!-- Classes Table -->
-        <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-            <div class="p-6 border-b border-gray-200">
-                <h3 class="text-lg font-semibold text-gray-900">All Classes</h3>
-                <p class="text-sm text-gray-600 mt-1">Total: {{ $classes->count() }} classes</p>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+    <x-ui.card title="All classes" :subtitle="$classes->count().' classes'" icon="fa-layer-group" :padded="false">
+        <div class="overflow-x-auto">
+            <table class="table-premium">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Class teacher</th>
+                        <th>Streams</th>
+                        <th class="text-center">Students</th>
+                        <th class="text-center">Courses</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($classes as $class)
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Class Name</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Teacher</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Students</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach($classes as $class)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex items-center">
-                                    <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center">
-                                        <i class="fas fa-building text-white text-sm"></i>
-                                    </div>
-                                    <div class="ml-4">
-                                        <div class="text-sm font-medium text-gray-900">{{ $class->name }}</div>
+                            <td>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-layer-group"></i></span>
+                                    <div class="min-w-0">
+                                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $class->name }}</p>
+                                        <p class="max-w-[16rem] truncate text-[11px] text-slate-400">{{ $class->description ?: 'No description' }}</p>
                                     </div>
                                 </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                {{ $class->teacher ? $class->teacher->name : 'No teacher assigned' }}
+                            <td>
+                                @if ($class->teacher)
+                                    <div class="flex items-center gap-2">
+                                        <x-ui.avatar :name="$class->teacher->name" size="sm" />
+                                        <span class="text-xs font-medium text-slate-700 dark:text-slate-200">{{ $class->teacher->name }}</span>
+                                    </div>
+                                @else
+                                    <span class="text-xs text-slate-400">Unassigned</span>
+                                @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                {{ $class->students->count() }} students
+                            <td>
+                                <div class="flex flex-wrap gap-1.5">
+                                    @forelse ($class->streams as $stream)
+                                        <x-ui.badge tone="accent">{{ $stream->name }}</x-ui.badge>
+                                    @empty
+                                        <span class="text-[11px] text-slate-400">No streams</span>
+                                    @endforelse
+                                </div>
                             </td>
-                            <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">
-                                {{ $class->description ?? 'No description' }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <div class="flex space-x-2">
-                                    <a href="{{ route('admin.classes.edit', $class) }}" class="text-blue-600 hover:text-blue-900">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    <form method="POST" action="{{ route('admin.classes.destroy', $class) }}" class="inline">
+                            <td class="text-center text-sm font-semibold">{{ $class->students_count }}</td>
+                            <td class="text-center text-sm font-semibold">{{ $class->courses_count }}</td>
+                            <td class="text-right">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a href="{{ route('admin.classes.edit', $class) }}" class="btn btn-ghost btn-sm" title="Edit"><i class="fas fa-pen"></i></a>
+                                    <form method="POST" action="{{ route('admin.classes.destroy', $class) }}" onsubmit="return confirm('Delete this class?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900" onclick="return confirm('Are you sure?')">
-                                            <i class="fas fa-trash"></i> Delete
-                                        </button>
+                                        <button type="submit" class="btn btn-ghost btn-sm text-rose-600 dark:text-rose-400" title="Delete"><i class="fas fa-trash"></i></button>
                                     </form>
                                 </div>
                             </td>
                         </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-
-            @if($classes->isEmpty())
-            <div class="text-center py-12">
-                <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-building text-white text-xl"></i>
-                </div>
-                <p class="text-gray-500 font-medium">No classes found</p>
-                <p class="text-sm text-gray-400 mt-1">Start by adding your first class</p>
-                <a href="{{ route('admin.classes.create') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold rounded-lg hover:from-green-600 hover:to-green-700 transition-all duration-200">
-                    <i class="fas fa-plus mr-2"></i>Add Class
-                </a>
-            </div>
-            @endif
+                    @empty
+                        <tr><td colspan="6"><x-ui.empty-state icon="fa-layer-group" title="No classes yet" message="Add your first class to start grouping learners." /></td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </div>
-</div>
+    </x-ui.card>
 </x-app-layout>

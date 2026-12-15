@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LibraryResource;
-use App\Models\Course;
 use App\Models\Assignment;
+use App\Models\Course;
+use App\Models\LibraryResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AIAssistantController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function index()
     {
         return view('ai-assistant.index');
@@ -54,16 +59,16 @@ class AIAssistantController extends Controller
         $resources = LibraryResource::where(function ($query) use ($topic) {
             if ($topic) {
                 $query->where('title', 'like', "%{$topic}%")
-                      ->orWhere('description', 'like', "%{$topic}%");
+                    ->orWhere('description', 'like', "%{$topic}%");
             }
         })
-        ->where(function ($query) use ($courses) {
-            $query->whereIn('course_id', $courses->pluck('id'))
-                  ->orWhere('is_public', true);
-        })
-        ->with('course')
-        ->take(5)
-        ->get();
+            ->where(function ($query) use ($courses) {
+                $query->whereIn('course_id', $courses->pluck('id'))
+                    ->orWhere('is_public', true);
+            })
+            ->with('course')
+            ->take(5)
+            ->get();
 
         return response()->json([
             'resources' => $resources,
@@ -81,10 +86,10 @@ class AIAssistantController extends Controller
 
         foreach ($courses as $course) {
             $assignments = Assignment::where('course_id', $course->id)
-                                   ->where('due_date', '>', now())
-                                   ->orderBy('due_date')
-                                   ->take(3)
-                                   ->get();
+                ->where('due_date', '>', now())
+                ->orderBy('due_date')
+                ->take(3)
+                ->get();
 
             $studyPlan[] = [
                 'course' => $course->name,
@@ -105,14 +110,14 @@ class AIAssistantController extends Controller
 
         return LibraryResource::where(function ($query) use ($question) {
             $query->where('title', 'like', "%{$question}%")
-                  ->orWhere('description', 'like', "%{$question}%");
+                ->orWhere('description', 'like', "%{$question}%");
         })
-        ->where(function ($query) use ($courses) {
-            $query->whereIn('course_id', $courses->pluck('id'))
-                  ->orWhere('is_public', true);
-        })
-        ->take(5)
-        ->get();
+            ->where(function ($query) use ($courses) {
+                $query->whereIn('course_id', $courses->pluck('id'))
+                    ->orWhere('is_public', true);
+            })
+            ->take(5)
+            ->get();
     }
 
     private function getUserCourses($user)
@@ -141,7 +146,7 @@ class AIAssistantController extends Controller
         $response = "I understand you're asking about: '{$question}'\n\n";
 
         if ($materials->count() > 0) {
-            $response .= "Based on the available study materials, I found " . $materials->count() . " relevant resources:\n";
+            $response .= 'Based on the available study materials, I found '.$materials->count()." relevant resources:\n";
             foreach ($materials as $material) {
                 $response .= "- {$material->title}\n";
             }
@@ -163,7 +168,7 @@ class AIAssistantController extends Controller
             $response .= "📚 Assignment Help: Read the instructions carefully, plan your approach, and don't hesitate to ask your teacher for clarification.\n\n";
         }
 
-        $response .= "Would you like me to suggest specific study resources or help with a particular topic?";
+        $response .= 'Would you like me to suggest specific study resources or help with a particular topic?';
 
         return $response;
     }

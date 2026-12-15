@@ -10,7 +10,11 @@ class SystemSettingsController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && in_array(auth()->user()->role, ['admin', 'superadmin']), 403);
+
+            return $next($request);
+        });
     }
 
     public function index()

@@ -1,271 +1,112 @@
+﻿@php
+    $teacher = auth()->user();
+    $firstName = explode(' ', trim($teacher->name))[0] ?? $teacher->name;
+    $greeting = now()->hour < 12 ? 'Good morning' : (now()->hour < 17 ? 'Good afternoon' : 'Good evening');
+@endphp
+
 <x-app-layout>
-    <!-- Hero Section -->
-    <div class="relative bg-gradient-to-br from-green-600 via-green-700 to-green-800 text-white">
-        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="text-center">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">
-                    Teacher <span class="text-yellow-300">Dashboard</span>
-                </h1>
-                <p class="text-xl text-green-100 max-w-3xl mx-auto">
-                    Comprehensive tools and insights for effective teaching and student management
-                </p>
-            </div>
-        </div>
+    <x-ui.page-header
+        :title="$greeting.', '.$firstName"
+        subtitle="Your teaching workspace — classes, learners and marking at a glance."
+        icon="fa-chalkboard-user"
+        eyebrow="Teaching workspace"
+    >
+        <x-ui.button :href="route('teacher.gradebook')" variant="secondary" icon="fa-table-list" size="sm">Gradebook</x-ui.button>
+        <x-ui.button :href="route('teacher.assignments.create')" variant="primary" icon="fa-plus" size="sm">New assignment</x-ui.button>
+    </x-ui.page-header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <x-ui.stat label="Students" :value="$totalStudents" icon="fa-user-graduate" tone="accent" :hint="$classes->count().' classes'" />
+        <x-ui.stat label="Courses" :value="$courses->count()" icon="fa-book-open" tone="violet" hint="Assigned to you" />
+        <x-ui.stat label="Assignments" :value="$totalAssignments" icon="fa-tasks" tone="emerald" :hint="$totalExams.' exams'" />
+        <x-ui.stat label="Pending grades" :value="$pendingGrades" icon="fa-pen-to-square" :tone="$pendingGrades > 0 ? 'amber' : 'slate'" hint="Awaiting marking" />
     </div>
 
-    <!-- Key Metrics -->
-    <div class="bg-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <x-ui.card class="xl:col-span-2" title="Recent submissions" subtitle="Work handed in by your learners" icon="fa-inbox">
+            <x-slot name="actions">
+                <x-ui.button :href="route('teacher.assignments.index')" variant="ghost" size="sm">All assignments</x-ui.button>
+            </x-slot>
 
-                <!-- My Classes -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-2xl shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-blue-600 text-sm font-medium">My Classes</p>
-                            <p class="text-3xl font-bold text-blue-900">{{ $classes->count() ?? 0 }}</p>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                @forelse ($recentSubmissions as $submission)
+                    <div class="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
+                        <x-ui.avatar :name="$submission->student->name ?? 'Student'" size="md" />
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $submission->student->name ?? 'Unknown student' }}</p>
+                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $submission->assignment->title ?? 'Assignment' }}</p>
                         </div>
-                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
-                        </div>
+                        @if ($submission->grade !== null)
+                            <x-ui.badge tone="success">{{ rtrim(rtrim(number_format((float)$submission->grade, 2), '0'), '.') }}%</x-ui.badge>
+                        @else
+                            <x-ui.badge tone="warning" dot>Ungraded</x-ui.badge>
+                        @endif
                     </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="text-green-600 text-sm font-medium">Active</span>
-                        <span class="text-gray-500 text-sm ml-2">classes this semester</span>
-                    </div>
-                </div>
-
-                <!-- My Courses -->
-                <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-2xl shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-green-600 text-sm font-medium">My Courses</p>
-                            <p class="text-3xl font-bold text-green-900">{{ $courses->count() ?? 0 }}</p>
-                        </div>
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="text-green-600 text-sm font-medium">Teaching</span>
-                        <span class="text-gray-500 text-sm ml-2">subjects this term</span>
-                    </div>
-                </div>
-
-                <!-- Assignments Created -->
-                <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-2xl shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-orange-600 text-sm font-medium">Assignments</p>
-                            <p class="text-3xl font-bold text-orange-900">{{ $assignments->count() ?? 0 }}</p>
-                        </div>
-                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="text-green-600 text-sm font-medium">Created</span>
-                        <span class="text-gray-500 text-sm ml-2">this semester</span>
-                    </div>
-                </div>
-
-                <!-- Exams Created -->
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-2xl shadow-lg">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <p class="text-purple-600 text-sm font-medium">Exams Created</p>
-                            <p class="text-3xl font-bold text-purple-900">{{ $exams->count() ?? 0 }}</p>
-                        </div>
-                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex items-center">
-                        <span class="text-green-600 text-sm font-medium">Scheduled</span>
-                        <span class="text-gray-500 text-sm ml-2">for students</span>
-                    </div>
-                </div>
+                @empty
+                    <x-ui.empty-state icon="fa-inbox" title="No submissions yet" message="Submissions will appear here as learners hand in their work." />
+                @endforelse
             </div>
-        </div>
+        </x-ui.card>
+
+        <x-ui.card title="Upcoming exams" subtitle="Next 7 days" icon="fa-file-pen">
+            <div class="space-y-3">
+                @forelse ($upcomingExams as $exam)
+                    <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-3 dark:border-slate-700 dark:bg-slate-800/50">
+                        <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $exam->title }}</p>
+                        <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $exam->course->name ?? 'Course' }}</p>
+                        <div class="mt-2.5 flex items-center gap-2">
+                            <x-ui.badge tone="info">{{ optional($exam->exam_date)->format('M d, H:i') }}</x-ui.badge>
+                            <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $exam->duration }} min</span>
+                        </div>
+                    </div>
+                @empty
+                    <x-ui.empty-state icon="fa-calendar-check" title="Nothing scheduled" message="No exams in the next seven days." />
+                @endforelse
+            </div>
+        </x-ui.card>
     </div>
 
-    <!-- Quick Actions -->
-    <div class="bg-gray-50 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-                <p class="text-xl text-gray-600">Essential teaching tools at your fingertips</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-
-        <!-- Recent Activity Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            <!-- Recent Assignments -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-clipboard-list text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">Recent Assignments</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    @if($assignments && $assignments->count() > 0)
-                        <div class="space-y-4">
-                            @foreach($assignments->take(5) as $assignment)
-                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                                    <div>
-                                        <h4 class="font-medium text-gray-900">{{ $assignment->title }}</h4>
-                                        <p class="text-sm text-gray-600">{{ $assignment->course->name ?? 'N/A' }}</p>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-sm font-medium text-gray-900">
-                                            Due: {{ $assignment->due_date ? $assignment->due_date->format('M d') : 'No due date' }}
-                                        </p>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-                                            {{ $assignment->due_date && $assignment->due_date->isPast() ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800' }}">
-                                            {{ $assignment->due_date && $assignment->due_date->isPast() ? 'Overdue' : 'Active' }}
-                                        </span>
-                                    </div>
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+        <x-ui.card class="xl:col-span-2" title="Class performance" subtitle="Average learner grade by class" icon="fa-chart-line">
+            <div class="space-y-4">
+                @forelse ($classPerformance as $performance)
+                    <div>
+                        <div class="mb-1.5 flex items-center justify-between gap-3">
+                            <div class="flex min-w-0 items-center gap-2.5">
+                                <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-layer-group"></i></span>
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $performance['class']->name }}</p>
+                                    <p class="text-[11px] text-slate-400">{{ $performance['student_count'] }} students</p>
                                 </div>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="text-center py-8">
-                            <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-clipboard-list text-black text-xl"></i>
                             </div>
-                            <p class="text-gray-500 font-medium">No assignments yet</p>
-                            <p class="text-sm text-gray-400 mt-1">Create your first assignment to get started</p>
+                            <span class="shrink-0 text-sm font-bold text-slate-700 dark:text-slate-200">
+                                {{ $performance['average_grade'] ? number_format($performance['average_grade'], 1).'%' : 'No data' }}
+                            </span>
                         </div>
-                    @endif
-                </div>
+                        <x-ui.progress :value="$performance['average_grade'] ?? 0" />
+                    </div>
+                @empty
+                    <x-ui.empty-state icon="fa-layer-group" title="No classes assigned" message="Classes will appear here once an administrator assigns them to you." />
+                @endforelse
             </div>
+        </x-ui.card>
 
-            <!-- Upcoming Exams -->
-            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-2xl border border-gray-200">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center">
-                        <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
-                            <i class="fas fa-file-alt text-black"></i>
-                        </div>
-                        <h3 class="ml-3 text-lg font-semibold text-gray-900">Upcoming Exams</h3>
-                    </div>
-                </div>
-                <div class="p-6">
-                    @if($exams && $exams->count() > 0)
-                        <div class="space-y-4">
-                            @foreach($exams->take(5) as $exam)
-                                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                                    <div>
-                                        <h4 class="font-medium text-gray-900">{{ $exam->title }}</h4>
-                                        <p class="text-sm text-gray-600">{{ $exam->course->name ?? 'N/A' }}</p>
-                                    </div>
-                                    <div class="text-right">
-                                        <p class="text-sm font-medium text-gray-900">
-                                            {{ $exam->exam_date ? $exam->exam_date->format('M d, Y') : 'No date set' }}
-                                        </p>
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                            {{ $exam->duration ?? 'N/A' }} mins
-                                        </span>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    @else
-                        <div class="text-center py-8">
-                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <i class="fas fa-file-alt text-black text-xl"></i>
-                            </div>
-                            <p class="text-gray-500 font-medium">No exams scheduled</p>
-                            <p class="text-sm text-gray-400 mt-1">Create your first exam to get started</p>
-                        </div>
-                    @endif
-                </div>
+        <x-ui.card title="Quick actions" icon="fa-bolt">
+            <div class="grid grid-cols-2 gap-3">
+                @foreach ([
+                    ['teacher.courses', 'fa-book-open', 'Courses'],
+                    ['teacher.classes.index', 'fa-layer-group', 'Classes'],
+                    ['teacher.students.index', 'fa-user-graduate', 'Students'],
+                    ['teacher.exams.index', 'fa-file-pen', 'Exams'],
+                    ['teacher.resources.index', 'fa-folder-open', 'Resources'],
+                    ['timetable.index', 'fa-calendar-days', 'Timetable'],
+                ] as [$route, $icon, $label])
+                    <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-200">
+                        <span class="icon-tile h-10 w-10 text-sm transition group-hover:scale-105"><i class="fas {{ $icon }}"></i></span>
+                        <span class="text-center">{{ $label }}</span>
+                    </a>
+                @endforeach
             </div>
-        </div>
-
-                <!-- Create Assignment -->
-                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Create Assignment</h3>
-                    <p class="text-gray-600 text-center mb-6">Create assignments with deadlines and detailed instructions</p>
-                    <a href="{{ route('teacher.assignments.create') }}"
-                        class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 transition duration-300 text-center block">
-                        Create Assignment
-                    </a>
-                </div>
-
-                <!-- Create Exam -->
-                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Create Exam</h3>
-                    <p class="text-gray-600 text-center mb-6">Schedule and create exams with custom questions</p>
-                    <a href="{{ route('teacher.exams.create') }}"
-                        class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition duration-300 text-center block">
-                        Create Exam
-                    </a>
-                </div>
-
-                <!-- Upload Resource -->
-                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">Upload Resource</h3>
-                    <p class="text-gray-600 text-center mb-6">Share study materials and resources with students</p>
-                    <a href="{{ route('teacher.resources.create') }}"
-                        class="w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-orange-600 hover:to-orange-700 transition duration-300 text-center block">
-                        Upload Resource
-                    </a>
-                </div>
-
-                <!-- View Classes -->
-                <div class="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                    <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4 text-center">View Classes</h3>
-                    <p class="text-gray-600 text-center mb-6">Manage classes and track student progress</p>
-                    <a href="{{ route('teacher.classes.index') }}"
-                        class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-purple-700 transition duration-300 text-center block">
-                        View Classes
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Teaching Overview -->
-    <div class="bg-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-900 mb-4">Teaching Overview</h2>
-                <p class="text-xl text-gray-600">Monitor your teaching activities and student engagement</p>
-            </div>
-        </div>
+        </x-ui.card>
     </div>
 </x-app-layout>

@@ -27,7 +27,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            'email' => ['required', 'string'], // email or student/staff number
             'password' => ['required', 'string'],
         ];
     }
@@ -41,7 +41,20 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $login = trim((string) $this->input('email'));
+        $password = (string) $this->input('password');
+        $remember = $this->boolean('remember');
+
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'student_number';
+        $credentials = [$field => $login, 'password' => $password];
+
+        $ok = Auth::attempt($credentials, $remember);
+        if (! $ok && $field === 'student_number') {
+            // fallback: allow email typed without validation edge cases
+            $ok = Auth::attempt(['email' => $login, 'password' => $password], $remember);
+        }
+
+        if (! $ok) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

@@ -2,24 +2,34 @@
 
 namespace App\Models;
 
+use App\Traits\HasTenantScope;
 use Illuminate\Database\Eloquent\Model;
 use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 class Achievement extends Model
 {
-    use BelongsToTenant;
+    use BelongsToTenant, HasTenantScope;
 
     protected $fillable = [
-        'user_id',
+        'tenant_id',
+        'student_id',
         'title',
         'description',
-        'icon',
-        'points',
         'type',
+        'awarded_at',
     ];
+
+    protected $casts = [
+        'awarded_at' => 'datetime',
+    ];
+
+    public function student()
+    {
+        return $this->belongsTo(User::class, 'student_id');
+    }
 
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'student_id');
     }
 }

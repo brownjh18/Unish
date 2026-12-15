@@ -3,15 +3,22 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Models\SchoolClass;
 use App\Models\Assignment;
 use App\Models\Exam;
-use App\Models\AssignmentSubmission;
-use Illuminate\Http\Request;
+use App\Models\SchoolClass;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'student', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $studentId = Auth::id();
@@ -38,7 +45,7 @@ class DashboardController extends Controller
 
         // Get submitted assignments
         $submittedAssignments = $assignments->filter(function ($assignment) {
-            return !$assignment->submissions->isEmpty();
+            return ! $assignment->submissions->isEmpty();
         });
 
         // Get graded assignments

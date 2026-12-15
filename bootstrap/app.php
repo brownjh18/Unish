@@ -13,6 +13,18 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
+            'tenant.verified' => \App\Http\Middleware\EnsureTenantIsVerified::class,
+        ]);
+
+        // Pesapal IPN requests are server-to-server and carry no CSRF token.
+        $middleware->validateCsrfTokens(except: [
+            'register/payment/ipn',
+        ]);
+
+        $middleware->web(append: [
+            \App\Http\Middleware\SetTenantContext::class,
+            \App\Http\Middleware\EnsureTenantIsVerified::class,
+            \App\Http\Middleware\LogActivity::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

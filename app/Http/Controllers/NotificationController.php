@@ -2,38 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Notification;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
     public function index()
     {
-        $notifications = auth()->user()->notifications()
-            ->orderBy('created_at', 'desc')
+        $notifications = auth()->user()
+            ->notifications()
             ->paginate(20);
 
         return view('notifications.index', compact('notifications'));
     }
 
-    public function markAsRead(Request $request, Notification $notification)
+    public function markAsRead(Request $request, string $id)
     {
-        // Ensure the notification belongs to the authenticated user
-        if ($notification->user_id !== auth()->id()) {
-            abort(403);
+        $notification = auth()->user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+
+        if ($request->wantsJson()) {
+            return response()->json(['success' => true]);
         }
 
-        $notification->update(['read_at' => now()]);
-
-        return response()->json(['success' => true]);
+        return redirect()->back()->with('success', 'Notification marked as read.');
     }
 
     public function markAllAsRead()
     {
-        auth()->user()->notifications()
-            ->whereNull('read_at')
-            ->update(['read_at' => now()]);
+        auth()->user()->unreadNotifications->markAsRead();
 
-        return redirect()->back()->with('success', 'All notifications marked as read');
+        return redirect()->back()->with('success', 'All notifications marked as read.');
     }
 }

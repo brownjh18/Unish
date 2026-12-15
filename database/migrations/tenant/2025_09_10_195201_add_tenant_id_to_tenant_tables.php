@@ -26,7 +26,7 @@ return new class extends Migration
             'payments',
             'grading_scales',
             'notifications',
-            'achievements'
+            'achievements',
         ];
 
         foreach ($tables as $tableName) {
@@ -58,7 +58,7 @@ return new class extends Migration
             'payments',
             'grading_scales',
             'notifications',
-            'achievements'
+            'achievements',
         ];
 
         foreach ($tables as $tableName) {

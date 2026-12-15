@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Invoice;
 use App\Models\Payment;
 use App\Services\StripePaymentService;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -23,10 +23,12 @@ class PaymentController extends Controller
      */
     public function show(Invoice $invoice): View
     {
-        // Ensure user can only pay their own invoices
-        if ($invoice->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+        $user = auth()->user();
+        if ($invoice->student_id !== $user->id && $user->role !== 'admin') {
             abort(403, 'Unauthorized');
         }
+
+        $invoice->load(['student', 'payments']);
 
         return view('payments.show', compact('invoice'));
     }
@@ -37,22 +39,18 @@ class PaymentController extends Controller
     public function createPaymentIntent(Request $request, Invoice $invoice): JsonResponse
     {
         try {
-            // Validate request
             $request->validate([
                 'amount' => 'required|numeric|min:0.01',
             ]);
 
-            // Ensure user can only pay their own invoices
-            if ($invoice->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+            $user = auth()->user();
+            if ($invoice->student_id !== $user->id && $user->role !== 'admin') {
                 return response()->json(['error' => 'Unauthorized'], 403);
             }
 
-            // Check if invoice is already paid
             if ($invoice->status === 'paid') {
                 return response()->json(['error' => 'Invoice already paid'], 400);
             }
-
-            $user = auth()->user();
 
             $paymentIntent = $this->stripeService->createPaymentIntent($invoice, $user);
 
@@ -73,18 +71,15 @@ class PaymentController extends Controller
     {
         $paymentIntentId = $request->query('payment_intent');
 
-        try {
-            // Find the payment by transaction ID
-            $payment = Payment::where('transaction_id', $paymentIntentId)->first();
+        $payment = Payment::with(['invoice.student'])
+            ->where('transaction_id', $paymentIntentId)
+            ->first();
 
-            if (!$payment) {
-                return view('payments.failed', ['message' => 'Payment not found']);
-            }
-
-            return view('payments.success', compact('payment'));
-        } catch (\Exception $e) {
-            return view('payments.failed', ['message' => 'Payment verification failed']);
+        if (! $payment) {
+            return view('payments.failed', ['message' => 'Payment not found']);
         }
+
+        return view('payments.success', compact('payment'));
     }
 
     /**
@@ -100,11 +95,11 @@ class PaymentController extends Controller
 
             if ($result) {
                 return response()->json(['status' => 'success']);
-            } else {
-                return response()->json(['status' => 'error'], 400);
             }
-        } catch (\Exception $e) {
+
             return response()->json(['status' => 'error'], 400);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 400);
         }
     }
 
@@ -116,12 +111,14 @@ class PaymentController extends Controller
         $user = auth()->user();
 
         if ($user->role === 'admin') {
-            $payments = Payment::with(['user', 'invoice'])
+            $payments = Payment::with(['invoice.student'])
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
         } else {
-            $payments = Payment::where('user_id', $user->id)
-                ->with('invoice')
+            $payments = Payment::whereHas('invoice', function ($q) use ($user) {
+                $q->where('student_id', $user->id);
+            })
+                ->with(['invoice.student'])
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
         }
@@ -135,13 +132,12 @@ class PaymentController extends Controller
     public function refund(Request $request, Payment $payment): JsonResponse
     {
         try {
-            // Only admins can process refunds
             if (auth()->user()->role !== 'admin') {
                 return response()->json(['error' => 'Unauthorized'], 403);
             }
 
             $request->validate([
-                'amount' => 'nullable|numeric|min:0.01|max:' . $payment->amount,
+                'amount' => 'nullable|numeric|min:0.01|max:'.$payment->amount,
                 'reason' => 'required|string|max:255',
             ]);
 
@@ -153,8 +149,8 @@ class PaymentController extends Controller
 
             return response()->json([
                 'success' => true,
-                'refund_id' => $refund->id,
-                'amount' => $refund->amount / 100,
+                'refund_id' => $refund->id ?? null,
+                'amount' => isset($refund->amount) ? $refund->amount / 100 : $request->amount,
             ]);
 
         } catch (\Exception $e) {
@@ -178,18 +174,18 @@ class PaymentController extends Controller
     }
 
     /**
-     * Generate invoice PDF
+     * Generate invoice PDF / printable view
      */
     public function downloadInvoice(Invoice $invoice)
     {
-        // Ensure user can only access their own invoices
-        if ($invoice->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+        $user = auth()->user();
+        if ($invoice->student_id !== $user->id && $user->role !== 'admin') {
             abort(403, 'Unauthorized');
         }
 
-        // Generate PDF (you would implement PDF generation here)
-        // For now, return a simple response
-        return response()->download(/* PDF file path */);
+        $invoice->load(['student', 'payments']);
+
+        return view('payments.invoice-print', compact('invoice'));
     }
 
     /**
@@ -201,17 +197,19 @@ class PaymentController extends Controller
             abort(403, 'Unauthorized');
         }
 
-        // Get payment statistics
         $totalRevenue = Payment::where('status', 'completed')->sum('amount');
         $monthlyRevenue = Payment::where('status', 'completed')
             ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
             ->sum('amount');
         $pendingPayments = Invoice::where('status', 'pending')->sum('amount');
+        $recentPayments = Payment::with(['invoice.student'])->latest()->take(10)->get();
 
         return view('payments.analytics', compact(
             'totalRevenue',
             'monthlyRevenue',
-            'pendingPayments'
+            'pendingPayments',
+            'recentPayments'
         ));
     }
 }

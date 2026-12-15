@@ -3,14 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\Assignment;
-use App\Models\Course;
 use App\Models\AssignmentSubmission;
+use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 class TeacherAssignmentController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'teacher', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $teacherId = Auth::id();
@@ -44,8 +53,8 @@ class TeacherAssignmentController extends Controller
 
         // Verify the teacher owns this course
         $course = Course::where('id', $request->course_id)
-                       ->where('teacher_id', $teacherId)
-                       ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         $filePath = null;
         if ($request->hasFile('file')) {
@@ -110,8 +119,8 @@ class TeacherAssignmentController extends Controller
 
         // Verify the teacher owns the new course
         $course = Course::where('id', $request->course_id)
-                       ->where('teacher_id', $teacherId)
-                       ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         $filePath = $assignment->file_path;
         if ($request->hasFile('file')) {
@@ -198,9 +207,11 @@ class TeacherAssignmentController extends Controller
             abort(403);
         }
 
-        if (!$submission->file_path) {
+        if (! $submission->file_path || ! Storage::disk('public')->exists($submission->file_path)) {
             return redirect()->back()->with('error', 'No file attached to this submission.');
         }
+
+        \App\Support\Audit::log('submission.downloaded', $submission);
 
         return Storage::disk('public')->download($submission->file_path);
     }

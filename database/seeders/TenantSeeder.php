@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Stancl\Tenancy\Database\Models\Tenant;
-use Stancl\Tenancy\Database\Models\Domain;
 use Illuminate\Support\Facades\Hash;
+use Stancl\Tenancy\Database\Models\Domain;
+use Stancl\Tenancy\Database\Models\Tenant;
 
 class TenantSeeder extends Seeder
 {
@@ -30,7 +29,7 @@ class TenantSeeder extends Seeder
                     'phone' => '+256700000000',
                     'address' => 'Kampala, Uganda',
                     'subscription_status' => 'active',
-                ]
+                ],
             ]);
         }
 
@@ -50,7 +49,7 @@ class TenantSeeder extends Seeder
         // Run tenant migrations and seed data
         $tenant->run(function () {
             // Create users for this tenant (only if they don't exist)
-            if (!\App\Models\User::where('email', 'school1@school.com')->exists()) {
+            if (! \App\Models\User::where('email', 'school1@school.com')->exists()) {
                 \App\Models\User::create([
                     'name' => 'School Admin',
                     'email' => 'school1@school.com',
@@ -60,7 +59,7 @@ class TenantSeeder extends Seeder
                 ]);
             }
 
-            if (!\App\Models\User::where('email', 'teacher@school1.com')->exists()) {
+            if (! \App\Models\User::where('email', 'teacher@school1.com')->exists()) {
                 \App\Models\User::create([
                     'name' => 'John Teacher',
                     'email' => 'teacher@school1.com',
@@ -70,7 +69,7 @@ class TenantSeeder extends Seeder
                 ]);
             }
 
-            if (!\App\Models\User::where('email', 'student@school1.com')->exists()) {
+            if (! \App\Models\User::where('email', 'student@school1.com')->exists()) {
                 \App\Models\User::create([
                     'name' => 'Jane Student',
                     'email' => 'student@school1.com',
@@ -108,7 +107,7 @@ class TenantSeeder extends Seeder
 
                 $this->command->info('Sample data created successfully for tenant.');
             } catch (\Exception $e) {
-                $this->command->info('Sample data may already exist: ' . $e->getMessage());
+                $this->command->info('Sample data may already exist: '.$e->getMessage());
             }
         });
 

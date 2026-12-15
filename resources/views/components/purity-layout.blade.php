@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        (function(){try{var s=localStorage.getItem('theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();
+    </script>
 
     <title>{{ config('app.name', 'Unish') }}</title>
 
@@ -230,6 +233,9 @@
                     <div class="flex items-center">
                         <div class="ml-3 relative">
                             <div class="flex items-center space-x-4">
+                                <button type="button" onclick="(function(){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}})()" class="text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400" aria-label="Toggle theme">
+                                    <i class="fas fa-moon dark:hidden"></i><i class="fas fa-sun hidden dark:inline"></i>
+                                </button>
                                 <span class="text-sm text-gray-700 dark:text-gray-300">{{ auth()->user()->name }}</span>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf

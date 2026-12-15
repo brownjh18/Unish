@@ -2,14 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Timetable;
-use App\Models\SchoolClass;
 use App\Models\Course;
+use App\Models\SchoolClass;
+use App\Models\Timetable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class TeacherTimetableController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware(function ($request, $next) {
+            abort_unless(auth()->check() && auth()->user()->role === 'teacher', 403);
+
+            return $next($request);
+        });
+    }
+
     public function index()
     {
         $teacherId = Auth::id();
@@ -54,24 +63,24 @@ class TeacherTimetableController extends Controller
 
         // Verify the teacher owns this class and course
         $class = SchoolClass::where('id', $request->class_id)
-                           ->where('teacher_id', $teacherId)
-                           ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         $course = Course::where('id', $request->course_id)
-                       ->where('teacher_id', $teacherId)
-                       ->firstOrFail();
+            ->where('teacher_id', $teacherId)
+            ->firstOrFail();
 
         // Check for scheduling conflicts
         $conflict = Timetable::where('day_of_week', $request->day_of_week)
-                           ->where('class_id', $request->class_id)
-                           ->where(function ($query) use ($request) {
-                               $query->whereBetween('start_time', [$request->start_time, $request->end_time])
-                                     ->orWhereBetween('end_time', [$request->start_time, $request->end_time])
-                                     ->orWhere(function ($q) use ($request) {
-                                         $q->where('start_time', '<=', $request->start_time)
-                                           ->where('end_time', '>=', $request->end_time);
-                                     });
-                           })->exists();
+            ->where('class_id', $request->class_id)
+            ->where(function ($query) use ($request) {
+                $query->whereBetween('start_time', [$request->start_time, $request->end_time])
+                    ->orWhereBetween('end_time', [$request->start_time, $request->end_time])
+                    ->orWhere(function ($q) use ($request) {
+                        $q->where('start_time', '<=', $request->start_time)
+                            ->where('end_time', '>=', $request->end_time);
+                    });
+            })->exists();
 
         if ($conflict) {
             return back()->withErrors(['conflict' => 'There is a scheduling conflict for this time slot.']);
@@ -117,16 +126,16 @@ class TeacherTimetableController extends Controller
 
         // Check for scheduling conflicts (excluding current entry)
         $conflict = Timetable::where('day_of_week', $request->day_of_week)
-                           ->where('class_id', $request->class_id)
-                           ->where('id', '!=', $timetable->id)
-                           ->where(function ($query) use ($request) {
-                               $query->whereBetween('start_time', [$request->start_time, $request->end_time])
-                                     ->orWhereBetween('end_time', [$request->start_time, $request->end_time])
-                                     ->orWhere(function ($q) use ($request) {
-                                         $q->where('start_time', '<=', $request->start_time)
-                                           ->where('end_time', '>=', $request->end_time);
-                                     });
-                           })->exists();
+            ->where('class_id', $request->class_id)
+            ->where('id', '!=', $timetable->id)
+            ->where(function ($query) use ($request) {
+                $query->whereBetween('start_time', [$request->start_time, $request->end_time])
+                    ->orWhereBetween('end_time', [$request->start_time, $request->end_time])
+                    ->orWhere(function ($q) use ($request) {
+                        $q->where('start_time', '<=', $request->start_time)
+                            ->where('end_time', '>=', $request->end_time);
+                    });
+            })->exists();
 
         if ($conflict) {
             return back()->withErrors(['conflict' => 'There is a scheduling conflict for this time slot.']);
