@@ -50,6 +50,10 @@ Route::middleware('auth')->group(function () {
         ->middleware('throttle:5,1')
         ->name('school.verification.resend');
 
+    Route::post('register/verification/verify', [SchoolRegistrationController::class, 'verifyCode'])
+        ->middleware('throttle:12,1')
+        ->name('school.verification.verify');
+
     Route::get('register/plans', [SchoolRegistrationController::class, 'showPlans'])
         ->name('school.plans.show');
 

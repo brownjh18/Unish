@@ -131,17 +131,19 @@ class SchoolRegistrationController extends Controller
             DB::commit();
 
             // Step 1 is complete. Sign the administrator in and send the
-            // verification message to the school email before continuing.
+            // verification code to the school email before continuing.
             Auth::login($admin);
             $request->session()->regenerate();
 
-            $emailSent = $this->sendVerificationMessage($tenant->fresh(), 'pending');
+            $tenant = $tenant->fresh();
+            $code = $tenant->issueEmailVerificationCode();
+            $emailSent = $this->sendVerificationMessage($tenant, 'code', $code);
 
             return redirect()->route('school.verification.show')
                 ->with('verification_email_sent', $emailSent)
                 ->with($emailSent ? 'success' : 'error', $emailSent
-                    ? 'School details saved. A verification message has been sent to '.$tenant->email.'.'
-                    : 'School details saved, but we could not send the verification message yet. You can resend it on this step.');
+                    ? 'School details saved. A 6-digit verification code has been sent to '.$tenant->email.'.'
+                    : 'School details saved, but we could not send the verification code yet. You can request a new code on this step.');
         } catch (\Throwable $e) {
             DB::rollBack();
 
@@ -164,7 +166,7 @@ class SchoolRegistrationController extends Controller
     }
 
     /**
-     * Resend the verification message to the school email.
+     * Resend a fresh verification code to the school email.
      */
     public function resendVerification(Request $request)
     {
@@ -174,13 +176,52 @@ class SchoolRegistrationController extends Controller
             return redirect()->route('tenant.pending');
         }
 
-        $sent = $this->sendVerificationMessage($tenant, 'pending');
+        if ($tenant->isEmailVerified()) {
+            return redirect()->route('school.plans.show')
+                ->with('success', 'Your school email is already confirmed. Continue with your plan.');
+        }
+
+        $code = $tenant->issueEmailVerificationCode();
+        $sent = $this->sendVerificationMessage($tenant, 'code', $code);
 
         return back()
             ->with('verification_email_sent', $sent)
             ->with($sent ? 'success' : 'error', $sent
-                ? 'A new verification message has been sent to '.$tenant->email.'.'
-                : 'We could not send the verification message. Please check the mail configuration.');
+                ? 'A new verification code has been sent to '.$tenant->email.'. It expires in 30 minutes.'
+                : 'We could not send the verification code. Please check the mail configuration.');
+    }
+
+    /**
+     * Verify the 6-digit code that was emailed to the school address.
+     */
+    public function verifyCode(Request $request)
+    {
+        $tenant = $this->currentTenant($request);
+
+        if (! $this->isSelfService($tenant)) {
+            return redirect()->route('tenant.pending');
+        }
+
+        if ($tenant->isEmailVerified()) {
+            return redirect()->route('school.plans.show')
+                ->with('success', 'Your school email is already confirmed. Continue with your plan.');
+        }
+
+        $validated = $request->validate([
+            'code' => 'required|digits:6',
+        ], [
+            'code.required' => 'Enter the 6-digit code from your email.',
+            'code.digits' => 'The verification code is 6 digits.',
+        ]);
+
+        if ($tenant->verifyEmailCode($validated['code'])) {
+            return redirect()->route('school.plans.show')
+                ->with('success', 'School email confirmed. Choose a plan to finish setting up.');
+        }
+
+        return back()->withErrors([
+            'code' => 'That code is incorrect or has expired. Request a new code and try again.',
+        ]);
     }
 
     /**
@@ -192,6 +233,11 @@ class SchoolRegistrationController extends Controller
 
         if (! $this->isSelfService($tenant)) {
             return redirect()->route('tenant.pending');
+        }
+
+        if (! $tenant->isEmailVerified()) {
+            return redirect()->route('school.verification.show')
+                ->with('error', 'Confirm your school email with the 6-digit code before choosing a plan.');
         }
 
         $plans = config('registration.plans', []);
@@ -208,6 +254,11 @@ class SchoolRegistrationController extends Controller
 
         if (! $this->isSelfService($tenant)) {
             return redirect()->route('tenant.pending');
+        }
+
+        if (! $tenant->isEmailVerified()) {
+            return redirect()->route('school.verification.show')
+                ->with('error', 'Confirm your school email with the 6-digit code before choosing a plan.');
         }
 
         $validated = $request->validate([
@@ -241,6 +292,11 @@ class SchoolRegistrationController extends Controller
             return redirect()->route('tenant.pending');
         }
 
+        if (! $tenant->isEmailVerified()) {
+            return redirect()->route('school.verification.show')
+                ->with('error', 'Confirm your school email with the 6-digit code before continuing to payment.');
+        }
+
         if ($tenant->hasPaidRegistrationFee()) {
             return redirect()->route('tenant.pending')
                 ->with('success', 'Your registration payment is already confirmed.');
@@ -260,6 +316,11 @@ class SchoolRegistrationController extends Controller
 
         if (! $this->isSelfService($tenant)) {
             return redirect()->route('tenant.pending');
+        }
+
+        if (! $tenant->isEmailVerified()) {
+            return redirect()->route('school.verification.show')
+                ->with('error', 'Confirm your school email with the 6-digit code before continuing to payment.');
         }
 
         if ($tenant->hasPaidRegistrationFee()) {
@@ -428,7 +489,7 @@ class SchoolRegistrationController extends Controller
     /**
      * Send a verification message to the school email from the portal address.
      */
-    private function sendVerificationMessage(Tenant $tenant, string $status = 'pending'): bool
+    private function sendVerificationMessage(Tenant $tenant, string $status = 'pending', ?string $code = null): bool
     {
         try {
             $admin = User::withoutGlobalScopes()
@@ -443,7 +504,7 @@ class SchoolRegistrationController extends Controller
                 return false;
             }
 
-            Mail::to($to)->send(new SchoolVerificationMail($tenant, $status, $tenant->school_name));
+            Mail::to($to)->send(new SchoolVerificationMail($tenant, $status, $tenant->school_name, $code, 30));
 
             return true;
         } catch (\Throwable $e) {

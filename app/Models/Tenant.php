@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Hash;
 
 class Tenant extends Model
 {
@@ -23,6 +24,10 @@ class Tenant extends Model
         'verification_status',
         'verified_at',
         'verified_by',
+        'email_verified_at',
+        'verification_code',
+        'verification_code_expires_at',
+        'verification_attempts',
         'payment_status',
         'paid_at',
         'logo',
@@ -31,6 +36,9 @@ class Tenant extends Model
     protected $casts = [
         'data' => 'array',
         'verified_at' => 'datetime',
+        'email_verified_at' => 'datetime',
+        'verification_code_expires_at' => 'datetime',
+        'verification_attempts' => 'integer',
         'paid_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -130,6 +138,70 @@ class Tenant extends Model
     public function isPendingVerification(): bool
     {
         return $this->verification_status === 'pending';
+    }
+
+    /**
+     * Whether the school email address has been confirmed with the emailed code.
+     */
+    public function isEmailVerified(): bool
+    {
+        return $this->email_verified_at !== null;
+    }
+
+    /**
+     * Generate a fresh verification code, store only its hash, and return the
+     * plain code so it can be emailed to the school.
+     */
+    public function issueEmailVerificationCode(int $minutes = 30): string
+    {
+        $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+        $this->forceFill([
+            'verification_code' => Hash::make($code),
+            'verification_code_expires_at' => now()->addMinutes($minutes),
+            'verification_attempts' => 0,
+        ])->save();
+
+        return $code;
+    }
+
+    /**
+     * Mark the school email as verified when the submitted code matches.
+     */
+    public function verifyEmailCode(?string $code): bool
+    {
+        if ($this->isEmailVerified()) {
+            return true;
+        }
+
+        $code = trim((string) $code);
+
+        if ($code === '' || ! $this->verification_code || ! $this->verification_code_expires_at) {
+            return false;
+        }
+
+        if ($this->verification_code_expires_at->isPast()) {
+            return false;
+        }
+
+        if ((int) $this->verification_attempts >= 10) {
+            return false;
+        }
+
+        if (! Hash::check($code, $this->verification_code)) {
+            $this->increment('verification_attempts');
+
+            return false;
+        }
+
+        $this->forceFill([
+            'email_verified_at' => now(),
+            'verification_code' => null,
+            'verification_code_expires_at' => null,
+            'verification_attempts' => 0,
+        ])->save();
+
+        return true;
     }
 
     public function hasPaidRegistrationFee(): bool

@@ -40,6 +40,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/library/resource/{resource}/pdf', [\App\Http\Controllers\LibraryController::class, 'pdf'])->name('library.file.pdf');
     Route::get('/library/resource/{resource}/view', [\App\Http\Controllers\LibraryController::class, 'view'])->name('library.file.view');
     Route::get('/tenant/pending-verification', function () {
+        $user = auth()->user();
+        $tenant = $user && $user->tenant_id ? \App\Models\Tenant::find($user->tenant_id) : null;
+
+        if ($tenant
+            && ($tenant->data['registration_source'] ?? null) === 'self_service'
+            && ! $tenant->isEmailVerified()) {
+            return redirect()->route('school.verification.show')
+                ->with('error', 'Confirm your school email with the 6-digit code before continuing.');
+        }
+
         return view('auth.tenant-pending');
     })->name('tenant.pending');
 

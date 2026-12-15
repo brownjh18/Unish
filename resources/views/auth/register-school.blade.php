@@ -33,7 +33,7 @@
         </li>
         <li class="flex items-start gap-3 text-slate-200">
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/15 text-xs text-indigo-300"><i class="fas fa-envelope-circle-check"></i></span>
-            <span class="text-sm">Verify your school email, then choose a plan — demo only, no payment today</span>
+            <span class="text-sm">Confirm your school email with a 6-digit code, then choose a plan — demo only, no payment today</span>
         </li>
     </ul>
 
@@ -336,7 +336,7 @@
             <div class="flex items-start gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
                 <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><i class="fas fa-shield-halved text-xs"></i></span>
                 <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Next, we send a verification message to your school email. After that you pick a plan — <span class="font-semibold text-slate-900 dark:text-white">demo only, no payment today</span> — and your school enters the superadmin review queue.
+                    Next, we email a 6-digit verification code to your school email. After that you pick a plan — <span class="font-semibold text-slate-900 dark:text-white">demo only, no payment today</span> — and your school enters the superadmin review queue.
                 </p>
             </div>
 

@@ -18,6 +18,8 @@ class SchoolVerificationMail extends Mailable
         public Tenant $tenant,
         public string $status = 'verified',
         public ?string $recipientName = null,
+        public ?string $code = null,
+        public int $expiresInMinutes = 30,
     ) {
         //
     }
@@ -25,6 +27,7 @@ class SchoolVerificationMail extends Mailable
     public function envelope(): Envelope
     {
         $subject = match ($this->status) {
+            'code' => 'Your Unish verification code: '.$this->code,
             'verified' => 'Your school is verified on Unish',
             'pending' => 'We received your school registration',
             default => 'Update on your school verification',
@@ -47,6 +50,8 @@ class SchoolVerificationMail extends Mailable
                 'tenant' => $this->tenant,
                 'status' => $this->status,
                 'recipientName' => $this->recipientName,
+                'code' => $this->code,
+                'expiresInMinutes' => $this->expiresInMinutes,
                 'loginUrl' => route('login'),
                 'contactEmail' => config('mail.from.address', 'brownjh18@gmail.com'),
             ],
