@@ -17,6 +17,11 @@ class Payment extends Model
         'payment_method',
         'transaction_id',
         'reference',
+        'tracking_id',
+        'redirect_url',
+        'payload',
+        'currency',
+        'gateway',
         'notes',
         'status',
         'processed_at',
@@ -25,6 +30,7 @@ class Payment extends Model
 
     protected $casts = [
         'amount' => 'decimal:2',
+        'payload' => 'array',
         'processed_at' => 'datetime',
         'refunded_at' => 'datetime',
     ];

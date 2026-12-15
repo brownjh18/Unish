@@ -35,6 +35,15 @@ Route::get('/cookie-policy', [App\Http\Controllers\PageController::class, 'cooki
 // ===============================
 Route::get('/library/resource/{resource}/file-signed', [\App\Http\Controllers\LibraryController::class, 'signedFile'])->name('library.file.signed')->middleware('signed');
 
+// Pesapal redirect + IPN endpoints (must stay public).
+Route::get('/pesapal/callback', [\App\Http\Controllers\PesapalWebhookController::class, 'callback'])
+    ->middleware('throttle:120,1')
+    ->name('pesapal.callback');
+
+Route::post('/pesapal/ipn', [\App\Http\Controllers\PesapalWebhookController::class, 'ipn'])
+    ->middleware('throttle:240,1')
+    ->name('pesapal.ipn');
+
 Route::middleware('auth')->group(function () {
     Route::get('/library/resource/{resource}/file', [\App\Http\Controllers\LibraryController::class, 'file'])->name('library.file');
     Route::get('/library/resource/{resource}/pdf', [\App\Http\Controllers\LibraryController::class, 'pdf'])->name('library.file.pdf');
@@ -273,6 +282,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/fees', [StudentController::class, 'fees'])->name('fees.index');
         Route::get('/fees/{invoice}', [StudentController::class, 'showInvoice'])->name('fees.show');
         Route::post('/fees/{invoice}/pay', [StudentController::class, 'payInvoice'])->name('fees.pay');
+        Route::get('/fees/{invoice}/payment/status', [StudentController::class, 'refreshInvoicePayment'])->name('fees.payment.status');
 
         // Assignments
         Route::get('/assignments', [StudentController::class, 'assignments'])->name('assignments.index');

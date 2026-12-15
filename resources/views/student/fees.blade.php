@@ -7,6 +7,7 @@
     />
 
     @php
+        $currency = strtoupper((string) config('registration.currency', 'UGX'));
         $total = $invoices->sum('amount');
         $paidAmount = $invoices->sum(fn($inv) => min((float) $inv->payments->where('status','completed')->sum('amount'), (float) $inv->amount));
         $dueAmount = max(0, $total - $paidAmount);
@@ -14,9 +15,9 @@
     @endphp
 
     <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <x-ui.stat label="Total billed" :value="'$'.number_format($total, 2)" icon="fa-file-invoice-dollar" tone="accent" />
-        <x-ui.stat label="Paid" :value="'$'.number_format($paidAmount, 2)" icon="fa-circle-check" tone="emerald" hint="Cleared payments" />
-        <x-ui.stat label="Fees due" :value="'$'.number_format($dueAmount, 2)" icon="fa-clock" tone="amber" :hint="$dueInvoices->count().' invoice(s) outstanding'" />
+        <x-ui.stat label="Total billed" :value="$currency.' '.number_format($total, 2)" icon="fa-file-invoice-dollar" tone="accent" />
+        <x-ui.stat label="Paid" :value="$currency.' '.number_format($paidAmount, 2)" icon="fa-circle-check" tone="emerald" hint="Cleared payments" />
+        <x-ui.stat label="Fees due" :value="$currency.' '.number_format($dueAmount, 2)" icon="fa-clock" tone="amber" :hint="$dueInvoices->count().' invoice(s) outstanding'" />
     </div>
 
     <x-ui.card title="Invoices" :subtitle="$invoices->count().' invoices'" icon="fa-receipt" :padded="false">
@@ -38,7 +39,7 @@
                                 <p class="text-sm font-semibold text-slate-900 dark:text-white">#{{ $invoice->id }}</p>
                                 <p class="max-w-[16rem] truncate text-[11px] text-slate-400">{{ $invoice->description ?: 'Invoice' }}</p>
                             </td>
-                            <td class="text-sm font-semibold text-slate-900 dark:text-white">${{ number_format($invoice->amount, 2) }}</td>
+                            <td class="text-sm font-semibold text-slate-900 dark:text-white">{{ $currency }} {{ number_format($invoice->amount, 2) }}</td>
                             <td class="text-xs text-slate-500">{{ optional($invoice->due_date)->format('M d, Y') ?? '—' }}</td>
                             <td>
                                 @php
@@ -51,7 +52,7 @@
                                 <div class="flex flex-col gap-1">
                                     <x-ui.badge :tone="$tone" dot>{{ $label }}</x-ui.badge>
                                     @if (! $isPaid && $paid > 0)
-                                        <span class="text-[11px] text-slate-400">${{ number_format($balance,2) }} due</span>
+                                        <span class="text-[11px] text-slate-400">{{ $currency }} {{ number_format($balance,2) }} due</span>
                                     @endif
                                 </div>
                             </td>

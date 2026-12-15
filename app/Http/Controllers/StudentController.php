@@ -5,7 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Assignment;
 use App\Models\AssignmentSubmission;
 use App\Models\Course;
+use App\Models\Invoice;
+use App\Models\Payment;
+use App\Services\PesapalPaymentSync;
+use App\Services\PesapalService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class StudentController extends Controller
 {
@@ -564,7 +569,7 @@ class StudentController extends Controller
         return view('student.invoice-show', compact('invoice'));
     }
 
-    public function payInvoice(Request $request, \App\Models\Invoice $invoice)
+    public function payInvoice(Request $request, \App\Models\Invoice $invoice, PesapalService $pesapal)
     {
         $student = auth()->user();
 
@@ -582,26 +587,117 @@ class StudentController extends Controller
             return redirect()->back()->with('error', 'This invoice is already paid.');
         }
 
-        $request->validate([
+        $validated = $request->validate([
             'amount' => 'required|numeric|min:0.01|max:'.$balance,
-            'payment_method' => 'required|string|in:card,bank_transfer,cash',
         ]);
 
-        \App\Models\Payment::create([
-            'tenant_id' => $student->tenant_id,
-            'invoice_id' => $invoice->id,
-            'amount' => $request->amount,
-            'payment_method' => $request->payment_method,
-            'transaction_id' => 'TXN_'.time().'_'.rand(1000, 9999),
-            'status' => 'completed',
-        ]);
+        $currency = strtoupper((string) config('registration.currency', 'UGX'));
 
-        $totalPaid = (float) $invoice->payments()->where('status', 'completed')->sum('amount');
-        if ($totalPaid >= (float) $invoice->amount) {
-            $invoice->update(['status' => 'paid']);
+        // Demo mode keeps the old instant-payment behaviour so the portal works
+        // before Pesapal credentials are connected.
+        if ($pesapal->isMock()) {
+            Payment::create([
+                'tenant_id' => $student->tenant_id,
+                'invoice_id' => $invoice->id,
+                'amount' => $validated['amount'],
+                'currency' => $currency,
+                'payment_method' => 'demo',
+                'gateway' => 'demo',
+                'transaction_id' => 'TXN_'.time().'_'.rand(1000, 9999),
+                'reference' => 'DEMO-'.strtoupper(Str::random(10)),
+                'status' => 'completed',
+                'processed_at' => now(),
+            ]);
+
+            $this->syncInvoiceStatus($invoice);
+
+            return redirect()->back()->with('success', 'Test payment recorded (Pesapal is in demo mode).');
         }
 
-        return redirect()->back()->with('success', 'Payment processed successfully!');
+        // Do not leave previous checkout attempts open for the same invoice.
+        Payment::where('invoice_id', $invoice->id)
+            ->where('status', 'pending')
+            ->update(['status' => 'failed', 'notes' => 'Superseded by a new Pesapal checkout attempt.']);
+
+        $payment = Payment::create([
+            'tenant_id' => $invoice->tenant_id,
+            'invoice_id' => $invoice->id,
+            'amount' => $validated['amount'],
+            'currency' => $currency,
+            'payment_method' => 'pesapal',
+            'gateway' => 'pesapal',
+            'reference' => 'INV-'.strtoupper(Str::random(14)),
+            'status' => 'pending',
+            'notes' => 'Pesapal checkout started.',
+        ]);
+
+        try {
+            $order = $pesapal->submitInvoiceOrder($payment, $invoice, $student);
+
+            $payment->update([
+                'tracking_id' => $order['order_tracking_id'],
+                'redirect_url' => $order['redirect_url'],
+            ]);
+
+            return redirect()->away($order['redirect_url']);
+        } catch (\Throwable $e) {
+            report($e);
+
+            $payment->update([
+                'status' => 'failed',
+                'notes' => Str::limit($e->getMessage(), 500),
+            ]);
+
+            return back()->withErrors([
+                'payment' => $e->getMessage() ?: 'We could not start the Pesapal checkout. Please try again.',
+            ])->withInput();
+        }
+    }
+
+    /**
+     * Re-check the latest pending Pesapal payment for an invoice.
+     */
+    public function refreshInvoicePayment(\App\Models\Invoice $invoice, PesapalService $pesapal, PesapalPaymentSync $sync)
+    {
+        $student = auth()->user();
+
+        if ($invoice->student_id !== $student->id) {
+            abort(403, 'You do not have access to this invoice.');
+        }
+
+        $payment = Payment::where('invoice_id', $invoice->id)
+            ->where('status', 'pending')
+            ->whereNotNull('tracking_id')
+            ->latest()
+            ->first();
+
+        if (! $payment) {
+            return redirect()->back()->with('error', 'There is no pending Pesapal payment to check.');
+        }
+
+        try {
+            $status = $pesapal->getTransactionStatus($payment->tracking_id);
+            $sync->recordInvoice($payment, $status, $pesapal);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->back()->with('error', 'Could not check the payment status right now. Please try again.');
+        }
+
+        if ($payment->fresh()->status === 'completed') {
+            return redirect()->back()->with('success', 'Payment received. Your invoice has been updated.');
+        }
+
+        return redirect()->back()->with('error', 'Payment is still pending. Complete it on Pesapal and check again.');
+    }
+
+    private function syncInvoiceStatus(\App\Models\Invoice $invoice): void
+    {
+        $paid = (float) $invoice->payments()->where('status', 'completed')->sum('amount');
+
+        if ($paid >= (float) $invoice->amount) {
+            $invoice->update(['status' => 'paid']);
+        }
     }
 
     public function achievements()

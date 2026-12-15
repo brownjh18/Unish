@@ -18,6 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Pesapal IPN requests are server-to-server and carry no CSRF token.
         $middleware->validateCsrfTokens(except: [
+            'pesapal/ipn',
+            'pesapal/callback',
             'register/payment/ipn',
         ]);
 
