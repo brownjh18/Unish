@@ -1,4 +1,4 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-ui.page-header
         title="Subscription plans"
         subtitle="Set the plans and prices schools see during registration."
@@ -15,7 +15,7 @@
                     <tr>
                         <th>Plan</th>
                         <th>Price</th>
-                        <th>Period</th>
+                        <th>Billing period</th>
                         <th>Features</th>
                         <th>Status</th>
                         <th class="text-right">Actions</th>
@@ -23,6 +23,16 @@
                 </thead>
                 <tbody>
                     @forelse ($plans as $plan)
+                        @php
+                            $periodLabel = match($plan->period) {
+                                'monthly' => 'Monthly',
+                                'annually' => 'Annually',
+                                'multi_year' => 'More than a year (up to '.(int)($plan->max_years ?: 5).' years)',
+                                'forever' => 'Free / forever',
+                                'term' => 'Per term',
+                                default => ucfirst(str_replace('_',' ', (string) $plan->period)),
+                            };
+                        @endphp
                         <tr>
                             <td>
                                 <div class="flex items-center gap-2">
@@ -34,9 +44,9 @@
                                 <p class="text-[11px] text-slate-400">{{ $plan->tagline ?: '—' }}</p>
                             </td>
                             <td class="text-sm font-semibold text-slate-900 dark:text-white">
-                                {{ $plan->isPaid() ? ($plan->currency.' '.number_format($plan->price, 0)) : 'Free' }}
+                                {{ $plan->isPaid() ? ($plan->currency.' '.number_format($plan->price, 0).($plan->period === 'monthly' ? ' / month' : ($plan->period === 'annually' || $plan->period === 'multi_year' ? ' / year' : ''))) : 'Free' }}
                             </td>
-                            <td class="text-xs capitalize text-slate-500">{{ $plan->period }}</td>
+                            <td class="text-xs text-slate-500">{{ $periodLabel }}</td>
                             <td class="text-xs text-slate-500">{{ count((array) $plan->features) }} feature(s)</td>
                             <td>
                                 <x-ui.badge :tone="$plan->active ? 'success' : 'neutral'" dot>{{ $plan->active ? 'Active' : 'Hidden' }}</x-ui.badge>

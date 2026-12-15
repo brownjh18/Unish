@@ -17,6 +17,7 @@ class Plan extends Model
         'popular',
         'active',
         'sort_order',
+        'max_years',
     ];
 
     protected $casts = [
@@ -25,7 +26,21 @@ class Plan extends Model
         'popular' => 'boolean',
         'active' => 'boolean',
         'sort_order' => 'integer',
+        'max_years' => 'integer',
     ];
+
+    public const PERIOD_MONTHLY = 'monthly';
+    public const PERIOD_ANNUALLY = 'annually';
+    public const PERIOD_MULTI_YEAR = 'multi_year';
+
+    public static function periodOptions(): array
+    {
+        return [
+            self::PERIOD_MONTHLY => 'Monthly',
+            self::PERIOD_ANNUALLY => 'Annually',
+            self::PERIOD_MULTI_YEAR => 'More than a year',
+        ];
+    }
 
     /**
      * Active plans ordered for display, keyed by their stable key.
@@ -51,12 +66,39 @@ class Plan extends Model
             return [$plan->key => [
                 'name' => $plan->name,
                 'price' => (float) $plan->price,
+                'currency' => $plan->currency,
                 'period' => $plan->period,
+                'max_years' => $plan->max_years,
                 'tagline' => $plan->tagline,
                 'features' => array_values((array) $plan->features),
                 'popular' => (bool) $plan->popular,
             ]];
         })->all();
+    }
+
+    public function isMultiYear(): bool
+    {
+        return $this->period === self::PERIOD_MULTI_YEAR;
+    }
+
+    public function periodLabel(): string
+    {
+        return match ($this->period) {
+            self::PERIOD_MONTHLY => 'month',
+            self::PERIOD_ANNUALLY => 'year',
+            self::PERIOD_MULTI_YEAR => 'year',
+            default => $this->period ?: 'term',
+        };
+    }
+
+    public function yearOptions(): array
+    {
+        $max = max(2, (int) ($this->max_years ?: 5));
+        $options = [];
+        for ($years = 2; $years <= $max; $years++) {
+            $options[$years] = round((float) $this->price * $years, 2);
+        }
+        return $options;
     }
 
     /**

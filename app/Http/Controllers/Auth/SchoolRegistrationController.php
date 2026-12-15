@@ -31,6 +31,8 @@ class SchoolRegistrationController extends Controller
             'domain' => $this->normalizeDomain($request->input('domain')),
         ]);
 
+        $activeTenantIds = Tenant::query()->select('id');
+
         $validated = $request->validate([
             'school_name' => 'required|string|max:255',
             'school_level' => 'required|in:primary,secondary,tertiary',
@@ -46,7 +48,14 @@ class SchoolRegistrationController extends Controller
             'admin_phone' => 'required|string|max:20',
             'admin_gender' => 'required|in:male,female,other',
             'admin_address' => 'required|string|max:500',
-            'admin_email' => 'required|email|unique:users,email',
+            'admin_email' => [
+                'required',
+                'email',
+                \Illuminate\Validation\Rule::unique('users', 'email')->where(function ($q) use ($activeTenantIds) {
+                    // Allow reuse of emails from archived/deleted-school accounts.
+                    $q->whereNull('tenant_id')->orWhereIn('tenant_id', $activeTenantIds);
+                }),
+            ],
             'password' => 'required|string|min:8|confirmed',
         ], [
             'domain.regex' => 'Enter a valid domain, for example greenhill.unish.test.',
@@ -261,14 +270,38 @@ class SchoolRegistrationController extends Controller
                 ->with('error', 'Confirm your school email with the 6-digit code before choosing a plan.');
         }
 
+        $plans = \App\Models\Plan::registrationPlans();
+        $allowed = [];
+        foreach ($plans as $key => $plan) {
+            $period = $plan['period'] ?? '';
+            if ($period === \App\Models\Plan::PERIOD_MULTI_YEAR) {
+                $max = max(2, (int) ($plan['max_years'] ?? 5));
+                for ($y = 2; $y <= $max; $y++) {
+                    $allowed[] = $key.':'.$y.'y';
+                }
+            } else {
+                $allowed[] = $key;
+            }
+        }
+
         $validated = $request->validate([
-            'payment_plan' => 'required|in:'.implode(',', array_keys(\App\Models\Plan::registrationPlans())),
+            'payment_plan' => 'required|in:'.implode(',', $allowed),
         ], [
             'payment_plan.required' => 'Choose a plan to finish setting up your school.',
+            'payment_plan.in' => 'Please choose a valid plan option.',
         ]);
 
+        $selection = $validated['payment_plan'];
+        $planKey = str_contains($selection, ':') ? explode(':', $selection, 2)[0] : $selection;
+        $years = null;
+        if (preg_match('/:(\d+)y$/', $selection, $m)) {
+            $years = (int) $m[1];
+        }
+
         $data = $tenant->data ?? [];
-        $data['payment_plan'] = $validated['payment_plan'];
+        $data['payment_plan'] = $selection;
+        $data['payment_plan_key'] = $planKey;
+        $data['payment_plan_years'] = $years;
         $data['payment_plan_selected_at'] = now()->toDateTimeString();
         $data['status'] = 'pending_verification';
 

@@ -86,13 +86,31 @@
                 @php
                     $isPopular = ! empty($plan['popular']);
                     $price = (float) ($plan['price'] ?? 0);
+                    $period = $plan['period'] ?? 'term';
+                    $planCurrency = strtoupper((string) ($plan['currency'] ?? $currency));
+                    $isMultiYear = $period === \App\Models\Plan::PERIOD_MULTI_YEAR;
+                    $maxYears = max(2, (int) ($plan['max_years'] ?? 5));
                     $priceLabel = $price <= 0
                         ? 'Free'
-                        : $currency.' '.number_format($price, $currency === 'UGX' ? 0 : 2);
+                        : $planCurrency.' '.number_format($price, $planCurrency === 'UGX' ? 0 : 2);
+                    $periodLabel = match($period) {
+                        'monthly' => 'month',
+                        'annually' => 'year',
+                        'multi_year' => 'year',
+                        default => $period,
+                    };
+                    $cardSelected = $isMultiYear
+                        ? str_starts_with((string) $selectedPlan, $key.':')
+                        : $selectedPlan === $key;
                 @endphp
-                <label class="relative block cursor-pointer">
-                    <input type="radio" name="payment_plan" value="{{ $key }}" class="peer sr-only" @checked($selectedPlan === $key)>
-                    <span class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition peer-checked:border-fuchsia-500 peer-checked:ring-2 peer-checked:ring-fuchsia-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-fuchsia-500 dark:border-neutral-800 dark:bg-neutral-900 dark:peer-checked:border-fuchsia-400">
+                <div class="relative block">
+                    @if (! $isMultiYear)
+                        <label class="block cursor-pointer">
+                            <input type="radio" name="payment_plan" value="{{ $key }}" class="peer sr-only" @checked($selectedPlan === $key)>
+                            <span class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition peer-checked:border-fuchsia-500 peer-checked:ring-2 peer-checked:ring-fuchsia-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-fuchsia-500 dark:border-neutral-800 dark:bg-neutral-900 dark:peer-checked:border-fuchsia-400 {{ $cardSelected ? 'border-fuchsia-500 ring-2 ring-fuchsia-500/20' : '' }}">
+                    @else
+                        <div class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition dark:border-neutral-800 dark:bg-neutral-900 {{ $cardSelected ? 'border-fuchsia-500 ring-2 ring-fuchsia-500/20 dark:border-fuchsia-400' : '' }}">
+                    @endif
                         @if ($isPopular)
                             <span class="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-fuchsia-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-300">
                                 <i class="fas fa-star text-[10px]"></i> Most popular
@@ -105,9 +123,29 @@
                         <span class="mt-4 flex items-end gap-1.5">
                             <span class="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ $priceLabel }}</span>
                             @if ($price > 0)
-                                <span class="pb-1 text-xs font-medium text-slate-500 dark:text-neutral-400">/ {{ $plan['period'] ?? 'term' }}</span>
+                                <span class="pb-1 text-xs font-medium text-slate-500 dark:text-neutral-400">/ {{ $periodLabel }}</span>
                             @endif
                         </span>
+
+                        @if ($isMultiYear && $price > 0)
+                            <div class="mt-4 space-y-2">
+                                <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-neutral-400">Choose duration</p>
+                                @for ($years = 2; $years <= $maxYears; $years++)
+                                    @php
+                                        $value = $key.':'.$years.'y';
+                                        $total = $price * $years;
+                                        $totalLabel = $planCurrency.' '.number_format($total, $planCurrency === 'UGX' ? 0 : 2);
+                                    @endphp
+                                    <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-sm transition has-[:checked]:border-fuchsia-500 has-[:checked]:bg-fuchsia-50 dark:border-neutral-700 dark:has-[:checked]:border-fuchsia-400 dark:has-[:checked]:bg-fuchsia-500/10">
+                                        <span class="flex items-center gap-2.5">
+                                            <input type="radio" name="payment_plan" value="{{ $value }}" class="h-4 w-4 border-slate-300 text-fuchsia-600 focus:ring-fuchsia-500" @checked($selectedPlan === $value)>
+                                            <span class="font-medium text-slate-800 dark:text-neutral-100">{{ $years }} years</span>
+                                        </span>
+                                        <span class="font-semibold text-slate-900 dark:text-white">{{ $totalLabel }}</span>
+                                    </label>
+                                @endfor
+                            </div>
+                        @endif
 
                         <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-neutral-400">
                             @foreach (($plan['features'] ?? []) as $feature)
@@ -118,12 +156,21 @@
                             @endforeach
                         </ul>
 
-                        <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-400">
-                            <i class="fas fa-circle-check"></i>
-                            Select {{ $plan['name'] }}
+                        @if (! $isMultiYear)
+                            <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <i class="fas fa-circle-check"></i>
+                                Select {{ $plan['name'] }}
+                            </span>
                         </span>
-                    </span>
-                </label>
+                        </label>
+                        @else
+                            <span class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-400">
+                                <i class="fas fa-circle-check"></i>
+                                Select a duration for {{ $plan['name'] }}
+                            </span>
+                        </div>
+                        @endif
+                </div>
             @endforeach
         </div>
 

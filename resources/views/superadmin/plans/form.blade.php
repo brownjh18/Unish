@@ -1,4 +1,4 @@
-<x-app-layout>
+﻿<x-app-layout>
     <x-ui.page-header
         :title="$plan->exists ? 'Edit plan' : 'Create plan'"
         :subtitle="$plan->exists ? 'Update pricing and details shown during school registration.' : 'Add a subscription plan for school registration.'"
@@ -27,9 +27,9 @@
                     @error('tagline')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label class="field-label" for="price">Price</label>
+                    <label class="field-label" for="price">Price <span class="normal-case text-slate-400" id="price-hint">(per period)</span></label>
                     <input id="price" name="price" type="number" step="0.01" min="0" class="field-input" value="{{ old('price', $plan->price ?? 0) }}" required>
-                    <p class="mt-1 text-[11px] text-slate-400">Use 0 for a free plan.</p>
+                    <p class="mt-1 text-[11px] text-slate-400">Use 0 for a free plan. For multi-year plans, enter the price per year.</p>
                     @error('price')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
@@ -39,8 +39,18 @@
                 </div>
                 <div>
                     <label class="field-label" for="period">Billing period</label>
-                    <input id="period" name="period" type="text" class="field-input" value="{{ old('period', $plan->period ?: 'term') }}" placeholder="term / month / year / forever" required>
+                    <select id="period" name="period" class="field-select" required>
+                        @foreach(\App\Models\Plan::periodOptions() as $value => $label)
+                            <option value="{{ $value }}" @selected(old('period', $plan->period ?: 'monthly') === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
                     @error('period')<p class="field-error">{{ $message }}</p>@enderror
+                </div>
+                <div id="max-years-wrap">
+                    <label class="field-label" for="max_years">Maximum years (for “More than a year”)</label>
+                    <input id="max_years" name="max_years" type="number" min="2" max="10" class="field-input" value="{{ old('max_years', $plan->max_years ?: 5) }}">
+                    <p class="mt-1 text-[11px] text-slate-400">Schools will see options from 2 years up to this number, with totaled amounts.</p>
+                    @error('max_years')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label class="field-label" for="sort_order">Display order</label>
@@ -72,4 +82,19 @@
             </div>
         </form>
     </x-ui.card>
+
+    <script>
+        (function () {
+            var period = document.getElementById('period');
+            var wrap = document.getElementById('max-years-wrap');
+            var hint = document.getElementById('price-hint');
+            function sync() {
+                var v = period.value;
+                wrap.style.display = v === 'multi_year' ? '' : 'none';
+                hint.textContent = v === 'monthly' ? '(per month)' : (v === 'annually' ? '(per year)' : '(per year, billed by selected years)');
+            }
+            period.addEventListener('change', sync);
+            sync();
+        })();
+    </script>
 </x-app-layout>

@@ -56,7 +56,6 @@
             ],
             'Finance' => [
                 ['label' => 'Finance overview', 'route' => 'superadmin.finance.index', 'icon' => 'fa-wallet', 'active' => 'superadmin.finance.index'],
-                ['label' => 'School payments', 'route' => 'superadmin.finance.payments', 'icon' => 'fa-receipt', 'active' => 'superadmin.finance.payments'],
                 ['label' => 'Registration fees', 'route' => 'superadmin.finance.registrations', 'icon' => 'fa-file-invoice-dollar', 'active' => 'superadmin.finance.registrations'],
                 ['label' => 'Plans & pricing', 'route' => 'superadmin.plans.index', 'icon' => 'fa-tags', 'active' => 'superadmin.plans.*'],
             ],

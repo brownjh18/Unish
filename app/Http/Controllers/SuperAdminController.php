@@ -179,7 +179,7 @@ class SuperAdminController extends Controller
             'admin_phone' => 'required|string|max:20',
             'admin_gender' => 'required|in:male,female,other',
             'admin_address' => 'required|string|max:255',
-            'admin_email' => 'required|email|unique:users,email',
+            'admin_email' => ['required','email',\Illuminate\Validation\Rule::unique('users','email')->where(function($q){ $q->whereNull('tenant_id')->orWhereIn('tenant_id', \App\Models\Tenant::query()->select('id')); })],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -277,7 +277,7 @@ class SuperAdminController extends Controller
         $message = 'School verified successfully. Essential functions are now active.';
         $message .= $mailed
             ? ' A confirmation email has been sent to the school email address.'
-            : ' The confirmation email could not be sent — please check the mail configuration.';
+            : ' The confirmation email could not be sent ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -298,7 +298,7 @@ class SuperAdminController extends Controller
         $message = 'School verification rejected.';
         $message .= $mailed
             ? ' The school email address has been notified.'
-            : ' The notification email could not be sent — please check the mail configuration.';
+            : ' The notification email could not be sent ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -609,25 +609,18 @@ class SuperAdminController extends Controller
         $stats = [
             'registration_revenue' => (float) RegistrationPayment::where('status', 'completed')->sum('amount'),
             'registration_pending' => (float) RegistrationPayment::where('status', 'pending')->sum('amount'),
-            'fees_collected' => (float) Payment::withoutGlobalScopes()->where('status', 'completed')->sum('amount'),
-            'fees_pending' => (float) Payment::withoutGlobalScopes()->where('status', 'pending')->sum('amount'),
             'schools_paid' => (int) RegistrationPayment::where('status', 'completed')->distinct('tenant_id')->count('tenant_id'),
-            'transactions' => (int) Payment::withoutGlobalScopes()->where('status', 'completed')->count(),
+            'transactions' => (int) RegistrationPayment::where('status', 'completed')->count(),
+            'failed' => (int) RegistrationPayment::where('status', 'failed')->count(),
         ];
 
         $recentRegistrations = RegistrationPayment::with('tenant')
             ->latest()
-            ->take(8)
+            ->take(10)
             ->get();
 
-        $recentPayments = Payment::withoutGlobalScopes()
-            ->with(['invoice.student'])
-            ->latest()
-            ->take(8)
-            ->get();
-
-        $monthly = Payment::withoutGlobalScopes()
-            ->selectRaw("strftime('%Y-%m', COALESCE(processed_at, created_at)) as month, SUM(amount) as total")
+        $monthly = RegistrationPayment::query()
+            ->selectRaw("strftime('%Y-%m', COALESCE(paid_at, created_at)) as month, SUM(amount) as total")
             ->where('status', 'completed')
             ->groupBy('month')
             ->orderByDesc('month')
@@ -636,50 +629,10 @@ class SuperAdminController extends Controller
             ->reverse()
             ->values();
 
-        return view('superadmin.finance.index', compact('stats', 'recentRegistrations', 'recentPayments', 'monthly', 'currency'));
+        $plans = Plan::orderBy('sort_order')->orderBy('price')->get();
+
+        return view('superadmin.finance.index', compact('stats', 'recentRegistrations', 'monthly', 'currency', 'plans'));
     }
-
-    public function payments(Request $request)
-    {
-        $currency = strtoupper((string) config('registration.currency', 'UGX'));
-        $query = Payment::withoutGlobalScopes()->with(['invoice.student']);
-
-        if ($request->filled('search')) {
-            $search = trim((string) $request->get('search'));
-            $query->where(function ($q) use ($search) {
-                $q->where('reference', 'like', "%{$search}%")
-                    ->orWhere('transaction_id', 'like', "%{$search}%")
-                    ->orWhere('payment_method', 'like', "%{$search}%")
-                    ->orWhereHas('invoice.student', function ($s) use ($search) {
-                        $s->withoutGlobalScopes()->where('name', 'like', "%{$search}%");
-                    });
-            });
-        }
-
-        if ($request->filled('status')) {
-            $query->where('status', $request->string('status'));
-        }
-
-        $sort = $request->get('sort', 'latest');
-        match ($sort) {
-            'oldest' => $query->orderBy('created_at'),
-            'amount_desc' => $query->orderByDesc('amount'),
-            'amount_asc' => $query->orderBy('amount'),
-            default => $query->orderByDesc('created_at'),
-        };
-
-        $payments = $query->paginate(20)->withQueryString();
-
-        $stats = [
-            'completed' => (float) Payment::withoutGlobalScopes()->where('status', 'completed')->sum('amount'),
-            'pending' => (float) Payment::withoutGlobalScopes()->where('status', 'pending')->sum('amount'),
-            'failed' => (float) Payment::withoutGlobalScopes()->where('status', 'failed')->sum('amount'),
-            'count' => (int) Payment::withoutGlobalScopes()->count(),
-        ];
-
-        return view('superadmin.finance.payments', compact('payments', 'stats', 'currency'));
-    }
-
     public function registrationPayments(Request $request)
     {
         $currency = strtoupper((string) config('registration.currency', 'UGX'));
@@ -780,7 +733,8 @@ class SuperAdminController extends Controller
             'name' => 'required|string|max:80',
             'price' => 'required|numeric|min:0',
             'currency' => 'required|string|max:8',
-            'period' => 'required|string|max:30',
+            'period' => 'required|in:monthly,annually,multi_year',
+            'max_years' => 'nullable|integer|min:2|max:10|required_if:period,multi_year',
             'tagline' => 'nullable|string|max:160',
             'features_text' => 'nullable|string|max:4000',
             'sort_order' => 'nullable|integer|min:0|max:999',
@@ -798,7 +752,8 @@ class SuperAdminController extends Controller
             'name' => $validated['name'],
             'price' => $validated['price'],
             'currency' => strtoupper($validated['currency']),
-            'period' => Str::lower(trim($validated['period'])),
+            'period' => $validated['period'],
+            'max_years' => $validated['period'] === 'multi_year' ? (int) ($validated['max_years'] ?? 3) : null,
             'tagline' => $validated['tagline'] ?: null,
             'features' => $features,
             'sort_order' => (int) ($validated['sort_order'] ?? 0),

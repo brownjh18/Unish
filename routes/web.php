@@ -123,9 +123,8 @@ Route::middleware('auth')->group(function () {
         Route::post('/tenants/{id}/suspend', [SuperAdminController::class, 'suspendTenant'])->name('tenants.suspend');
         Route::post('/tenants/{id}/activate', [SuperAdminController::class, 'activateTenant'])->name('tenants.activate');
 
-        // Platform finance / payments
+        // Platform finance / subscriptions (registration fees)
         Route::get('/finance', [SuperAdminController::class, 'finance'])->name('finance.index');
-        Route::get('/finance/payments', [SuperAdminController::class, 'payments'])->name('finance.payments');
         Route::get('/finance/registrations', [SuperAdminController::class, 'registrationPayments'])->name('finance.registrations');
 
         // Subscription plans
