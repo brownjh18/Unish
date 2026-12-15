@@ -28,15 +28,15 @@
                             <x-ui.badge :tone="$course->is_compulsory ? 'amber' : 'neutral'">{{ $course->is_compulsory ? 'Core' : 'Elective' }}</x-ui.badge>
                         </div>
                         <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $course->name }}</h3>
-                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
-                        <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $course->description ?: 'No description provided.' }}</p>
+                        <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
+                        <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-neutral-400">{{ $course->description ?: 'No description provided.' }}</p>
 
                         <div class="mt-4 flex items-center gap-2">
                             <x-ui.badge tone="violet">{{ $course->assignments->count() }} assignments</x-ui.badge>
                             <span class="text-[11px] text-slate-400">{{ $course->schoolClass->name ?? '' }}</span>
                         </div>
 
-                        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
+                        <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-neutral-800">
                             @if (! $course->is_compulsory)
                                 <form method="POST" action="{{ route('student.courses.unenroll', $course) }}" onsubmit="return confirm('Unenroll from this {{ strtolower($label) }}?');">
                                     @csrf
@@ -70,13 +70,13 @@
                                 <x-ui.badge tone="neutral">Elective</x-ui.badge>
                             </div>
                             <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $course->name }}</h3>
-                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
-                            <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $course->description ?: 'No description provided.' }}</p>
+                            <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
+                            <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-neutral-400">{{ $course->description ?: 'No description provided.' }}</p>
                             <div class="mt-4 flex items-center gap-2">
                                 <span class="text-[11px] text-slate-400">{{ $course->schoolClass->name ?? '' }}</span>
                             </div>
-                            <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                                <a href="{{ route('student.courses.show', $course) }}" class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">View details</a>
+                            <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 dark:border-neutral-800">
+                                <a href="{{ route('student.courses.show', $course) }}" class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white">View details</a>
                                 <form method="POST" action="{{ route('student.courses.enroll', $course) }}">
                                     @csrf
                                     <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i> Enrol</button>

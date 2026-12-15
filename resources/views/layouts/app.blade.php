@@ -15,7 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>[x-cloak]{display:none !important}</style>
     </head>
-    <body data-role="{{ auth()->user()->role ?? 'student' }}" class="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <body data-role="{{ auth()->user()->role ?? 'student' }}" class="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
         <div x-data="{ sidebarOpen: false }" class="min-h-screen">
             <div class="print:hidden">@include('layouts.partials.sidebar')</div>
 
@@ -56,7 +56,7 @@
                 </main>
 
                 <footer class="{{ ($fullWidth ?? false) ? 'px-2 pb-4 sm:px-2 lg:px-2' : 'px-4 pb-6 sm:px-6 lg:px-8' }} print:hidden">
-                    <div class="mx-auto {{ $fullWidth ?? false ? 'max-w-none' : 'max-w-[1600px]' }} border-t border-slate-200 pt-5 text-center text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                    <div class="mx-auto {{ $fullWidth ?? false ? 'max-w-none' : 'max-w-[1600px]' }} border-t border-slate-200 pt-5 text-center text-xs text-slate-400 dark:border-neutral-800 dark:text-neutral-500">
                         &copy; {{ now()->format('Y') }} Unish ? School Portal System
                     </div>
                 </footer>

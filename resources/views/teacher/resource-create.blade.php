@@ -44,7 +44,7 @@
                         @error('file')<p class="field-error">{{ $message }}</p>@enderror
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.resources.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-upload">Upload resource</x-ui.button>
                     </div>
@@ -53,7 +53,7 @@
         </div>
 
         <x-ui.card title="Sharing tips" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Use clear titles so students can find files fast.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Group similar resources with the same category.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Keep file sizes reasonable for mobile users.</li>

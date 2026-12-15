@@ -15,7 +15,7 @@
             <x-ui.card title="Published announcements" subtitle="{{ $announcements->total() }} total" icon="fa-bullhorn">
                 <div class="space-y-3">
                     @forelse ($announcements as $announcement)
-                        <article class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                        <article class="rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                             <div class="flex flex-wrap items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white">{{ $announcement->title }}</h3>
@@ -25,7 +25,7 @@
                                 </div>
                                 <x-ui.badge :tone="$audienceTone[$announcement->audience] ?? 'neutral'">{{ $announcement->audience_label }}</x-ui.badge>
                             </div>
-                            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $announcement->body }}</p>
+                            <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-neutral-300">{{ $announcement->body }}</p>
                             <div class="mt-3 flex justify-end">
                                 <form method="POST" action="{{ route('admin.announcements.destroy', $announcement) }}" onsubmit="return confirm('Delete this announcement?')">
                                     @csrf

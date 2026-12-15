@@ -11,7 +11,7 @@
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div class="xl:col-span-2 space-y-6">
             <x-ui.card title="QR scanner" subtitle="Point a QR code at the camera. First scan checks in, second checks out." icon="fa-camera">
-                <div id="qr-reader" class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"></div>
+                <div id="qr-reader" class="overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-700"></div>
                 <div class="mt-4 flex flex-wrap gap-2">
                     <button type="button" id="startScanBtn" class="btn btn-primary btn-sm"><i class="fas fa-camera"></i> Start camera</button>
                     <button type="button" id="stopScanBtn" class="btn btn-secondary btn-sm"><i class="fas fa-stop"></i> Stop</button>
@@ -29,7 +29,7 @@
 
         <div class="space-y-6">
             <x-ui.card title="Scan result" icon="fa-circle-check">
-                <div id="scanResult" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+                <div id="scanResult" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300">
                     Ready to scan.
                 </div>
             </x-ui.card>
@@ -69,7 +69,7 @@
             resultEl.innerHTML = name + '<div class="mt-1">' + escapeHtml(data.message || 'Done') + '</div>';
             recent.unshift({msg: data.message || status, status, at: new Date().toLocaleTimeString()});
             recent = recent.slice(0,6);
-            recentEl.innerHTML = recent.map(r => '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700"><span class="text-xs text-slate-700 dark:text-slate-200">' + escapeHtml(r.msg) + '</span><span class="text-[11px] text-slate-400">' + r.at + '</span></div>').join('');
+            recentEl.innerHTML = recent.map(r => '<div class="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 dark:border-neutral-700"><span class="text-xs text-slate-700 dark:text-neutral-200">' + escapeHtml(r.msg) + '</span><span class="text-[11px] text-slate-400">' + r.at + '</span></div>').join('');
         }
         function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
@@ -90,7 +90,7 @@
             await postScan({ student_number });
         }
         async function postScan(payload){
-            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300';
+            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300';
             resultEl.textContent = 'Processing...';
             try {
                 const res = await fetch(url, {
@@ -128,7 +128,7 @@
             try { await html5QrCode.stop(); } catch(e) {}
             html5QrCode.clear();
             html5QrCode = null;
-            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300';
+            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300';
             resultEl.textContent = 'Camera stopped.';
         });
     })();

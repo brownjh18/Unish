@@ -16,7 +16,7 @@
 
                     <x-ui.input name="title" label="Title" :value="old('title')" required placeholder="e.g. Chapter 4 problem set" />
                     <x-ui.select name="course_id" label="Course" :options="$courses->pluck('name', 'id')->all()" :selected="old('course_id')" required />
-                    <div class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                    <div class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                         <x-ui.textarea name="description" label="Instructions" :value="old('description')" :rows="5" placeholder="Explain what students need to do" />
                         <div>
                             <label for="file" class="field-label">Instruction file <span class="font-normal text-slate-400">(optional - PDF, DOC, DOCX, PPT, XLS, images)</span></label>
@@ -28,11 +28,11 @@
                         <x-ui.input name="due_date" type="date" label="Due date" :value="old('due_date')" required />
                     </div>
 
-                    <div class="border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="border-t border-slate-100 pt-5 dark:border-neutral-800">
                         @include('teacher.partials.question-builder', ['questions' => collect(), 'name' => 'questions'])
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.assignments.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-paper-plane">Publish assignment</x-ui.button>
                     </div>
@@ -41,7 +41,7 @@
         </div>
 
         <x-ui.card title="Tips for good assignments" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Give clear, specific instructions.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Attach a rubric or reference file if useful.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Set a realistic due date with enough notice.</li>

@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Payment analytics"
         subtitle="Revenue and payment activity across the platform."
@@ -26,7 +26,7 @@
                     @forelse ($recentPayments as $payment)
                         <tr>
                             <td class="text-sm font-semibold text-slate-900 dark:text-white">{{ $payment->invoice->student->name ?? 'N/A' }}</td>
-                            <td class="text-sm font-semibold text-slate-700 dark:text-slate-200">${{ number_format($payment->amount, 2) }}</td>
+                            <td class="text-sm font-semibold text-slate-700 dark:text-neutral-200">${{ number_format($payment->amount, 2) }}</td>
                             <td class="text-xs text-slate-500">{{ $payment->created_at?->format('M d, Y') }}</td>
                         </tr>
                     @empty

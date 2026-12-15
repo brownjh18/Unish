@@ -19,7 +19,7 @@
                     <x-ui.textarea name="description" label="Description" :value="$class->description" :rows="4" />
                     <x-ui.select name="teacher_id" label="Class teacher" :options="$teachers->pluck('name', 'id')->all()" :selected="$class->teacher_id" required />
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.classes.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -36,7 +36,7 @@
 
                 <div class="mt-4 space-y-2">
                     @forelse ($class->streams as $stream)
-                        <div class="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center dark:border-slate-700">
+                        <div class="flex flex-col gap-2 rounded-xl border border-slate-200 p-3 sm:flex-row sm:items-center dark:border-neutral-700">
                             <form method="POST" action="{{ route('admin.classes.streams.update', [$class, $stream]) }}" class="flex flex-1 gap-2">
                                 @csrf
                                 @method('PUT')
@@ -58,16 +58,16 @@
 
         <x-ui.card title="Class snapshot" icon="fa-circle-info">
             <div class="space-y-3">
-                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
-                    <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Students</span>
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-neutral-800/60">
+                    <span class="text-sm font-medium text-slate-600 dark:text-neutral-300">Students</span>
                     <x-ui.badge tone="accent">{{ $class->students()->count() }}</x-ui.badge>
                 </div>
-                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
-                    <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Courses</span>
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-neutral-800/60">
+                    <span class="text-sm font-medium text-slate-600 dark:text-neutral-300">Courses</span>
                     <x-ui.badge tone="violet">{{ $class->courses()->count() }}</x-ui.badge>
                 </div>
-                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
-                    <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Streams</span>
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-neutral-800/60">
+                    <span class="text-sm font-medium text-slate-600 dark:text-neutral-300">Streams</span>
                     <x-ui.badge tone="info">{{ $class->streams->count() }}</x-ui.badge>
                 </div>
             </div>

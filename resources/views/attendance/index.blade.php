@@ -21,7 +21,7 @@
     @if (in_array(auth()->user()->role, ['admin', 'superadmin']))
     <div class="mb-6" x-data="{ scanOpen: false }">
         <x-ui.card icon="fa-qrcode" :padded="false">
-            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100 dark:border-neutral-800">
                 <div>
                     <h3 class="text-sm font-semibold text-slate-900 dark:text-white">QR check-in / check-out</h3>
                     <p class="text-xs text-slate-500">Scan QR codes or enter student/staff number.</p>
@@ -31,7 +31,7 @@
             <div x-show="scanOpen" x-cloak class="p-5">
                 <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                     <div class="lg:col-span-2 space-y-4">
-                        <div id="qr-reader-index" class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700"></div>
+                        <div id="qr-reader-index" class="overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-700"></div>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" id="startScanBtnIdx" class="btn btn-primary btn-sm"><i class="fas fa-camera"></i> Start camera</button>
                             <button type="button" id="stopScanBtnIdx" class="btn btn-secondary btn-sm"><i class="fas fa-stop"></i> Stop</button>
@@ -42,7 +42,7 @@
                         </form>
                     </div>
                     <div>
-                        <div id="scanResultIdx" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">Ready to scan.</div>
+                        <div id="scanResultIdx" class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300">Ready to scan.</div>
                     </div>
                 </div>
             </div>
@@ -72,7 +72,7 @@
             resultEl.innerHTML = name + '<div class="mt-1">' + esc(data.message || 'Done') + '</div>';
         }
         async function postScan(payload){
-            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300';
+            resultEl.className = 'rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300';
             resultEl.textContent = 'Processing...';
             try {
                 const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf,'Accept':'application/json'}, body: JSON.stringify(payload) });
@@ -97,7 +97,7 @@
             try { await html5QrCode.start({ facingMode: "environment" }, { fps: 8, qrbox: { width: 250, height: 250 } }, (decodedText)=>{ submitToken(decodedText); }, ()=>{}); }
             catch(err){ showResult({ok:false,status:'error',message:'Could not start camera: '+(err?.message||err)}, false); try{await html5QrCode.stop();}catch(e){} html5QrCode=null; }
         });
-        stopBtn.addEventListener('click', async function(){ if(!html5QrCode) return; try{await html5QrCode.stop();}catch(e){} html5QrCode.clear(); html5QrCode=null; resultEl.className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300'; resultEl.textContent='Camera stopped.'; });
+        stopBtn.addEventListener('click', async function(){ if(!html5QrCode) return; try{await html5QrCode.stop();}catch(e){} html5QrCode.clear(); html5QrCode=null; resultEl.className='rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600 dark:border-neutral-700 dark:bg-neutral-800/50 dark:text-neutral-300'; resultEl.textContent='Camera stopped.'; });
     })();
     </script>
     @endif
@@ -140,9 +140,9 @@
                                 </div>
                             </td>
                             <td class="text-xs text-slate-500">{{ ucfirst($person->role ?? '-') }}</td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $r->schoolClass->name ?? '-' }}</td>
-                            <td class="text-sm text-slate-700 dark:text-slate-200">{{ $r->check_in_at ? $r->check_in_at->format('H:i') : '?' }}</td>
-                            <td class="text-sm text-slate-700 dark:text-slate-200">{{ $r->check_out_at ? $r->check_out_at->format('H:i') : '?' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $r->schoolClass->name ?? '-' }}</td>
+                            <td class="text-sm text-slate-700 dark:text-neutral-200">{{ $r->check_in_at ? $r->check_in_at->format('H:i') : '?' }}</td>
+                            <td class="text-sm text-slate-700 dark:text-neutral-200">{{ $r->check_out_at ? $r->check_out_at->format('H:i') : '?' }}</td>
                             <td><x-ui.badge :tone="$tone" dot>{{ $status }}</x-ui.badge></td>
                         </tr>
                     @empty
@@ -152,7 +152,7 @@
             </table>
         </div>
         @if ($records->hasPages())
-            <div class="border-t border-slate-100 px-5 py-4 dark:border-slate-800">{{ $records->links() }}</div>
+            <div class="border-t border-slate-100 px-5 py-4 dark:border-neutral-800">{{ $records->links() }}</div>
         @endif
     </x-ui.card>
 </x-app-layout>

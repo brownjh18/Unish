@@ -1,4 +1,4 @@
-﻿@php
+@php
     $student = auth()->user();
     $firstName = explode(' ', trim($student->name))[0] ?? $student->name;
     $courseCount = $assignments->pluck('course_id')->unique()->count();
@@ -33,14 +33,14 @@
                 <x-ui.button :href="route('student.assignments.index')" variant="ghost" size="sm">View all</x-ui.button>
             </x-slot>
 
-            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                 @forelse ($upcoming as $assignment)
                     <a href="{{ route('student.assignments.show', $assignment) }}"
                        class="flex items-center gap-4 py-3.5 transition first:pt-0 last:pb-0 hover:opacity-90">
                         <span class="icon-tile h-10 w-10 shrink-0"><i class="fas fa-file-pen"></i></span>
                         <span class="min-w-0 flex-1">
                             <span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $assignment->title }}</span>
-                            <span class="block truncate text-xs text-slate-500 dark:text-slate-400">{{ $assignment->course->name ?? 'Course' }}</span>
+                            <span class="block truncate text-xs text-slate-500 dark:text-neutral-400">{{ $assignment->course->name ?? 'Course' }}</span>
                         </span>
                         <span class="shrink-0 text-right">
                             <x-ui.badge tone="warning">{{ optional($assignment->due_date)->format('M d') }}</x-ui.badge>
@@ -56,10 +56,10 @@
         <x-ui.card title="Recent grades" subtitle="Your latest feedback" icon="fa-ranking-star">
             <div class="space-y-3">
                 @forelse ($recentGrades as $submission)
-                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 px-3 py-2.5 dark:bg-slate-800/50">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 px-3 py-2.5 dark:bg-neutral-800/50">
                         <div class="min-w-0">
-                            <p class="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">{{ $submission->assignment->title ?? 'Assignment' }}</p>
-                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $submission->assignment->course->name ?? '' }}</p>
+                            <p class="truncate text-sm font-semibold text-slate-800 dark:text-neutral-100">{{ $submission->assignment->title ?? 'Assignment' }}</p>
+                            <p class="truncate text-xs text-slate-500 dark:text-neutral-400">{{ $submission->assignment->course->name ?? '' }}</p>
                         </div>
                         <span class="accent-text-strong font-display shrink-0 text-lg font-extrabold">{{ rtrim(rtrim(number_format((float)$submission->grade, 2), '0'), '.') }}%</span>
                     </div>
@@ -80,11 +80,11 @@
             </x-slot>
             <div class="space-y-1">
                 @forelse ($recentNotifications as $notification)
-                    <a href="{{ route('notifications.index') }}" class="flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                    <a href="{{ route('notifications.index') }}" class="flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-slate-50 dark:hover:bg-neutral-800/60">
                         <span class="icon-tile h-9 w-9 shrink-0 text-xs"><i class="fas fa-bell"></i></span>
                         <span class="min-w-0">
                             <span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $notification->data['title'] ?? 'Notification' }}</span>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400">{{ Str::limit($notification->data['message'] ?? '', 70) }}</span>
+                            <span class="block text-xs text-slate-500 dark:text-neutral-400">{{ Str::limit($notification->data['message'] ?? '', 70) }}</span>
                             <span class="mt-0.5 block text-[10px] uppercase tracking-wide text-slate-400">{{ $notification->created_at->diffForHumans() }}</span>
                         </span>
                     </a>
@@ -104,7 +104,7 @@
                     ['attendance.student', 'fa-clipboard-check', 'Attendance'],
                     ['student.achievements.index', 'fa-trophy', 'Achievements'],
                 ] as [$route, $icon, $label])
-                    <a href="{{ route($route) }}" class="surface-hover group flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 px-3 py-3.5 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-200">
+                    <a href="{{ route($route) }}" class="surface-hover group flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 px-3 py-3.5 text-sm font-semibold text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/40 dark:text-neutral-200">
                         <span class="icon-tile h-9 w-9 shrink-0 text-xs transition group-hover:scale-105"><i class="fas {{ $icon }}"></i></span>
                         <span class="truncate">{{ $label }}</span>
                     </a>

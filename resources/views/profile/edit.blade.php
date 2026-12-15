@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="My profile"
         subtitle="Manage your account information, security and profile picture."
@@ -12,7 +12,7 @@
                 <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
                     <div class="shrink-0">
                         @if (auth()->user()->profile_picture_url)
-                            <img src="{{ auth()->user()->profile_picture_url }}" alt="Profile picture" class="h-24 w-24 rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-slate-700">
+                            <img src="{{ auth()->user()->profile_picture_url }}" alt="Profile picture" class="h-24 w-24 rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-neutral-700">
                         @else
                             <div class="flex h-24 w-24 items-center justify-center rounded-2xl bg-[color:var(--accent-soft)] text-2xl font-bold accent-text">
                                 {{ strtoupper(substr(auth()->user()->name ?? 'U', 0, 2)) }}
@@ -50,7 +50,7 @@
                         </div>
                         <div>
                             <label for="email" class="field-label">Login email (not changeable)</label>
-                            <input id="email" type="email" value="{{ auth()->user()->email }}" class="field-input bg-slate-50 dark:bg-slate-800/60" readonly disabled>
+                            <input id="email" type="email" value="{{ auth()->user()->email }}" class="field-input bg-slate-50 dark:bg-neutral-800/60" readonly disabled>
                             <p class="mt-1.5 text-xs text-slate-400">Teachers and students sign in with student/staff number. This email is permanent.</p>
                         </div>
                         <div>
@@ -118,17 +118,17 @@
                     <x-ui.avatar :name="auth()->user()->name ?? 'User'" size="lg" />
                     <div class="min-w-0">
                         <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</p>
-                        <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ auth()->user()->email }}</p>
+                        <p class="truncate text-xs text-slate-500 dark:text-neutral-400">{{ auth()->user()->email }}</p>
                     </div>
                 </div>
                 <dl class="space-y-3 text-sm">
-                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Role</dt><dd><x-ui.badge tone="accent">{{ ucfirst(auth()->user()->role ?? 'user') }}</x-ui.badge></dd></div>
+                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Role</dt><dd><x-ui.badge tone="accent">{{ ucfirst(auth()->user()->role ?? 'user') }}</x-ui.badge></dd></div>
                     @if (in_array(auth()->user()->role, ['student','teacher']))
                         @php auth()->user()->ensureStudentNumber(); @endphp
-                        <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">{{ auth()->user()->role === 'teacher' ? 'Staff number' : 'Student number' }}</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->student_number ?? '?' }}</dd></div>
+                        <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">{{ auth()->user()->role === 'teacher' ? 'Staff number' : 'Student number' }}</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->student_number ?? '?' }}</dd></div>
                     @endif
-                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Member since</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->created_at?->format('M j, Y') ?? 'N/A' }}</dd></div>
-                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Verified</dt><dd><x-ui.badge :tone="auth()->user()->email_verified_at ? 'success' : 'warning'">{{ auth()->user()->email_verified_at ? 'Verified' : 'Pending' }}</x-ui.badge></dd></div>
+                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Member since</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->created_at?->format('M j, Y') ?? 'N/A' }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Verified</dt><dd><x-ui.badge :tone="auth()->user()->email_verified_at ? 'success' : 'warning'">{{ auth()->user()->email_verified_at ? 'Verified' : 'Pending' }}</x-ui.badge></dd></div>
                 </dl>
             </x-ui.card>
 
@@ -136,7 +136,7 @@
                 @php auth()->user()->ensureAttendanceQrToken(); @endphp
                 <x-ui.card title="Attendance QR code" subtitle="Use this QR for school check-in/check-out." icon="fa-qrcode">
                     <div class="flex flex-col items-center gap-3">
-                        <div id="attendanceQr" class="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700"></div>
+                        <div id="attendanceQr" class="rounded-xl border border-slate-200 bg-white p-3 dark:border-neutral-700"></div>
                         <p class="text-[11px] text-slate-500 text-center break-all">{{ auth()->user()->attendance_qr_token }}</p>
                         <button type="button" id="downloadQrBtn" class="btn btn-secondary btn-sm w-full justify-center"><i class="fas fa-download"></i> Download QR</button>
                     </div>
@@ -145,7 +145,7 @@
 
             @if (!in_array(auth()->user()->role, ['student','teacher']))
             <x-ui.card title="Danger zone" icon="fa-triangle-exclamation">
-                <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">Permanently delete your account and all associated data.</p>
+                <p class="mb-4 text-sm text-slate-600 dark:text-neutral-300">Permanently delete your account and all associated data.</p>
                 <button onclick="document.getElementById('deleteModal').classList.remove('hidden')" class="btn btn-danger w-full justify-center"><i class="fas fa-trash"></i> Delete account</button>
             </x-ui.card>
             @endif
@@ -154,10 +154,10 @@
 
     @if (!in_array(auth()->user()->role, ['student','teacher']))
     <div id="deleteModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/50 p-4">
-        <div class="mx-auto mt-20 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+        <div class="mx-auto mt-20 max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900">
             <div class="mb-4 flex items-center justify-between">
                 <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Delete account</h3>
-                <button onclick="document.getElementById('deleteModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fas fa-times"></i></button>
+                <button onclick="document.getElementById('deleteModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-600 dark:hover:text-neutral-200"><i class="fas fa-times"></i></button>
             </div>
             <div class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200">
                 This action is permanent. All your data will be deleted.

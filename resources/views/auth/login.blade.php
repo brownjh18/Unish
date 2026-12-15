@@ -65,7 +65,7 @@
 @endsection
 
 @section('toplinks')
-    <a href="{{ route('register') }}" class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 sm:inline-flex">
+    <a href="{{ route('register') }}" class="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 sm:inline-flex">
         <i class="fas fa-school text-indigo-500"></i> Register school
     </a>
 @endsection
@@ -76,7 +76,7 @@
             <i class="fas fa-right-to-bracket"></i> Welcome back
         </p>
         <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Sign in to Unish</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Enter your email or student/teacher number and password.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Enter your email or student/teacher number and password.</p>
     </div>
 
     @if (session('success'))
@@ -117,7 +117,7 @@
         @csrf
 
         <div>
-            <label for="email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Email or student/teacher number</label>
+            <label for="email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Email or student/teacher number</label>
             <div class="relative">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-id-badge"></i></span>
                 <input id="email" name="email" type="text" value="{{ old('email') }}" required autofocus autocomplete="username"
@@ -131,7 +131,7 @@
 
         <div>
             <div class="mb-2 flex items-center justify-between gap-3">
-                <label for="password" class="block text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                <label for="password" class="block text-sm font-semibold text-slate-700 dark:text-neutral-300">Password</label>
                 @if (Route::has('password.request'))
                     <a href="{{ route('password.request') }}" class="text-sm font-semibold text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400">Forgot password?</a>
                 @endif
@@ -142,7 +142,7 @@
                     placeholder="Enter your password"
                     class="field has-icon pr-12 {{ $errors->has('password') ? 'field-error' : '' }}">
                 <button type="button" data-password-toggle="password" aria-label="Show password"
-                    class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-200">
+                    class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-neutral-200">
                     <i class="fas fa-eye"></i>
                 </button>
             </div>
@@ -152,9 +152,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-3">
-            <label for="remember_me" class="flex cursor-pointer select-none items-center gap-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <label for="remember_me" class="flex cursor-pointer select-none items-center gap-2.5 text-sm text-slate-600 dark:text-neutral-400">
                 <input id="remember_me" name="remember" type="checkbox"
-                    class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800">
+                    class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-neutral-600 dark:bg-neutral-800">
                 Keep me signed in
             </label>
         </div>
@@ -168,24 +168,24 @@
     </form>
 
     <div class="mt-6 flex items-center gap-3">
-        <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+        <span class="h-px flex-1 bg-slate-200 dark:bg-neutral-800"></span>
         <span class="text-xs font-medium uppercase tracking-wide text-slate-400">New to Unish?</span>
-        <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
+        <span class="h-px flex-1 bg-slate-200 dark:bg-neutral-800"></span>
     </div>
 
     <a href="{{ route('register') }}"
-        class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 transition hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-500/5 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40">
+        class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 transition hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-500/5 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-indigo-500/40">
         <span class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><i class="fas fa-school"></i></span>
             <span>
                 <span class="block text-sm font-semibold text-slate-900 dark:text-white">Register your school</span>
-                <span class="block text-xs text-slate-500 dark:text-slate-400">Create a workspace for your institution</span>
+                <span class="block text-xs text-slate-500 dark:text-neutral-400">Create a workspace for your institution</span>
             </span>
         </span>
         <i class="fas fa-arrow-right text-sm text-slate-400"></i>
     </a>
 
-    <p class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+    <p class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-neutral-500">
         <i class="fas fa-lock"></i> Your connection to Unish is encrypted.
     </p>
 @endsection

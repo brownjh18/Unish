@@ -22,7 +22,7 @@
                         <x-ui.input name="due_date" type="date" label="Due date" :value="old('due_date')" required />
                     </div>
 
-                    <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                    <div class="rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                         <div class="mb-3 flex items-center justify-between">
                             <p class="text-sm font-semibold text-slate-900 dark:text-white">Line items <span class="font-normal text-slate-400">(optional)</span></p>
                             <button type="button" class="btn btn-secondary btn-sm" @click="items.push({ description: '', amount: '' })">
@@ -38,13 +38,13 @@
                                 </div>
                             </template>
                         </div>
-                        <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
-                            <span class="font-semibold text-slate-600 dark:text-slate-300">Item total</span>
+                        <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-sm dark:border-neutral-800">
+                            <span class="font-semibold text-slate-600 dark:text-neutral-300">Item total</span>
                             <span class="font-bold text-slate-900 dark:text-white" x-text="'$' + total.toFixed(2)"></span>
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.finance.invoices')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-paper-plane">Create invoice</x-ui.button>
                     </div>
@@ -53,7 +53,7 @@
         </div>
 
         <x-ui.card title="Billing tips" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Use line items to break down what the student is paying for.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Set a due date so reminders can be sent automatically.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Record payments from the invoice page once received.</li>

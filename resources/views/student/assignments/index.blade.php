@@ -1,4 +1,4 @@
-﻿@php
+@php
     $pending = $submissions->whereNotIn('status', ['submitted', 'graded'])->count();
     $submitted = $submissions->whereIn('status', ['submitted', 'graded'])->count();
     $graded = $submissions->whereNotNull('grade')->count();
@@ -46,7 +46,7 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $assignment->course->name ?? 'N/A' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $assignment->course->name ?? 'N/A' }}</td>
                             <td class="text-xs text-slate-500">{{ optional($assignment->due_date)->format('M d, Y') ?? '—' }}</td>
                             <td>
                                 @if ($submission && $submission->grade !== null)

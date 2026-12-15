@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Payment history"
         subtitle="Track invoice payments and their status."
@@ -37,7 +37,7 @@
             </table>
         </div>
         @if ($payments->hasPages())
-            <div class="border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:px-6">{{ $payments->links() }}</div>
+            <div class="border-t border-slate-100 px-5 py-4 dark:border-neutral-800 sm:px-6">{{ $payments->links() }}</div>
         @endif
     </x-ui.card>
 </x-app-layout>

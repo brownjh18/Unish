@@ -26,9 +26,9 @@
                         @endphp
                         <tr>
                             <td class="text-sm font-semibold text-slate-900 dark:text-white">{{ optional($r->date)->format('M d, Y') }}</td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $r->schoolClass->name ?? '-' }}</td>
-                            <td class="text-sm text-slate-700 dark:text-slate-200">{{ $r->check_in_at ? $r->check_in_at->format('H:i') : '?' }}</td>
-                            <td class="text-sm text-slate-700 dark:text-slate-200">{{ $r->check_out_at ? $r->check_out_at->format('H:i') : '?' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $r->schoolClass->name ?? '-' }}</td>
+                            <td class="text-sm text-slate-700 dark:text-neutral-200">{{ $r->check_in_at ? $r->check_in_at->format('H:i') : '?' }}</td>
+                            <td class="text-sm text-slate-700 dark:text-neutral-200">{{ $r->check_out_at ? $r->check_out_at->format('H:i') : '?' }}</td>
                             <td><x-ui.badge :tone="$tone" dot>{{ $status }}</x-ui.badge></td>
                         </tr>
                     @empty
@@ -38,7 +38,7 @@
             </table>
         </div>
         @if ($records->hasPages())
-            <div class="border-t border-slate-100 px-5 py-4 dark:border-slate-800">{{ $records->links() }}</div>
+            <div class="border-t border-slate-100 px-5 py-4 dark:border-neutral-800">{{ $records->links() }}</div>
         @endif
     </x-ui.card>
 </x-app-layout>

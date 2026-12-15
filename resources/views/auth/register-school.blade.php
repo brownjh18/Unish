@@ -54,7 +54,7 @@
 @endsection
 
 @section('toplinks')
-    <a href="{{ route('login') }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+    <a href="{{ route('login') }}" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800">
         <i class="fas fa-right-to-bracket text-indigo-500"></i> <span class="hidden sm:inline">Sign in</span>
     </a>
 @endsection
@@ -65,7 +65,7 @@
             <i class="fas fa-school"></i> Get started
         </p>
         <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Create your school account</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Step 1 of 3: tell us about your institution and its lead administrator.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Step 1 of 3: tell us about your institution and its lead administrator.</p>
     </div>
 
     <!-- Progress -->
@@ -74,14 +74,14 @@
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-bold text-white">1</span>
             <span class="hidden sm:inline">School details</span>
         </li>
-        <li class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></li>
-        <li class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-slate-700">2</span>
+        <li class="h-px flex-1 bg-slate-200 dark:bg-neutral-800"></li>
+        <li class="flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-neutral-700">2</span>
             <span class="hidden sm:inline">Verification</span>
         </li>
-        <li class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></li>
-        <li class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-slate-700">3</span>
+        <li class="h-px flex-1 bg-slate-200 dark:bg-neutral-800"></li>
+        <li class="flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-neutral-700">3</span>
             <span class="hidden sm:inline">Payment plan</span>
         </li>
     </ol>
@@ -97,18 +97,18 @@
         @csrf
 
         <!-- ================= SCHOOL ================= -->
-        <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+        <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-7">
             <div class="mb-5 flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><i class="fas fa-building-columns"></i></span>
                 <div>
                     <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">School details</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">The basics we need to set up your workspace.</p>
+                    <p class="text-xs text-slate-500 dark:text-neutral-400">The basics we need to set up your workspace.</p>
                 </div>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <div class="sm:col-span-2">
-                    <label for="school_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School name</label>
+                    <label for="school_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School name</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-school"></i></span>
                         <input id="school_name" name="school_name" value="{{ old('school_name') }}" required autofocus
@@ -119,7 +119,7 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School level</span>
+                    <span class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School level</span>
                     <div class="grid gap-3 sm:grid-cols-3">
                         @foreach ([
                             ['value' => 'primary', 'icon' => 'fa-book-open', 'title' => 'Primary', 'desc' => 'P1–P7 or Grade 1–6'],
@@ -128,12 +128,12 @@
                         ] as $level)
                             <label class="relative block cursor-pointer">
                                 <input type="radio" name="school_level" value="{{ $level['value'] }}" class="peer sr-only" @checked(old('school_level') === $level['value'])>
-                                <span class="flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950/40 dark:peer-checked:bg-indigo-500/10">
+                                <span class="flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:border-neutral-700 dark:bg-neutral-950/40 dark:peer-checked:bg-indigo-500/10">
                                     <span class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                                         <i class="fas {{ $level['icon'] }} text-indigo-600 dark:text-indigo-400"></i>
                                         {{ $level['title'] }}
                                     </span>
-                                    <span class="text-xs text-slate-500 dark:text-slate-400">{{ $level['desc'] }}</span>
+                                    <span class="text-xs text-slate-500 dark:text-neutral-400">{{ $level['desc'] }}</span>
                                 </span>
                             </label>
                         @endforeach
@@ -142,22 +142,22 @@
                 </div>
 
                 <div id="categoryGroup" class="hidden sm:col-span-2">
-                    <span class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Curriculum / category</span>
+                    <span class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Curriculum / category</span>
                     <div id="categoryOptions" class="grid gap-3 sm:grid-cols-3"></div>
                     @error('school_category')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
 
                 <div id="programsGroup" class="hidden sm:col-span-2">
-                    <label for="programs" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Programs offered</label>
+                    <label for="programs" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Programs offered</label>
                     <textarea id="programs" name="programs" rows="3"
                         placeholder="One per line, e.g.&#10;Bachelor of Computer Science&#10;Bachelor of Business Administration"
                         class="field {{ $errors->has('programs') ? 'field-error' : '' }}">{{ old('programs') }}</textarea>
-                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Each program gets Year 1–3 classes automatically.</p>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-neutral-400">Each program gets Year 1–3 classes automatically.</p>
                     @error('programs')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="domain" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School domain</label>
+                    <label for="domain" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School domain</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-globe"></i></span>
                         <input id="domain" name="domain" value="{{ old('domain') }}" required
@@ -167,7 +167,7 @@
                             <i class="fas fa-circle-notch animate-spin text-sm"></i>
                         </span>
                     </div>
-                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">This becomes your school's private web address.</p>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-neutral-400">This becomes your school's private web address.</p>
 
                     <div id="domainStatus" class="mt-3 hidden items-start gap-2 rounded-xl border px-3.5 py-2.5 text-sm" role="status" aria-live="polite">
                         <i id="domainStatusIcon" class="mt-0.5"></i>
@@ -183,7 +183,7 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="school_address" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School address</label>
+                    <label for="school_address" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School address</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-location-dot"></i></span>
                         <input id="school_address" name="school_address" value="{{ old('school_address') }}" required
@@ -194,7 +194,7 @@
                 </div>
 
                 <div>
-                    <label for="school_phone" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School phone</label>
+                    <label for="school_phone" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School phone</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-phone"></i></span>
                         <input id="school_phone" name="school_phone" type="tel" value="{{ old('school_phone') }}" required
@@ -205,7 +205,7 @@
                 </div>
 
                 <div>
-                    <label for="school_email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">School email</label>
+                    <label for="school_email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">School email</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-envelope"></i></span>
                         <input id="school_email" name="school_email" type="email" value="{{ old('school_email') }}" required
@@ -216,7 +216,7 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="school_website" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Website <span class="font-normal text-slate-400">(optional)</span></label>
+                    <label for="school_website" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Website <span class="font-normal text-slate-400">(optional)</span></label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-link"></i></span>
                         <input id="school_website" name="school_website" type="url" value="{{ old('school_website') }}"
@@ -229,25 +229,25 @@
         </section>
 
         <!-- ================= ADMIN ================= -->
-        <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+        <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-7">
             <div class="mb-5 flex items-center gap-3">
                 <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300"><i class="fas fa-user-tie"></i></span>
                 <div>
                     <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Administrator account</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">This person will manage the school and invite everyone else.</p>
+                    <p class="text-xs text-slate-500 dark:text-neutral-400">This person will manage the school and invite everyone else.</p>
                 </div>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
                 <div>
-                    <label for="admin_first_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">First name</label>
+                    <label for="admin_first_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">First name</label>
                     <input id="admin_first_name" name="admin_first_name" value="{{ old('admin_first_name') }}" required
                         placeholder="Jane"
                         class="field {{ $errors->has('admin_first_name') ? 'field-error' : '' }}">
                     @error('admin_first_name')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="admin_last_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Last name</label>
+                    <label for="admin_last_name" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Last name</label>
                     <input id="admin_last_name" name="admin_last_name" value="{{ old('admin_last_name') }}" required
                         placeholder="Doe"
                         class="field {{ $errors->has('admin_last_name') ? 'field-error' : '' }}">
@@ -255,7 +255,7 @@
                 </div>
 
                 <div>
-                    <label for="admin_email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Admin email</label>
+                    <label for="admin_email" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Admin email</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-envelope"></i></span>
                         <input id="admin_email" name="admin_email" type="email" value="{{ old('admin_email') }}" required
@@ -265,7 +265,7 @@
                     @error('admin_email')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="admin_phone" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Admin phone</label>
+                    <label for="admin_phone" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Admin phone</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-phone"></i></span>
                         <input id="admin_phone" name="admin_phone" type="tel" value="{{ old('admin_phone') }}" required
@@ -276,7 +276,7 @@
                 </div>
 
                 <div>
-                    <label for="admin_gender" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Gender</label>
+                    <label for="admin_gender" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Gender</label>
                     <select id="admin_gender" name="admin_gender" required class="field {{ $errors->has('admin_gender') ? 'field-error' : '' }}">
                         <option value="">Select gender</option>
                         <option value="male" @selected(old('admin_gender') === 'male')>Male</option>
@@ -286,7 +286,7 @@
                     @error('admin_gender')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="admin_address" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Admin address</label>
+                    <label for="admin_address" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Admin address</label>
                     <input id="admin_address" name="admin_address" value="{{ old('admin_address') }}" required
                         placeholder="Street, city, country"
                         class="field {{ $errors->has('admin_address') ? 'field-error' : '' }}">
@@ -294,35 +294,35 @@
                 </div>
 
                 <div>
-                    <label for="password" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Password</label>
+                    <label for="password" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Password</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-lock"></i></span>
                         <input id="password" name="password" type="password" required autocomplete="new-password"
                             placeholder="At least 8 characters"
                             class="field has-icon pr-12 {{ $errors->has('password') ? 'field-error' : '' }}">
                         <button type="button" data-password-toggle="password" aria-label="Show password"
-                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-200">
+                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-neutral-200">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
                     <div class="mt-2 flex items-center gap-1.5" id="strengthBars">
-                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></span>
-                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></span>
-                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></span>
-                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></span>
+                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-neutral-700"></span>
+                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-neutral-700"></span>
+                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-neutral-700"></span>
+                        <span class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-neutral-700"></span>
                     </div>
-                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400" id="strengthLabel">Use 8+ characters with a number and symbol.</p>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-neutral-400" id="strengthLabel">Use 8+ characters with a number and symbol.</p>
                     @error('password')<p class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>@enderror
                 </div>
                 <div>
-                    <label for="password_confirmation" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-300">Confirm password</label>
+                    <label for="password_confirmation" class="mb-2 block text-sm font-semibold text-slate-700 dark:text-neutral-300">Confirm password</label>
                     <div class="relative">
                         <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fas fa-lock"></i></span>
                         <input id="password_confirmation" name="password_confirmation" type="password" required autocomplete="new-password"
                             placeholder="Repeat your password"
                             class="field has-icon pr-12">
                         <button type="button" data-password-toggle="password_confirmation" aria-label="Show password"
-                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-200">
+                            class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-400 transition hover:text-slate-600 dark:hover:text-neutral-200">
                             <i class="fas fa-eye"></i>
                         </button>
                     </div>
@@ -332,10 +332,10 @@
         </section>
 
         <!-- ================= SUBMIT ================= -->
-        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
-            <div class="flex items-start gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
+            <div class="flex items-start gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-neutral-950/50">
                 <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><i class="fas fa-shield-halved text-xs"></i></span>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
                     Next, we email a 6-digit verification code to your school email. After that you pick a plan — <span class="font-semibold text-slate-900 dark:text-white">demo only, no payment today</span> — and your school enters the superadmin review queue.
                 </p>
             </div>
@@ -347,7 +347,7 @@
                 <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
             </button>
 
-            <p class="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">
+            <p class="mt-4 text-center text-sm text-slate-600 dark:text-neutral-400">
                 Already registered?
                 <a href="{{ route('login') }}" class="font-semibold text-indigo-600 transition hover:text-indigo-500 dark:text-indigo-400">Sign in instead</a>
             </p>
@@ -384,7 +384,7 @@
         }
 
         function cardClasses() {
-            return 'flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-950/40 dark:peer-checked:bg-indigo-500/10';
+            return 'flex h-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:ring-2 peer-checked:ring-indigo-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-500 dark:border-neutral-700 dark:bg-neutral-950/40 dark:peer-checked:bg-indigo-500/10';
         }
 
         function renderCategories() {
@@ -411,7 +411,7 @@
                         '<span class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">' +
                             '<i class="fas ' + option.icon + ' text-indigo-600 dark:text-indigo-400"></i>' + option.title +
                         '</span>' +
-                        '<span class="text-xs text-slate-500 dark:text-slate-400">' + option.desc + '</span>';
+                        '<span class="text-xs text-slate-500 dark:text-neutral-400">' + option.desc + '</span>';
 
                     label.appendChild(input);
                     label.appendChild(card);
@@ -479,7 +479,7 @@
                 });
                 if (!value) {
                     label.textContent = 'Use 8+ characters with a number and symbol.';
-                    label.className = 'mt-1.5 text-xs text-slate-500 dark:text-slate-400';
+                    label.className = 'mt-1.5 text-xs text-slate-500 dark:text-neutral-400';
                 } else {
                     label.textContent = names[score - 1] + ' password';
                     label.className = 'mt-1.5 text-xs font-medium';
@@ -505,7 +505,7 @@
             available: 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300',
             taken: 'border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300',
             invalid: 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300',
-            checking: 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+            checking: 'border-slate-200 bg-slate-50 text-slate-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300'
         };
         var domainIcons = {
             available: 'fas fa-circle-check',

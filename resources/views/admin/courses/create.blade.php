@@ -28,15 +28,15 @@
                         <x-ui.select name="co_teacher_id" label="Co-teacher (optional)" :options="$teachers->pluck('name', 'id')->all()" :selected="old('co_teacher_id')" placeholder="No co-teacher" />
                         <x-ui.input name="curriculum" label="Curriculum" :value="old('curriculum')" placeholder="e.g. National curriculum" />
                         <div class="flex items-end pb-1">
-                            <label class="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                            <label class="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-neutral-200">
                                 <input type="checkbox" name="is_compulsory" value="1" @checked(old('is_compulsory'))
-                                       class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-slate-600 dark:bg-slate-900">
+                                       class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-neutral-600 dark:bg-neutral-900">
                                 This is a compulsory (core) {{ strtolower($label) }}
                             </label>
                         </div>
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.courses.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Create {{ strtolower($label) }}</x-ui.button>
                     </div>
@@ -45,7 +45,7 @@
         </div>
 
         <x-ui.card title="How courses work" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> A course belongs to one class.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Each course can have a lead teacher and an optional co-teacher.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Compulsory courses are shown as core subjects.</li>

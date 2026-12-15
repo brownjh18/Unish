@@ -26,7 +26,7 @@
                     </div>
                     <x-ui.badge :tone="$audienceTone[$announcement->audience] ?? 'neutral'">{{ $announcement->audience_label }}</x-ui.badge>
                 </div>
-                <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $announcement->body }}</p>
+                <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-neutral-300">{{ $announcement->body }}</p>
             </x-ui.card>
         @empty
             <x-ui.card>

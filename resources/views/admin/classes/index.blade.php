@@ -50,7 +50,7 @@
                                 @if ($class->teacher)
                                     <div class="flex items-center gap-2">
                                         <x-ui.avatar :name="$class->teacher->name" size="sm" />
-                                        <span class="text-xs font-medium text-slate-700 dark:text-slate-200">{{ $class->teacher->name }}</span>
+                                        <span class="text-xs font-medium text-slate-700 dark:text-neutral-200">{{ $class->teacher->name }}</span>
                                     </div>
                                 @else
                                     <span class="text-xs text-slate-400">Unassigned</span>

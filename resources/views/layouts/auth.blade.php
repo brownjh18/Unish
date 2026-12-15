@@ -97,7 +97,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
     <div class="min-h-screen lg:grid lg:grid-cols-[1.05fr_1fr]">
         <!-- ================= BRAND PANEL ================= -->
         <aside class="relative hidden flex-col justify-between overflow-hidden p-10 lg:flex xl:p-14">
@@ -127,7 +127,7 @@
         </aside>
 
         <!-- ================= FORM PANEL ================= -->
-        <main class="relative flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+        <main class="relative flex min-h-screen flex-col bg-slate-50 dark:bg-neutral-950">
             <header class="flex items-center justify-between gap-3 px-5 py-5 sm:px-8 lg:px-10">
                 <a href="{{ route('welcome') }}" class="inline-flex items-center gap-2.5 lg:hidden">
                     <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30">
@@ -147,10 +147,10 @@
                 </div>
             </div>
 
-            <footer class="px-5 pb-6 text-center text-xs text-slate-400 dark:text-slate-500 sm:px-8">
+            <footer class="px-5 pb-6 text-center text-xs text-slate-400 dark:text-neutral-500 sm:px-8">
                 <p>
                     Need help?
-                    <a href="mailto:brownjh18@gmail.com" class="font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400">brownjh18@gmail.com</a>
+                    <a href="mailto:brownjh18@gmail.com" class="font-medium text-slate-500 underline decoration-slate-300 underline-offset-4 transition hover:text-indigo-600 dark:text-neutral-400 dark:hover:text-indigo-400">brownjh18@gmail.com</a>
                 </p>
             </footer>
         </main>

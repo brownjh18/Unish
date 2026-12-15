@@ -29,7 +29,7 @@
     >{{ old($name, $value) }}</textarea>
 
     @if ($hint)
-        <p class="mt-1.5 text-xs text-slate-400 dark:text-slate-500">{{ $hint }}</p>
+        <p class="mt-1.5 text-xs text-slate-400 dark:text-neutral-500">{{ $hint }}</p>
     @endif
     @error($name)
         <p class="field-error">{{ $message }}</p>

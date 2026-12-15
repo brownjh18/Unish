@@ -1,4 +1,4 @@
-﻿@php
+@php
     $totalUsers = $totalStudents + $totalTeachers + $totalAdmins;
     $gradedRate = $totalAssignments > 0 ? min(100, round(($gradedAssignments / max($totalAssignments, 1)) * 100)) : 0;
     $maxRevenue = collect($monthlyData)->max('revenue') ?: 1;
@@ -29,7 +29,7 @@
                 @foreach ($monthlyData as $month)
                     @php $height = $maxRevenue > 0 ? max(4, round(($month['revenue'] / $maxRevenue) * 100)) : 4; @endphp
                     <div class="flex flex-1 flex-col items-center justify-end gap-2">
-                        <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${{ number_format($month['revenue'], 0) }}</span>
+                        <span class="text-[10px] font-semibold text-slate-500 dark:text-neutral-400">${{ number_format($month['revenue'], 0) }}</span>
                         <div class="accent-gradient w-full rounded-t-lg transition-all duration-500" style="height: {{ $height }}%"></div>
                         <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $month['month'] }}</span>
                     </div>
@@ -45,7 +45,7 @@
             </div>
             <x-slot name="footer">
                 <div class="flex items-center justify-between text-xs">
-                    <span class="text-slate-500 dark:text-slate-400">Total accounts</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Total accounts</span>
                     <span class="font-bold text-slate-900 dark:text-white">{{ number_format($totalUsers) }}</span>
                 </div>
             </x-slot>
@@ -59,7 +59,7 @@
                     <div>
                         <div class="mb-1.5 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2">
-                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500 dark:bg-neutral-800 dark:text-neutral-400">
                                     <i class="fas fa-layer-group"></i>
                                 </span>
                                 <div>
@@ -67,7 +67,7 @@
                                     <p class="text-[11px] text-slate-400">{{ $performance['student_count'] }} students</p>
                                 </div>
                             </div>
-                            <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                            <span class="text-sm font-bold text-slate-700 dark:text-neutral-200">
                                 {{ $performance['average_grade'] ? number_format($performance['average_grade'], 1).'%' : 'No data' }}
                             </span>
                         </div>
@@ -83,11 +83,11 @@
             <x-ui.card title="Assignment completion" icon="fa-tasks">
                 <x-ui.progress :value="$gradedRate" label="Graded vs created" :hint="$gradedRate.'%'" />
                 <div class="mt-4 grid grid-cols-2 gap-3 text-center">
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-neutral-800/60">
                         <p class="text-lg font-bold text-slate-900 dark:text-white">{{ number_format($totalAssignments) }}</p>
                         <p class="text-[11px] text-slate-500">Assignments</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-neutral-800/60">
                         <p class="text-lg font-bold text-slate-900 dark:text-white">{{ number_format($totalExams) }}</p>
                         <p class="text-[11px] text-slate-500">Exams</p>
                     </div>
@@ -97,15 +97,15 @@
             <x-ui.card title="Financial summary" icon="fa-wallet">
                 <div class="space-y-3 text-sm">
                     <div class="flex items-center justify-between gap-3">
-                        <span class="text-slate-500 dark:text-slate-400">Total revenue</span>
+                        <span class="text-slate-500 dark:text-neutral-400">Total revenue</span>
                         <span class="font-bold text-slate-900 dark:text-white">${{ number_format($totalRevenue ?? 0, 2) }}</span>
                     </div>
                     <div class="flex items-center justify-between gap-3">
-                        <span class="text-slate-500 dark:text-slate-400">This month</span>
+                        <span class="text-slate-500 dark:text-neutral-400">This month</span>
                         <span class="font-bold text-slate-900 dark:text-white">${{ number_format($monthlyRevenue ?? 0, 2) }}</span>
                     </div>
                     <div class="flex items-center justify-between gap-3">
-                        <span class="text-slate-500 dark:text-slate-400">Pending invoices</span>
+                        <span class="text-slate-500 dark:text-neutral-400">Pending invoices</span>
                         <x-ui.badge tone="warning">${{ number_format($pendingPayments ?? 0, 2) }}</x-ui.badge>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
             <div class="space-y-3">
                 @forelse ($topCourses as $index => $course)
                     <div class="flex items-center gap-3">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{{ $index + 1 }}</span>
+                        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-neutral-800 dark:text-neutral-400">{{ $index + 1 }}</span>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $course->name }}</p>
                             <p class="text-[11px] text-slate-400">{{ $course->teacher->name ?? 'Unassigned' }}</p>
@@ -136,7 +136,7 @@
                 @foreach ($monthlyData as $month)
                     @php $height = $maxEnrolment > 0 ? max(4, round(($month['students'] / $maxEnrolment) * 100)) : 4; @endphp
                     <div class="flex flex-1 flex-col items-center justify-end gap-2">
-                        <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{{ $month['students'] }}</span>
+                        <span class="text-[10px] font-semibold text-slate-500 dark:text-neutral-400">{{ $month['students'] }}</span>
                         <div class="w-full rounded-t-lg bg-emerald-400/80 transition-all duration-500 dark:bg-emerald-500/70" style="height: {{ $height }}%"></div>
                         <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $month['month'] }}</span>
                     </div>

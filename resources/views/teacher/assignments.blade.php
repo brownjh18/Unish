@@ -44,10 +44,10 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $assignment->course->name ?? 'N/A' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $assignment->course->name ?? 'N/A' }}</td>
                             <td class="text-xs text-slate-500">{{ optional($assignment->due_date)->format('M d, Y') ?? '?' }}</td>
                             <td class="text-center">
-                                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">{{ $assignment->graded_submissions_count ?? 0 }}/{{ $assignment->submissions_count ?? 0 }}</span>
+                                <span class="text-xs font-semibold text-slate-700 dark:text-neutral-200">{{ $assignment->graded_submissions_count ?? 0 }}/{{ $assignment->submissions_count ?? 0 }}</span>
                                 <div class="text-[10px] text-slate-400">graded</div>
                             </td>
                             <td>

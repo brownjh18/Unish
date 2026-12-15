@@ -48,7 +48,7 @@
         <x-ui.card title="Courses" subtitle="Subjects taught in this class" icon="fa-book-open">
             <div class="space-y-3">
                 @forelse ($class->courses as $course)
-                    <div class="flex items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-slate-800/60">
+                    <div class="flex items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-3 dark:bg-neutral-800/60">
                         <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-book"></i></span>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $course->name }}</p>

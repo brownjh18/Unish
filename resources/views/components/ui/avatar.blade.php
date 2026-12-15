@@ -15,7 +15,7 @@
 @endphp
 
 @if ($url)
-    <img src="{{ $url }}" alt="{{ $name }}" class="{{ $sizes[$size] ?? $sizes['md'] }} shrink-0 rounded-full object-cover ring-2 ring-white/70 dark:ring-slate-800">
+    <img src="{{ $url }}" alt="{{ $name }}" class="{{ $sizes[$size] ?? $sizes['md'] }} shrink-0 rounded-full object-cover ring-2 ring-white/70 dark:ring-neutral-800">
 @else
     <span class="accent-gradient {{ $sizes[$size] ?? $sizes['md'] }} flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-sm">
         {{ $initial }}

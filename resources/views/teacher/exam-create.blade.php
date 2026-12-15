@@ -22,11 +22,11 @@
                         <x-ui.input name="duration" type="number" min="30" max="480" label="Duration (minutes)" :value="old('duration', 60)" required />
                     </div>
 
-                    <div class="border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="border-t border-slate-100 pt-5 dark:border-neutral-800">
                         @include('teacher.partials.question-builder', ['questions' => collect(), 'name' => 'questions'])
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.exams.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-calendar-plus">Schedule exam</x-ui.button>
                     </div>
@@ -35,7 +35,7 @@
         </div>
 
         <x-ui.card title="Exam checklist" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Pick a slot that doesn't clash with other exams.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Give enough time for the paper length.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Record results after marking.</li>

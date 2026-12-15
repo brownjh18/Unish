@@ -28,7 +28,7 @@
                                 </span>
                             </td>
                             <td class="text-xs">
-                                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ $log->user->name ?? 'System' }}</p>
+                                <p class="font-semibold text-slate-700 dark:text-neutral-200">{{ $log->user->name ?? 'System' }}</p>
                                 <p class="text-slate-400">{{ $log->user->email ?? '—' }}</p>
                             </td>
                             <td class="text-xs text-slate-500">

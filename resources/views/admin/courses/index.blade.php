@@ -48,8 +48,8 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $course->schoolClass->name ?? 'Unassigned' }}</td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $course->schoolClass->name ?? 'Unassigned' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">
                                 <div>{{ $course->teacher->name ?? 'Unassigned' }}</div>
                                 @if($course->coTeacher)
                                     <div class="text-[11px] text-slate-400">Co-teacher: {{ $course->coTeacher->name }}</div>

@@ -1,10 +1,10 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header title="Dashboard" subtitle="Welcome back to your workspace." icon="fa-house" eyebrow="Overview" />
     <x-ui.card>
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <p class="text-sm text-slate-600 dark:text-slate-300">You're logged in as <span class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</span>.</p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Use the sidebar to navigate your workspace.</p>
+                <p class="text-sm text-slate-600 dark:text-neutral-300">You're logged in as <span class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->name }}</span>.</p>
+                <p class="mt-1 text-xs text-slate-500 dark:text-neutral-400">Use the sidebar to navigate your workspace.</p>
             </div>
             @php
                 $role = auth()->user()->role;

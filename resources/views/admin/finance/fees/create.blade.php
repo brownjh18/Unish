@@ -35,18 +35,18 @@
                         <x-ui.input name="term" label="Term" :value="old('term')" placeholder="e.g. Term 1" />
                     </div>
 
-                    <div class="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700 sm:flex-row sm:items-center sm:justify-between">
-                        <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                    <div class="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 dark:border-neutral-700 sm:flex-row sm:items-center sm:justify-between">
+                        <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-neutral-200">
                             <input type="checkbox" name="is_active" value="1" class="rounded border-slate-300 text-indigo-600" @checked(old('is_active', true))>
                             Active fee
                         </label>
-                        <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                        <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-neutral-200">
                             <input type="checkbox" name="generate_invoices" value="1" class="rounded border-slate-300 text-indigo-600" @checked(old('generate_invoices', true))>
                             Generate invoices for applicable students now
                         </label>
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.finance.fees.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-check">Save fee</x-ui.button>
                     </div>
@@ -55,7 +55,7 @@
         </div>
 
         <x-ui.card title="How it works" icon="fa-lightbulb">
-            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <ul class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Set the amount and due date for a fee.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Apply to all students or a specific class.</li>
                 <li class="flex gap-2.5"><i class="fas fa-check mt-1 text-xs text-emerald-500"></i> Generated invoices appear on each student's Fees page.</li>

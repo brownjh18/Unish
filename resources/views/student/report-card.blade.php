@@ -71,16 +71,16 @@
         <x-ui.card title="Grading key" icon="fa-circle-info">
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 @foreach ([['A', '90 – 100%', 'success'], ['B', '80 – 89%', 'success'], ['C', '70 – 79%', 'warning'], ['D', '60 – 69%', 'warning'], ['F', 'Below 60%', 'danger']] as [$grade, $range, $tone])
-                    <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center dark:border-slate-700">
+                    <div class="rounded-xl border border-slate-200 px-3 py-2.5 text-center dark:border-neutral-700">
                         <x-ui.badge :tone="$tone">{{ $grade }}</x-ui.badge>
-                        <p class="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">{{ $range }}</p>
+                        <p class="mt-1.5 text-[11px] font-medium text-slate-500 dark:text-neutral-400">{{ $range }}</p>
                     </div>
                 @endforeach
             </div>
         </x-ui.card>
 
         <x-ui.card title="Need help?" subtitle="Talk to your teachers about your progress" icon="fa-circle-question" class="print:hidden">
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 If a mark looks incorrect, reach out to the teacher for that course. You can also contact your school administrator through the help centre.
             </p>
             <x-slot name="footer">

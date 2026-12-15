@@ -27,14 +27,14 @@
 <div {{ $attributes->merge(['class' => 'surface p-5']) }}>
     <div class="flex items-start justify-between gap-4">
         <div class="min-w-0">
-            <p class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ $label }}</p>
+            <p class="text-sm font-medium text-slate-500 dark:text-neutral-400">{{ $label }}</p>
             <p class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{{ $value }}</p>
             @if ($hint || $trend)
                 <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
                     @if ($trend)
                         <span class="font-medium {{ $trendClasses }}"><i class="fas {{ $trendTone === 'down' ? 'fa-arrow-down' : 'fa-arrow-up' }} mr-0.5 text-[10px]"></i>{{ $trend }}</span>
                     @endif
-                    @if ($hint)<span class="text-slate-400 dark:text-slate-500">{{ $hint }}</span>@endif
+                    @if ($hint)<span class="text-slate-400 dark:text-neutral-500">{{ $hint }}</span>@endif
                 </div>
             @endif
         </div>

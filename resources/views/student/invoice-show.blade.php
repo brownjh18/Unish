@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         :title="'Invoice #'.$invoice->id"
         :subtitle="ucfirst($invoice->status).' · Due '.(optional($invoice->due_date)->format('M d, Y') ?? '—')"
@@ -22,19 +22,19 @@
             <x-ui.card title="Invoice details" icon="fa-receipt">
                 <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                     <div>
-                        <dt class="text-slate-500 dark:text-slate-400">Description</dt>
+                        <dt class="text-slate-500 dark:text-neutral-400">Description</dt>
                         <dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $invoice->description ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-500 dark:text-slate-400">Amount</dt>
+                        <dt class="text-slate-500 dark:text-neutral-400">Amount</dt>
                         <dd class="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white">{{ $currency }} {{ number_format($invoice->amount, 2) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-500 dark:text-slate-400">Due date</dt>
+                        <dt class="text-slate-500 dark:text-neutral-400">Due date</dt>
                         <dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ optional($invoice->due_date)->format('M d, Y') ?? '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-slate-500 dark:text-slate-400">Status</dt>
+                        <dt class="text-slate-500 dark:text-neutral-400">Status</dt>
                         <dd class="mt-1"><x-ui.badge :tone="$invoice->status === 'paid' ? 'success' : 'warning'" dot>{{ ucfirst($invoice->status) }}</x-ui.badge></dd>
                     </div>
                 </dl>
@@ -102,12 +102,12 @@
 
             @if ($invoice->payments->where('status', 'completed')->isNotEmpty())
                 <x-ui.card title="Payment history" icon="fa-clock-rotate-left">
-                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                         @foreach ($invoice->payments->where('status', 'completed')->sortByDesc('created_at') as $entry)
                             <div class="flex items-center justify-between gap-4 py-3 text-sm">
                                 <div>
                                     <p class="font-semibold text-slate-900 dark:text-white">{{ $currency }} {{ number_format($entry->amount, 2) }}</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400">{{ $entry->created_at?->format('M d, Y H:i') }} · {{ ucfirst(str_replace('_', ' ', $entry->payment_method ?: 'payment')) }}</p>
+                                    <p class="text-xs text-slate-500 dark:text-neutral-400">{{ $entry->created_at?->format('M d, Y H:i') }} · {{ ucfirst(str_replace('_', ' ', $entry->payment_method ?: 'payment')) }}</p>
                                 </div>
                                 <x-ui.badge tone="success" dot>Paid</x-ui.badge>
                             </div>

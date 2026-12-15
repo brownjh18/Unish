@@ -1,4 +1,4 @@
-﻿@php
+@php
     $admin = auth()->user();
     $firstName = explode(' ', trim($admin->name))[0] ?? $admin->name;
     $schoolName = $admin->tenant?->school_name ?? data_get($admin->tenant, 'data.school_name') ?? 'Your school';
@@ -59,8 +59,8 @@
                     ['fa-triangle-exclamation', 'Overdue assignments', $overdueAssignments, $overdueAssignments > 0 ? 'danger' : 'neutral'],
                     ['fa-file-pen', 'Recent exams', $recentExams->count(), 'info'],
                 ] as [$icon, $label, $value, $tone])
-                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 px-3.5 py-3 dark:bg-slate-800/50">
-                        <span class="flex items-center gap-2.5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50/80 px-3.5 py-3 dark:bg-neutral-800/50">
+                        <span class="flex items-center gap-2.5 text-sm font-medium text-slate-600 dark:text-neutral-300">
                             <i class="fas {{ $icon }} w-4 text-center text-xs text-slate-400"></i>{{ $label }}
                         </span>
                         <x-ui.badge :tone="$tone">{{ $value }}</x-ui.badge>
@@ -72,13 +72,13 @@
 
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <x-ui.card class="xl:col-span-2" title="Recent activity" subtitle="Latest assignments and exams" icon="fa-wave-square">
-            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                 @foreach ($recentAssignments as $assignment)
                     <div class="flex items-center gap-3 py-3.5 first:pt-0">
                         <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-tasks"></i></span>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $assignment->title }}</p>
-                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $assignment->course->name ?? 'Course' }} · Due {{ optional($assignment->due_date)->format('M d, Y') }}</p>
+                            <p class="truncate text-xs text-slate-500 dark:text-neutral-400">{{ $assignment->course->name ?? 'Course' }} · Due {{ optional($assignment->due_date)->format('M d, Y') }}</p>
                         </div>
                         <x-ui.badge tone="neutral">Assignment</x-ui.badge>
                     </div>
@@ -88,7 +88,7 @@
                         <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-file-pen"></i></span>
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $exam->title }}</p>
-                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $exam->course->name ?? 'Course' }} · {{ optional($exam->exam_date)->format('M d, Y') }}</p>
+                            <p class="truncate text-xs text-slate-500 dark:text-neutral-400">{{ $exam->course->name ?? 'Course' }} · {{ optional($exam->exam_date)->format('M d, Y') }}</p>
                         </div>
                         <x-ui.badge tone="info">Exam</x-ui.badge>
                     </div>
@@ -103,7 +103,7 @@
             <div class="space-y-3">
                 @forelse ($topPerformingStudents as $index => $performer)
                     <div class="flex items-center gap-3 rounded-xl px-1 py-1">
-                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{{ $index + 1 }}</span>
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-neutral-800 dark:text-neutral-400">{{ $index + 1 }}</span>
                         <x-ui.avatar :name="$performer->student->name ?? 'Student'" size="sm" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $performer->student->name ?? 'Unknown' }}</p>
@@ -127,7 +127,7 @@
                 ['admin.announcements.index', 'fa-bullhorn', 'Announcements'],
                 ['admin.school.edit', 'fa-building-columns', 'School profile'],
             ] as [$route, $icon, $label])
-                <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-200">
+                <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/40 dark:text-neutral-200">
                     <span class="icon-tile h-10 w-10 text-sm transition group-hover:scale-105"><i class="fas {{ $icon }}"></i></span>
                     <span class="text-center">{{ $label }}</span>
                 </a>

@@ -45,16 +45,16 @@
                                         @if ($attempt && $attempt->responses->count())
                                             <details class="mt-1">
                                                 <summary class="cursor-pointer text-[11px] font-semibold accent-text">View answers</summary>
-                                                <div class="mt-2 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800/50">
+                                                <div class="mt-2 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-neutral-700 dark:bg-neutral-800/50">
                                                     @foreach($attempt->responses as $resp)
                                                         @php $q = $resp->question; @endphp
                                                         <div class="text-[11px]">
-                                                            <p class="font-semibold text-slate-700 dark:text-slate-200">{{ $q?->question }}</p>
+                                                            <p class="font-semibold text-slate-700 dark:text-neutral-200">{{ $q?->question }}</p>
                                                             @if(($q?->type ?? 'objective') === 'text')
-                                                                <p class="mt-0.5 whitespace-pre-wrap text-slate-600 dark:text-slate-300">{{ $resp->answer_text ?: '?' }}</p>
+                                                                <p class="mt-0.5 whitespace-pre-wrap text-slate-600 dark:text-neutral-300">{{ $resp->answer_text ?: '?' }}</p>
                                                                 <p class="text-amber-600">Typed answer ? {{ $attempt->status === 'graded' ? 'Awarded '.rtrim(rtrim(number_format((float)$resp->points_awarded,2),'0'),'.').' pt' : 'Pending review' }}</p>
                                                             @else
-                                                                <p class="text-slate-600 dark:text-slate-300">Answer: {{ $resp->option?->label ? $resp->option->label.'. '.$resp->option->option_text : '?' }} @if($resp->is_correct)<span class="text-emerald-600 font-semibold">(Correct)</span>@else<span class="text-rose-600 font-semibold">(Incorrect)</span>@endif</p>
+                                                                <p class="text-slate-600 dark:text-neutral-300">Answer: {{ $resp->option?->label ? $resp->option->label.'. '.$resp->option->option_text : '?' }} @if($resp->is_correct)<span class="text-emerald-600 font-semibold">(Correct)</span>@else<span class="text-rose-600 font-semibold">(Incorrect)</span>@endif</p>
                                                             @endif
                                                         </div>
                                                     @endforeach

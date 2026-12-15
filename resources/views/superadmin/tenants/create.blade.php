@@ -47,14 +47,14 @@
         <div class="space-y-6">
             <x-ui.card title="Domain" subtitle="The school's unique web address." icon="fa-globe">
                 <x-ui.input name="domain" label="Domain" :value="old('domain')" required placeholder="greenhill.unish.test" hint="Must be unique across the platform." />
-                <div class="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-500 dark:bg-slate-800/60 dark:text-slate-400">
-                    <p class="font-semibold text-slate-700 dark:text-slate-200">What happens next?</p>
+                <div class="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-500 dark:bg-neutral-800/60 dark:text-neutral-400">
+                    <p class="font-semibold text-slate-700 dark:text-neutral-200">What happens next?</p>
                     <p class="mt-1">The school is created as verified with a paid demo plan. The administrator can sign in immediately with the email and password you set.</p>
                 </div>
             </x-ui.card>
 
             <x-ui.card title="Ready to create" icon="fa-rocket">
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Double-check the school name, domain and administrator email before continuing.</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">Double-check the school name, domain and administrator email before continuing.</p>
                 <div class="mt-4 space-y-2">
                     <button type="submit" class="btn btn-primary w-full"><i class="fas fa-plus"></i> Create school</button>
                     <a href="{{ route('superadmin.tenants.index') }}" class="btn btn-secondary w-full">Cancel</a>

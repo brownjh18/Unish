@@ -1,4 +1,4 @@
-﻿@php
+@php
     $isSuspended = (bool) ($tenant->data['suspended'] ?? false);
 @endphp
 
@@ -90,7 +90,7 @@
                         @error('logo')<p class="field-error">{{ $message }}</p>@enderror
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('superadmin.tenants.show', $tenant->id)" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -103,13 +103,13 @@
             <x-ui.card title="School name appeals" icon="fa-file-signature">
                 @php $pendingReqs = ($nameChangeRequests ?? collect())->where('status','pending'); @endphp
                 @if ($pendingReqs->isEmpty())
-                    <p class="text-sm text-slate-500 dark:text-slate-400">No pending school name change appeals.</p>
+                    <p class="text-sm text-slate-500 dark:text-neutral-400">No pending school name change appeals.</p>
                 @else
                     <div class="space-y-3">
                         @foreach ($pendingReqs as $ar)
                             <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm dark:border-amber-500/30 dark:bg-amber-500/10">
                                 <p class="font-semibold text-slate-900 dark:text-white">{{ $ar->current_name }} ? {{ $ar->requested_name }}</p>
-                                <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">{{ $ar->reason }}</p>
+                                <p class="mt-1 text-xs text-slate-600 dark:text-neutral-300">{{ $ar->reason }}</p>
                                 <div class="mt-2 flex gap-2">
                                     <form method="POST" action="{{ route('superadmin.tenants.name-change.approve', [$tenant->id, $ar->id]) }}">@csrf<button class="btn btn-primary btn-sm">Approve</button></form>
                                     <form method="POST" action="{{ route('superadmin.tenants.name-change.reject', [$tenant->id, $ar->id]) }}">@csrf<button class="btn btn-secondary btn-sm">Reject</button></form>
@@ -119,15 +119,15 @@
                     </div>
                 @endif
                 @if (($nameChangeRequests ?? collect())->where('status','!=','pending')->isNotEmpty())
-                    <div class="mt-4 border-t border-slate-100 pt-3 dark:border-slate-800 space-y-1">
+                    <div class="mt-4 border-t border-slate-100 pt-3 dark:border-neutral-800 space-y-1">
                         @foreach (($nameChangeRequests ?? collect())->where('status','!=','pending')->take(3) as $ar)
-                            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300"><span>{{ $ar->requested_name }}</span><x-ui.badge :tone="$ar->status==='approved'?'success':'danger'" size="sm">{{ ucfirst($ar->status) }}</x-ui.badge></div>
+                            <div class="flex items-center justify-between text-xs text-slate-600 dark:text-neutral-300"><span>{{ $ar->requested_name }}</span><x-ui.badge :tone="$ar->status==='approved'?'success':'danger'" size="sm">{{ ucfirst($ar->status) }}</x-ui.badge></div>
                         @endforeach
                     </div>
                 @endif
             </x-ui.card>
             <x-ui.card title="Status" icon="fa-shield-halved">
-                <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">{{ $isSuspended ? 'This school is currently suspended.' : 'This school is active and operational.' }}</p>
+                <p class="mb-4 text-sm text-slate-600 dark:text-neutral-300">{{ $isSuspended ? 'This school is currently suspended.' : 'This school is active and operational.' }}</p>
                 <form method="POST" action="{{ $isSuspended ? route('superadmin.tenants.activate', $tenant->id) : route('superadmin.tenants.suspend', $tenant->id) }}" onsubmit="return confirm('Are you sure?')">
                     @csrf
                     @method('POST')
@@ -139,7 +139,7 @@
             </x-ui.card>
 
             <x-ui.card title="Danger zone" icon="fa-triangle-exclamation">
-                <p class="mb-4 text-sm text-slate-600 dark:text-slate-300">Permanently delete this school and associated data. This cannot be undone.</p>
+                <p class="mb-4 text-sm text-slate-600 dark:text-neutral-300">Permanently delete this school and associated data. This cannot be undone.</p>
                 <form method="POST" action="{{ route('superadmin.tenants.delete', $tenant->id) }}" onsubmit="return confirm('Permanently delete this school? This cannot be undone.')">
                     @csrf
                     @method('DELETE')

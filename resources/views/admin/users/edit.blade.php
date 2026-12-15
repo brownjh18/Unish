@@ -26,7 +26,7 @@
                         <x-ui.input name="phone_number" label="Phone (optional)" :value="$user->phone_number" />
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.users.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -38,20 +38,20 @@
             <div class="flex flex-col items-center pb-4 text-center">
                 <x-ui.avatar :name="$user->name" :url="$user->profile_picture_url" size="xl" />
                 <p class="mt-3 text-sm font-bold text-slate-900 dark:text-white">{{ $user->name }}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">{{ $user->email }}</p>
+                <p class="text-xs text-slate-500 dark:text-neutral-400">{{ $user->email }}</p>
                 <div class="mt-2"><x-ui.badge tone="accent">{{ ucfirst($user->role) }}</x-ui.badge></div>
             </div>
-            <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm dark:border-slate-800">
+            <dl class="space-y-3 border-t border-slate-100 pt-4 text-sm dark:border-neutral-800">
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Joined</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Joined</dt>
                     <dd class="font-semibold">{{ $user->created_at?->format('M d, Y') }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Verified</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Verified</dt>
                     <dd class="font-semibold">{{ $user->email_verified_at ? 'Yes' : 'No' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Phone</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Phone</dt>
                     <dd class="font-semibold">{{ $user->phone_number ?: '—' }}</dd>
                 </div>
             </dl>

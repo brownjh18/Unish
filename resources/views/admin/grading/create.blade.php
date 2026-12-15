@@ -23,13 +23,13 @@
                     </div>
                     <x-ui.textarea name="description" label="Description" :value="old('description')" :rows="3" placeholder="Optional note shown to staff" />
 
-                    <label class="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <label class="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-neutral-200">
                         <input type="checkbox" name="is_default" value="1" @checked(old('is_default'))
-                               class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-slate-600 dark:bg-slate-900">
+                               class="h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-neutral-600 dark:bg-neutral-900">
                         Set as the default grading scale
                     </label>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.grading.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Create scale</x-ui.button>
                     </div>
@@ -38,7 +38,7 @@
         </div>
 
         <x-ui.card title="Grade bands explained" icon="fa-circle-info">
-            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                 Each band maps a score range to a grade. For example, 90–100 = A, 80–89 = B. Bands should not overlap and the default scale is used when marking new work.
             </p>
         </x-ui.card>

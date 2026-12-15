@@ -29,7 +29,7 @@
             </div>
             <x-ui.textarea name="description" label="Description" :value="old('description')" :rows="4" />
             <div><label class="field-label">File <span class="text-rose-500">*</span></label><input name="file" type="file" required class="field-input !py-2 text-sm" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.mp4,.webm,.mov,.avi,.mkv,.mp3,.wav,.jpg,.jpeg,.png,.gif,.webp"><p class="mt-1.5 text-xs text-slate-400">PDF, Word, Excel, PowerPoint, text, images, audio, or video. Max 50 MB.</p>@error('file')<p class="field-error">{{ $message }}</p>@enderror</div>
-            <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800"><x-ui.button :href="route('admin.library.index')" variant="secondary">Cancel</x-ui.button><x-ui.button type="submit" variant="primary" icon="fa-upload">Upload</x-ui.button></div>
+            <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800"><x-ui.button :href="route('admin.library.index')" variant="secondary">Cancel</x-ui.button><x-ui.button type="submit" variant="primary" icon="fa-upload">Upload</x-ui.button></div>
         </form>
     </x-ui.card>
 </x-app-layout>

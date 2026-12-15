@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="System settings"
         subtitle="Configure application settings and maintenance actions."
@@ -45,19 +45,19 @@
 
         <x-ui.card title="Maintenance" icon="fa-screwdriver-wrench">
             <div class="space-y-4">
-                <div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                <div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                     <div>
                         <p class="text-sm font-semibold text-slate-900 dark:text-white">Cache management</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Clear application cache to improve performance.</p>
+                        <p class="text-xs text-slate-500 dark:text-neutral-400">Clear application cache to improve performance.</p>
                     </div>
                     <form method="POST" action="{{ route('system-settings.clear-cache') }}">@csrf
                         <x-ui.button type="submit" variant="secondary" size="sm">Clear cache</x-ui.button>
                     </form>
                 </div>
-                <div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                <div class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                     <div>
                         <p class="text-sm font-semibold text-slate-900 dark:text-white">System backup</p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Create a backup of system data and configurations.</p>
+                        <p class="text-xs text-slate-500 dark:text-neutral-400">Create a backup of system data and configurations.</p>
                     </div>
                     <form method="POST" action="{{ route('system-settings.backup') }}">@csrf
                         <x-ui.button type="submit" variant="secondary" size="sm">Create backup</x-ui.button>
@@ -69,10 +69,10 @@
 
     <x-ui.card class="mt-6" title="System information" icon="fa-circle-info">
         <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
-            <div><dt class="text-slate-500 dark:text-slate-400">PHP version</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ PHP_VERSION }}</dd></div>
-            <div><dt class="text-slate-500 dark:text-slate-400">Memory limit</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $settings['memory_limit'] ?? 'N/A' }}</dd></div>
-            <div><dt class="text-slate-500 dark:text-slate-400">Upload size</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $settings['file_upload_size'] ?? 'N/A' }}</dd></div>
-            <div><dt class="text-slate-500 dark:text-slate-400">Database</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ config('database.default') }}</dd></div>
+            <div><dt class="text-slate-500 dark:text-neutral-400">PHP version</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ PHP_VERSION }}</dd></div>
+            <div><dt class="text-slate-500 dark:text-neutral-400">Memory limit</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $settings['memory_limit'] ?? 'N/A' }}</dd></div>
+            <div><dt class="text-slate-500 dark:text-neutral-400">Upload size</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $settings['file_upload_size'] ?? 'N/A' }}</dd></div>
+            <div><dt class="text-slate-500 dark:text-neutral-400">Database</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ config('database.default') }}</dd></div>
         </dl>
     </x-ui.card>
 </x-app-layout>

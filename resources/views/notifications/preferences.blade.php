@@ -25,18 +25,18 @@
                 @method('PUT')
 
                 @foreach ($channels as [$field, $icon, $label, $description])
-                    <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-200 p-4 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/60">
+                    <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-200 p-4 transition hover:bg-slate-50 dark:border-neutral-700 dark:hover:bg-neutral-800/60">
                         <input type="checkbox" name="{{ $field }}" value="1" @checked($pref->$field)
-                               class="mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-slate-600 dark:bg-slate-900">
+                               class="mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20 dark:border-neutral-600 dark:bg-neutral-900">
                         <span class="icon-tile h-9 w-9 shrink-0 text-xs"><i class="fas {{ $icon }}"></i></span>
                         <span class="min-w-0">
                             <span class="block text-sm font-semibold text-slate-900 dark:text-white">{{ $label }}</span>
-                            <span class="mt-0.5 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{{ $description }}</span>
+                            <span class="mt-0.5 block text-xs leading-relaxed text-slate-500 dark:text-neutral-400">{{ $description }}</span>
                         </span>
                     </label>
                 @endforeach
 
-                <div class="flex justify-end gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div class="flex justify-end gap-2 border-t border-slate-100 pt-4 dark:border-neutral-800">
                     <x-ui.button :href="route('notifications.index')" variant="secondary">Cancel</x-ui.button>
                     <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save preferences</x-ui.button>
                 </div>

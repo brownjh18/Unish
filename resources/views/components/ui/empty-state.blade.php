@@ -1,4 +1,4 @@
-﻿@props([
+@props([
     'icon' => 'fa-inbox',
     'title' => 'Nothing here yet',
     'message' => null,
@@ -10,7 +10,7 @@
     </span>
     <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">{{ $title }}</h3>
     @if ($message)
-        <p class="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">{{ $message }}</p>
+        <p class="mt-1.5 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-neutral-400">{{ $message }}</p>
     @endif
     @if (! $slot->isEmpty())
         <div class="mt-5">{{ $slot }}</div>

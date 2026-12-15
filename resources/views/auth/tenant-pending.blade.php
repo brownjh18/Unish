@@ -74,7 +74,7 @@
 @endsection
 
 @section('content')
-    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-8">
         <div class="flex items-start gap-4">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ $rejected ? 'bg-red-100 text-red-600 dark:bg-red-500/15 dark:text-red-300' : ($verified ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300') }}">
                 <i class="fas {{ $rejected ? 'fa-circle-exclamation' : ($verified ? 'fa-circle-check' : 'fa-clock') }} text-lg"></i>
@@ -89,7 +89,7 @@
                         Verification pending
                     @endif
                 </h2>
-                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                <p class="mt-1 text-sm text-slate-600 dark:text-neutral-400">
                     @if ($rejected)
                         Our team reviewed your school and could not verify it yet. Contact us and we will help.
                     @elseif ($verified)
@@ -112,7 +112,7 @@
                 <span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-[11px] font-bold text-white"><i class="fas fa-check"></i></span>
                 <span class="hidden sm:inline">Verification</span>
             </li>
-            <li class="h-px flex-1 {{ $plan ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800' }}"></li>
+            <li class="h-px flex-1 {{ $plan ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-neutral-800' }}"></li>
             <li class="flex items-center gap-2 font-semibold {{ $plan ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400' }}">
                 <span class="flex h-7 w-7 items-center justify-center rounded-full {{ $plan ? 'bg-emerald-500' : 'bg-indigo-600' }} text-[11px] font-bold text-white">
                     {{ $plan ? '✓' : '3' }}
@@ -122,31 +122,31 @@
         </ol>
 
         @if ($tenant)
-            <dl class="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 dark:bg-slate-950/50">
+            <dl class="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 dark:bg-neutral-950/50">
                 <div class="flex items-center justify-between gap-4 text-sm">
-                    <dt class="text-slate-500 dark:text-slate-400">School</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">School</dt>
                     <dd class="text-right font-semibold text-slate-900 dark:text-white">{{ $tenant->school_name }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4 text-sm">
-                    <dt class="text-slate-500 dark:text-slate-400">Workspace</dt>
-                    <dd class="text-right font-medium text-slate-700 dark:text-slate-300">{{ $tenant->domain ?: '—' }}</dd>
+                    <dt class="text-slate-500 dark:text-neutral-400">Workspace</dt>
+                    <dd class="text-right font-medium text-slate-700 dark:text-neutral-300">{{ $tenant->domain ?: '—' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4 text-sm">
-                    <dt class="text-slate-500 dark:text-slate-400">Plan</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Plan</dt>
                     <dd class="text-right">
                         @if ($plan)
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                 {{ $plan['name'] }} · {{ $planLabel }}
                             </span>
                         @else
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-neutral-700 dark:text-neutral-300">
                                 Not selected
                             </span>
                         @endif
                     </dd>
                 </div>
                 <div class="flex items-center justify-between gap-4 text-sm">
-                    <dt class="text-slate-500 dark:text-slate-400">Verification</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Verification</dt>
                     <dd class="text-right">
                         <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold
                             {{ $rejected ? 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300' : ($verified ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300') }}">
@@ -185,20 +185,20 @@
 
         <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <a href="{{ route('profile.edit') }}"
-                class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800">
                 <i class="fas fa-user-pen"></i> Edit profile
             </a>
             <form method="POST" action="{{ route('logout') }}" class="flex-1">
                 @csrf
                 <button type="submit"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100">
+                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100">
                     <i class="fas fa-right-from-bracket"></i> Sign out
                 </button>
             </form>
         </div>
     </div>
 
-    <p class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+    <p class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-neutral-500">
         <i class="fas fa-shield-halved"></i> Need help? Contact <a href="mailto:brownjh18@gmail.com" class="underline underline-offset-4 hover:text-indigo-600">brownjh18@gmail.com</a>
     </p>
 @endsection

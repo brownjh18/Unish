@@ -51,7 +51,7 @@
             <i class="fas fa-receipt"></i> Registration fee
         </p>
         <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Complete your payment</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Your workspace is ready. Finish the payment to send it for verification.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Your workspace is ready. Finish the payment to send it for verification.</p>
     </div>
 
     <!-- Progress -->
@@ -65,9 +65,9 @@
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-bold text-white">2</span>
             <span class="hidden sm:inline">Payment</span>
         </li>
-        <li class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></li>
-        <li class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-slate-700">3</span>
+        <li class="h-px flex-1 bg-slate-200 dark:bg-neutral-800"></li>
+        <li class="flex items-center gap-2 text-slate-500 dark:text-neutral-400">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-[11px] font-bold dark:border-neutral-700">3</span>
             <span class="hidden sm:inline">Verification</span>
         </li>
     </ol>
@@ -96,16 +96,16 @@
         </div>
     @endif
 
-    <section class="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div class="border-b border-slate-100 px-5 py-5 dark:border-slate-800 sm:px-7">
+    <section class="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+        <div class="border-b border-slate-100 px-5 py-5 dark:border-neutral-800 sm:px-7">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">School</p>
                     <h3 class="font-display mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{{ $tenant->school_name }}</h3>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $tenant->domain ?: 'Workspace domain pending' }}</p>
+                    <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">{{ $tenant->domain ?: 'Workspace domain pending' }}</p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold
-                    {{ $status === 'completed' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : ($status === 'pending' ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300') }}">
+                    {{ $status === 'completed' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : ($status === 'pending' ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' : 'bg-slate-100 text-slate-600 dark:bg-neutral-800 dark:text-neutral-300') }}">
                     <span class="h-1.5 w-1.5 rounded-full {{ $status === 'pending' ? 'bg-amber-500' : 'bg-current' }}"></span>
                     {{ ucfirst($status) }}
                 </span>
@@ -120,21 +120,21 @@
                 </div>
                 <div class="text-right">
                     <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Currency</p>
-                    <p class="mt-1 text-sm font-bold text-slate-700 dark:text-slate-300">{{ $currency }}</p>
+                    <p class="mt-1 text-sm font-bold text-slate-700 dark:text-neutral-300">{{ $currency }}</p>
                 </div>
             </div>
 
-            <dl class="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm dark:bg-slate-950/50">
+            <dl class="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm dark:bg-neutral-950/50">
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-500 dark:text-slate-400">Fee</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Fee</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ config('registration.description', 'School registration fee') }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-500 dark:text-slate-400">Gateway</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Gateway</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">Pesapal</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-500 dark:text-slate-400">Next step</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Next step</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">Superadmin verification</dd>
                 </div>
             </dl>
@@ -163,20 +163,20 @@
             @if ($payment && $payment->tracking_id)
                 <form method="GET" action="{{ route('school.payment.refresh') }}" class="mt-3">
                     <button type="submit"
-                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+                        class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800">
                         <i class="fas fa-rotate"></i> I have paid — check status
                     </button>
                 </form>
             @endif
 
-            <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            <p class="mt-5 flex items-start gap-2 text-xs leading-relaxed text-slate-500 dark:text-neutral-400">
                 <i class="fas fa-shield-halved mt-0.5 text-emerald-500"></i>
                 <span>Payments are processed by Pesapal. Unish never sees or stores your card or mobile money details.</span>
             </p>
         </div>
     </section>
 
-    <p class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+    <p class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-400 dark:text-neutral-500">
         <i class="fas fa-circle-question"></i> Need help? Contact
         <a href="mailto:brownjh18@gmail.com" class="underline underline-offset-4 hover:text-indigo-600">brownjh18@gmail.com</a>
     </p>

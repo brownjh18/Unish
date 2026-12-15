@@ -84,7 +84,7 @@
             <x-ui.card title="{{ $label }} details" icon="fa-circle-info">
                 <dl class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3"><dt class="text-slate-500">Curriculum</dt><dd class="font-medium text-slate-900 dark:text-white">{{ $course->curriculum ?: '-' }}</dd></div>
-                    <div class="flex justify-between gap-3"><dt class="text-slate-500">Description</dt><dd class="text-right text-slate-700 dark:text-slate-300">{{ $course->description ?: '-' }}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="text-slate-500">Description</dt><dd class="text-right text-slate-700 dark:text-neutral-300">{{ $course->description ?: '-' }}</dd></div>
                 </dl>
             </x-ui.card>
         </div>

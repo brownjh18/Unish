@@ -26,7 +26,7 @@
     </div>
     <fieldset @if($locked) disabled @endif class="space-y-4">
     <template x-for="(q, qi) in questions" :key="qi">
-        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/40">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-neutral-700 dark:bg-neutral-800/40">
             <div class="mb-3 flex items-center justify-between gap-2">
                 <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Question <span x-text="qi+1"></span></p>
                 @unless($locked)<button type="button" class="text-xs font-semibold text-rose-600 hover:underline" @click="removeQuestion(qi)">Remove</button>@endunless
@@ -58,14 +58,14 @@
                     </div>
                 </template>
             </div>
-            <div class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900" x-show="q.type === 'text'">
+            <div class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-500 dark:border-neutral-700 dark:bg-neutral-900" x-show="q.type === 'text'">
                 Student will type their answer. Typed answers require teacher review/grading.
             </div>
         </div>
     </template>
 
     <template x-if="questions.length === 0">
-        <div class="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-500 dark:border-slate-700">No questions added.</div>
+        <div class="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-500 dark:border-neutral-700">No questions added.</div>
     </template>
     </fieldset>
     @unless($locked)

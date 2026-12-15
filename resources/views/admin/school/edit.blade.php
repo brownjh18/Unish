@@ -31,7 +31,7 @@
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                             <div>
                                 <label class="field-label">School name</label>
-                                <input type="text" value="{{ $tenant->school_name }}" class="field-input bg-slate-50 dark:bg-slate-800/60 cursor-not-allowed" readonly disabled>
+                                <input type="text" value="{{ $tenant->school_name }}" class="field-input bg-slate-50 dark:bg-neutral-800/60 cursor-not-allowed" readonly disabled>
                                 <p class="mt-1.5 text-xs text-slate-400">School name can only be changed by submitting an appeal to the super admin.</p>
                             </div>
                             <x-ui.input name="motto" label="Motto" :value="$data['motto'] ?? ''" placeholder="Knowledge is power" />
@@ -59,16 +59,16 @@
                             <label for="logo" class="field-label">School logo</label>
                             <div class="flex items-center gap-4">
                                 @if ($tenant->logo)
-                                    <img src="{{ Storage::disk('public')->url($tenant->logo) }}" alt="School logo" class="h-14 w-14 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-slate-700">
+                                    <img src="{{ Storage::disk('public')->url($tenant->logo) }}" alt="School logo" class="h-14 w-14 rounded-xl object-cover ring-1 ring-slate-200 dark:ring-neutral-700">
                                 @else
                                     <span class="icon-tile h-14 w-14 text-lg"><i class="fas fa-school"></i></span>
                                 @endif
-                                <input id="logo" name="logo" type="file" accept="image/*" class="block w-full text-sm text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-slate-700 dark:text-slate-400 dark:file:bg-slate-800 dark:file:text-slate-200">
+                                <input id="logo" name="logo" type="file" accept="image/*" class="block w-full text-sm text-slate-500 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-slate-700 dark:text-neutral-400 dark:file:bg-slate-800 dark:file:text-slate-200">
                             </div>
                             @error('logo')<p class="field-error">{{ $message }}</p>@enderror
                         </div>
 
-                        <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                        <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                             <x-ui.button :href="route('admin.dashboard')" variant="secondary">Cancel</x-ui.button>
                             <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                         </div>
@@ -80,23 +80,23 @@
                 <x-ui.card title="School snapshot" icon="fa-circle-info">
                     <dl class="space-y-3 text-sm">
                         <div class="flex items-center justify-between gap-3">
-                            <dt class="text-slate-500 dark:text-slate-400">Tenant ID</dt>
+                            <dt class="text-slate-500 dark:text-neutral-400">Tenant ID</dt>
                             <dd class="truncate font-mono text-xs font-semibold">{{ $tenant->id }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-3">
-                            <dt class="text-slate-500 dark:text-slate-400">School level</dt>
+                            <dt class="text-slate-500 dark:text-neutral-400">School level</dt>
                             <dd class="font-semibold">{{ ucfirst($tenant->school_level ?? '—') }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-3">
-                            <dt class="text-slate-500 dark:text-slate-400">Category</dt>
+                            <dt class="text-slate-500 dark:text-neutral-400">Category</dt>
                             <dd class="font-semibold">{{ ucfirst($tenant->school_category ?? '—') }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-3">
-                            <dt class="text-slate-500 dark:text-slate-400">Domain</dt>
+                            <dt class="text-slate-500 dark:text-neutral-400">Domain</dt>
                             <dd class="truncate font-semibold">{{ $tenant->domain ?: '—' }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-3">
-                            <dt class="text-slate-500 dark:text-slate-400">Joined</dt>
+                            <dt class="text-slate-500 dark:text-neutral-400">Joined</dt>
                             <dd class="font-semibold">{{ $tenant->created_at?->format('M d, Y') }}</dd>
                         </div>
                     </dl>
@@ -139,7 +139,7 @@
                 </x-ui.card>
 
                 <x-ui.card title="Need a change?" subtitle="Some settings are managed by the platform team." icon="fa-life-ring">
-                    <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">To change your domain, plan or verification status, contact Unish support.</p>
+                    <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">To change your domain, plan or verification status, contact Unish support.</p>
                     <x-slot name="footer">
                         <x-ui.button :href="route('support.index')" variant="soft" size="sm" icon="fa-headset">Contact support</x-ui.button>
                     </x-slot>

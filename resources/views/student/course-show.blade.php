@@ -38,7 +38,7 @@
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div class="space-y-6 xl:col-span-2">
             <x-ui.card title="{{ $label }} overview" icon="fa-circle-info">
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $course->description ?: 'No description provided for this '.$label.'.' }}</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">{{ $course->description ?: 'No description provided for this '.$label.'.' }}</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     @if ($course->curriculum)
                         <x-ui.badge tone="info">{{ $course->curriculum }}</x-ui.badge>
@@ -51,13 +51,13 @@
             </x-ui.card>
 
             <x-ui.card title="Assignments" :subtitle="$assignments->count().' assignments'" icon="fa-tasks" :padded="false">
-                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                     @forelse ($assignments as $assignment)
-                        <a href="{{ route('student.assignments.show', $assignment) }}" class="flex items-center gap-3 px-5 py-4 transition hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                        <a href="{{ route('student.assignments.show', $assignment) }}" class="flex items-center gap-3 px-5 py-4 transition hover:bg-slate-50 dark:hover:bg-neutral-800/60">
                             <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-file-pen"></i></span>
                             <span class="min-w-0 flex-1">
                                 <span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $assignment->title }}</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Due {{ optional($assignment->due_date)->format('M d, Y') ?? '?' }}</span>
+                                <span class="block text-xs text-slate-500 dark:text-neutral-400">Due {{ optional($assignment->due_date)->format('M d, Y') ?? '?' }}</span>
                             </span>
                             <i class="fas fa-chevron-right text-[10px] text-slate-400"></i>
                         </a>
@@ -68,13 +68,13 @@
             </x-ui.card>
 
             <x-ui.card title="Exams" :subtitle="$exams->count().' exams'" icon="fa-file-circle-check" :padded="false">
-                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                     @forelse ($exams as $exam)
-                        <a href="{{ route('student.exams.show', $exam) }}" class="flex items-center gap-3 px-5 py-4 transition hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                        <a href="{{ route('student.exams.show', $exam) }}" class="flex items-center gap-3 px-5 py-4 transition hover:bg-slate-50 dark:hover:bg-neutral-800/60">
                             <span class="icon-tile h-9 w-9 text-xs"><i class="fas fa-file-pen"></i></span>
                             <span class="min-w-0 flex-1">
                                 <span class="block truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $exam->title }}</span>
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">{{ optional($exam->exam_date)->format('M d, Y') ?? 'Date TBA' }} @if($exam->duration) ? {{ $exam->duration }} min @endif</span>
+                                <span class="block text-xs text-slate-500 dark:text-neutral-400">{{ optional($exam->exam_date)->format('M d, Y') ?? 'Date TBA' }} @if($exam->duration) ? {{ $exam->duration }} min @endif</span>
                             </span>
                             <i class="fas fa-chevron-right text-[10px] text-slate-400"></i>
                         </a>
@@ -88,19 +88,19 @@
         <x-ui.card title="{{ $label }} details" icon="fa-circle-info">
             <dl class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Teacher</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Teacher</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ $course->teacher->name ?? '?' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Class</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Class</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ $course->schoolClass->name ?? '?' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Assignments</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Assignments</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ $assignments->count() }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Exams</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Exams</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ $exams->count() }}</dd>
                 </div>
             </dl>

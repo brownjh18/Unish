@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Frequently asked questions"
         subtitle="Find answers to common questions about Unish."
@@ -41,7 +41,7 @@
                     <span class="text-sm font-semibold text-slate-900 dark:text-white">{{ $faq['q'] }}</span>
                     <i class="fas fa-chevron-down text-xs text-slate-400 transition-transform"></i>
                 </button>
-                <div class="faq-answer hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                <div class="faq-answer hidden border-t border-slate-100 px-5 py-4 text-sm leading-relaxed text-slate-600 dark:border-neutral-800 dark:text-neutral-300">
                     {{ $faq['a'] }}
                 </div>
             </div>
@@ -49,7 +49,7 @@
     </div>
 
     <x-ui.card class="mt-6" title="Still need help?" icon="fa-headset">
-        <p class="text-sm text-slate-600 dark:text-slate-300">Can't find what you're looking for? Contact support or view documentation.</p>
+        <p class="text-sm text-slate-600 dark:text-neutral-300">Can't find what you're looking for? Contact support or view documentation.</p>
         <div class="mt-4 flex flex-wrap gap-2">
             @if (Route::has('support.index'))
                 <x-ui.button :href="route('support.index')" variant="primary" size="sm" icon="fa-message">Contact support</x-ui.button>

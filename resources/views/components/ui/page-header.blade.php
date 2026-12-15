@@ -5,7 +5,7 @@
     'eyebrow' => null,
 ])
 
-<div {{ $attributes->merge(['class' => 'flex flex-col gap-4 border-b border-slate-200 pb-5 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between']) }}>
+<div {{ $attributes->merge(['class' => 'flex flex-col gap-4 border-b border-slate-200 pb-5 dark:border-neutral-800 sm:flex-row sm:items-center sm:justify-between']) }}>
     <div class="flex min-w-0 items-start gap-3">
         <span class="icon-tile mt-0.5 h-11 w-11 shrink-0 rounded-xl text-base"><i class="fas {{ $icon }}"></i></span>
         <div class="min-w-0">
@@ -14,7 +14,7 @@
             @endif
             <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{{ $title }}</h1>
             @if ($subtitle)
-                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $subtitle }}</p>
+                <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">{{ $subtitle }}</p>
             @endif
         </div>
     </div>

@@ -17,7 +17,7 @@
                     @method('PUT')
 
                     <x-ui.input name="title" label="Title" :value="$assignment->title" required />
-                    <div class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                    <div class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                         <x-ui.textarea name="description" label="Instructions" :value="$assignment->description" :rows="5" />
                         <div>
                             <label for="file" class="field-label">Instruction file <span class="font-normal text-slate-400">(optional)</span></label>
@@ -27,8 +27,8 @@
                                 <div class="mt-2 space-y-2">
                                     @foreach ($instructionFiles as $fi => $af)
                                         @php $instructionExt = pathinfo($af['path'], PATHINFO_EXTENSION); $instructionName = $af['original_name']; @endphp
-                                        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-700 dark:bg-slate-800/50">
-                                            <p class="min-w-0 truncate text-xs font-semibold text-slate-700 dark:text-slate-200" title="{{ $instructionName }}">{{ $instructionName }}</p>
+                                        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-neutral-700 dark:bg-neutral-800/50">
+                                            <p class="min-w-0 truncate text-xs font-semibold text-slate-700 dark:text-neutral-200" title="{{ $instructionName }}">{{ $instructionName }}</p>
                                             <div class="flex items-center gap-3">
                                                 <a href="{{ route('assignments.instruction.view', [$assignment, 'i' => $fi]) }}" target="_blank" class="text-xs font-semibold accent-text hover:underline" onclick="var _f=window.openSubmissionViewer;if(typeof _f==='function'){event.preventDefault();try{_f(@js(route('assignments.instruction.view', [$assignment, 'i' => $fi])), @js(route('assignments.instruction.download', [$assignment, 'i' => $fi])), @js($instructionExt), @js($instructionName));}catch(_e){window.open(this.href,'_blank');}}"><i class="fas fa-eye mr-1"></i>View</a>
                                                 <a href="{{ route('assignments.instruction.download', [$assignment, 'i' => $fi]) }}" class="text-xs font-semibold text-slate-500 hover:underline"><i class="fas fa-download mr-1"></i>Download</a>
@@ -46,11 +46,11 @@
                     </div>
                     <x-ui.input name="due_date" type="date" label="Due date" :value="optional($assignment->due_date)->format('Y-m-d')" required />
 
-                    <div class="border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="border-t border-slate-100 pt-5 dark:border-neutral-800">
                         @include('teacher.partials.question-builder', ['questions' => $assignment->assessmentQuestions, 'name' => 'questions', 'locked' => $assignment->assessmentAttempts()->exists()])
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.assignments.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -61,15 +61,15 @@
         <x-ui.card title="Assignment snapshot" icon="fa-circle-info">
             <div class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Course</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Course</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $assignment->course->name ?? 'N/A' }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Submissions</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Submissions</span>
                     <x-ui.badge tone="accent">{{ $assignment->submissions()->count() }}</x-ui.badge>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Due</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Due</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ optional($assignment->due_date)->format('M d, Y') }}</span>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                     <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700" onclick="window.closeSubmissionViewer()"><i class="fas fa-xmark"></i><span>Exit</span></button>
                 </div>
             </div>
-            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-slate-950"></div>
+            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-neutral-950"></div>
         </div>
     </div>
 

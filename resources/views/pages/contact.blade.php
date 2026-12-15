@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Contact us"
         subtitle="Have a question or need support? Send us a message."
@@ -36,13 +36,13 @@
         <div class="space-y-6">
             <x-ui.card title="Contact details" icon="fa-address-book">
                 <dl class="space-y-3 text-sm">
-                    <div><dt class="text-slate-500 dark:text-slate-400">Email</dt><dd class="font-semibold text-slate-900 dark:text-white">hello@unish.com</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Phone</dt><dd class="font-semibold text-slate-900 dark:text-white">+1 (555) 123-4567</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Hours</dt><dd class="font-semibold text-slate-900 dark:text-white">Mon–Fri, 9:00 AM – 6:00 PM EST</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Email</dt><dd class="font-semibold text-slate-900 dark:text-white">hello@unish.com</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Phone</dt><dd class="font-semibold text-slate-900 dark:text-white">+1 (555) 123-4567</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Hours</dt><dd class="font-semibold text-slate-900 dark:text-white">Mon–Fri, 9:00 AM – 6:00 PM EST</dd></div>
                 </dl>
             </x-ui.card>
             <x-ui.card title="Need quick answers?" icon="fa-circle-question">
-                <p class="text-sm text-slate-600 dark:text-slate-300">Check the FAQ for common questions.</p>
+                <p class="text-sm text-slate-600 dark:text-neutral-300">Check the FAQ for common questions.</p>
                 @if (Route::has('faq.index'))
                     <div class="mt-4"><x-ui.button :href="route('faq.index')" variant="secondary" size="sm" icon="fa-arrow-right">View FAQ</x-ui.button></div>
                 @endif

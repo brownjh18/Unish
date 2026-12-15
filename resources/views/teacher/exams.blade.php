@@ -44,9 +44,9 @@
                                     </div>
                                 </div>
                             </td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $exam->course->name ?? 'N/A' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $exam->course->name ?? 'N/A' }}</td>
                             <td class="text-xs text-slate-500">{{ optional($exam->exam_date)->format('M d, Y H:i') ?? '?' }}</td>
-                            <td class="text-center text-xs font-semibold text-slate-700 dark:text-slate-200">{{ $exam->results_count ?? 0 }}</td>
+                            <td class="text-center text-xs font-semibold text-slate-700 dark:text-neutral-200">{{ $exam->results_count ?? 0 }}</td>
                             <td class="text-center">
                                 @if (($exam->status ?? 'published') === 'closed')
                                     <x-ui.badge tone="danger" dot>Closed</x-ui.badge>

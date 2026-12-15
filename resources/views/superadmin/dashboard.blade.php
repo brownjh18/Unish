@@ -1,4 +1,4 @@
-﻿@php
+@php
     $superadmin = auth()->user();
     $firstName = explode(' ', trim($superadmin->name))[0] ?? $superadmin->name;
     $greeting = now()->hour < 12 ? 'Good morning' : (now()->hour < 17 ? 'Good afternoon' : 'Good evening');
@@ -128,7 +128,7 @@
                         ['superadmin.activity', 'fa-wave-square', 'Activity log'],
                         ['system-settings.index', 'fa-sliders', 'Settings'],
                     ] as [$route, $icon, $label])
-                        <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-200">
+                        <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/40 dark:text-neutral-200">
                             <span class="icon-tile h-10 w-10 text-sm transition group-hover:scale-105"><i class="fas {{ $icon }}"></i></span>
                             <span class="text-center">{{ $label }}</span>
                         </a>
@@ -144,7 +144,7 @@
                                 <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $payment->tenant->school_name ?? 'School' }}</p>
                                 <p class="text-[11px] text-slate-400">{{ $payment->created_at?->format('M d, Y') }}</p>
                             </div>
-                            <span class="shrink-0 text-sm font-bold text-slate-700 dark:text-slate-200">${{ number_format($payment->amount ?? 0, 2) }}</span>
+                            <span class="shrink-0 text-sm font-bold text-slate-700 dark:text-neutral-200">${{ number_format($payment->amount ?? 0, 2) }}</span>
                         </div>
                     @empty
                         <x-ui.empty-state icon="fa-receipt" title="No payments" message="Registration payments will appear here." />

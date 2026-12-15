@@ -1,4 +1,4 @@
-﻿@php
+@php
     $teacher = auth()->user();
     $firstName = explode(' ', trim($teacher->name))[0] ?? $teacher->name;
     $greeting = now()->hour < 12 ? 'Good morning' : (now()->hour < 17 ? 'Good afternoon' : 'Good evening');
@@ -28,13 +28,13 @@
                 <x-ui.button :href="route('teacher.assignments.index')" variant="ghost" size="sm">All assignments</x-ui.button>
             </x-slot>
 
-            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+            <div class="divide-y divide-slate-100 dark:divide-neutral-800">
                 @forelse ($recentSubmissions as $submission)
                     <div class="flex items-center gap-3 py-3.5 first:pt-0 last:pb-0">
                         <x-ui.avatar :name="$submission->student->name ?? 'Student'" size="md" />
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $submission->student->name ?? 'Unknown student' }}</p>
-                            <p class="truncate text-xs text-slate-500 dark:text-slate-400">{{ $submission->assignment->title ?? 'Assignment' }}</p>
+                            <p class="truncate text-xs text-slate-500 dark:text-neutral-400">{{ $submission->assignment->title ?? 'Assignment' }}</p>
                         </div>
                         @if ($submission->grade !== null)
                             <x-ui.badge tone="success">{{ rtrim(rtrim(number_format((float)$submission->grade, 2), '0'), '.') }}%</x-ui.badge>
@@ -51,9 +51,9 @@
         <x-ui.card title="Upcoming exams" subtitle="Next 7 days" icon="fa-file-pen">
             <div class="space-y-3">
                 @forelse ($upcomingExams as $exam)
-                    <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-3 dark:border-slate-700 dark:bg-slate-800/50">
+                    <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 px-3.5 py-3 dark:border-neutral-700 dark:bg-neutral-800/50">
                         <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ $exam->title }}</p>
-                        <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{{ $exam->course->name ?? 'Course' }}</p>
+                        <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-neutral-400">{{ $exam->course->name ?? 'Course' }}</p>
                         <div class="mt-2.5 flex items-center gap-2">
                             <x-ui.badge tone="info">{{ optional($exam->exam_date)->format('M d, H:i') }}</x-ui.badge>
                             <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ $exam->duration }} min</span>
@@ -79,7 +79,7 @@
                                     <p class="text-[11px] text-slate-400">{{ $performance['student_count'] }} students</p>
                                 </div>
                             </div>
-                            <span class="shrink-0 text-sm font-bold text-slate-700 dark:text-slate-200">
+                            <span class="shrink-0 text-sm font-bold text-slate-700 dark:text-neutral-200">
                                 {{ $performance['average_grade'] ? number_format($performance['average_grade'], 1).'%' : 'No data' }}
                             </span>
                         </div>
@@ -101,7 +101,7 @@
                     ['teacher.resources.index', 'fa-folder-open', 'Resources'],
                     ['timetable.index', 'fa-calendar-days', 'Timetable'],
                 ] as [$route, $icon, $label])
-                    <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-200">
+                    <a href="{{ route($route) }}" class="surface-hover group flex flex-col items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/50 px-2 py-4 text-xs font-semibold text-slate-700 dark:border-neutral-700 dark:bg-neutral-800/40 dark:text-neutral-200">
                         <span class="icon-tile h-10 w-10 text-sm transition group-hover:scale-105"><i class="fas {{ $icon }}"></i></span>
                         <span class="text-center">{{ $label }}</span>
                     </a>

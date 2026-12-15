@@ -1,4 +1,4 @@
-﻿@php
+@php
     $completion = $totalAssignments > 0 ? round(($graded / max($totalAssignments, 1)) * 100, 1) : 0;
 @endphp
 
@@ -51,20 +51,20 @@
             <x-ui.card title="Grading summary" icon="fa-ranking-star">
                 <div class="space-y-4">
                     <div>
-                        <div class="mb-1 flex items-center justify-between text-xs text-slate-500"><span>Assignment average</span><span class="font-semibold text-slate-700 dark:text-slate-200">{{ $assignmentAverage ? number_format($assignmentAverage,1).'%' : '?' }}</span></div>
+                        <div class="mb-1 flex items-center justify-between text-xs text-slate-500"><span>Assignment average</span><span class="font-semibold text-slate-700 dark:text-neutral-200">{{ $assignmentAverage ? number_format($assignmentAverage,1).'%' : '?' }}</span></div>
                         <x-ui.progress :value="$assignmentAverage ?? 0" :max="100" />
                     </div>
                     <div>
-                        <div class="mb-1 flex items-center justify-between text-xs text-slate-500"><span>Exam average</span><span class="font-semibold text-slate-700 dark:text-slate-200">{{ $examAverage ? number_format($examAverage,1).'%' : '?' }}</span></div>
+                        <div class="mb-1 flex items-center justify-between text-xs text-slate-500"><span>Exam average</span><span class="font-semibold text-slate-700 dark:text-neutral-200">{{ $examAverage ? number_format($examAverage,1).'%' : '?' }}</span></div>
                         <x-ui.progress :value="$examAverage ?? 0" :max="100" />
                     </div>
                 </div>
                 <div class="mt-4 grid grid-cols-2 gap-3 text-center">
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-neutral-800/60">
                         <p class="text-lg font-bold text-slate-900 dark:text-white">{{ $graded }}/{{ $totalAssignments }}</p>
                         <p class="text-[11px] text-slate-500">Assignments graded</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 dark:bg-neutral-800/60">
                         <p class="text-lg font-bold text-slate-900 dark:text-white">{{ $examResultsCount }}/{{ $totalExams }}</p>
                         <p class="text-[11px] text-slate-500">Exam results</p>
                     </div>
@@ -74,7 +74,7 @@
             <x-ui.card title="Export data" subtitle="Download CSV files" icon="fa-download" class="print:hidden">
                 <div class="space-y-2">
                     @foreach ([['exports.users', 'Users', 'fa-users'], ['exports.invoices', 'Invoices', 'fa-file-invoice'], ['exports.payments', 'Payments', 'fa-receipt']] as [$route, $label, $icon])
-                        <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+                        <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800">
                             <i class="fas {{ $icon }} text-xs text-slate-400"></i>
                             {{ $label }}
                             <i class="fas fa-arrow-down ml-auto text-[10px] text-slate-400"></i>

@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Timetable"
         subtitle="Class schedules and session times."
@@ -30,8 +30,8 @@
                         <tr>
                             <td class="text-sm font-semibold text-slate-900 dark:text-white">{{ $t->day_of_week }}</td>
                             <td class="text-xs text-slate-500">{{ \Illuminate\Support\Str::of($t->start_time)->limit(5, '') }} – {{ \Illuminate\Support\Str::of($t->end_time)->limit(5, '') }}</td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $t->class->name ?? 'N/A' }}</td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $t->course->name ?? '—' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $t->class->name ?? 'N/A' }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $t->course->name ?? '—' }}</td>
                             <td class="text-xs text-slate-500">{{ $t->room ?: '—' }}</td>
                             @if (in_array(auth()->user()->role, ['admin', 'superadmin']))
                                 <td class="text-right">

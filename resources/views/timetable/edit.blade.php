@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Edit timetable entry"
         subtitle="Update the schedule details."
@@ -46,7 +46,7 @@
                     <x-ui.input name="start_time" type="time" label="Start time" :value="old('start_time', \Illuminate\Support\Str::of($timetable->start_time)->limit(5, ''))" required />
                     <x-ui.input name="end_time" type="time" label="End time" :value="old('end_time', \Illuminate\Support\Str::of($timetable->end_time)->limit(5, ''))" required />
                 </div>
-                <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                     <x-ui.button :href="route('timetable.index')" variant="secondary">Cancel</x-ui.button>
                     <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Update entry</x-ui.button>
                 </div>

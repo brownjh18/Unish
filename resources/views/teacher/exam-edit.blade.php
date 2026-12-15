@@ -23,11 +23,11 @@
                         <x-ui.input name="duration" type="number" min="30" max="480" label="Duration (minutes)" :value="$exam->duration" required />
                     </div>
 
-                    <div class="border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="border-t border-slate-100 pt-5 dark:border-neutral-800">
                         @include('teacher.partials.question-builder', ['questions' => $exam->assessmentQuestions, 'name' => 'questions', 'locked' => $exam->assessmentAttempts()->exists()])
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.exams.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -38,15 +38,15 @@
         <x-ui.card title="Exam snapshot" icon="fa-circle-info">
             <div class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Course</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Course</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $exam->course->name ?? 'N/A' }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Results</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Results</span>
                     <x-ui.badge tone="accent">{{ $exam->results()->count() }}</x-ui.badge>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Duration</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Duration</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $exam->duration }} min</span>
                 </div>
             </div>

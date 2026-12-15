@@ -16,7 +16,7 @@
     <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div class="space-y-6 xl:col-span-2">
             <x-ui.card title="Instructions" icon="fa-circle-info">
-                <div class="prose-sm max-w-none whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <div class="prose-sm max-w-none whitespace-pre-line text-sm leading-relaxed text-slate-600 dark:text-neutral-300">
                     {{ $assignment->description ?: 'No instructions provided.' }}
                 </div>
                 @if ($assignment->file_path)
@@ -24,7 +24,7 @@
                         $instructionExt = pathinfo($assignment->file_path, PATHINFO_EXTENSION);
                         $instructionName = 'instruction-'.\Illuminate\Support\Str::slug($assignment->title ?? 'assignment', '-').'-'.optional($assignment->created_at)->format('Y-m-d').($instructionExt ? '.'.$instructionExt : '');
                     @endphp
-                    <div class="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+                    <div class="mt-4 border-t border-slate-100 pt-4 dark:border-neutral-800">
                         <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Instruction attachment</p>
                         <p class="mt-1 truncate text-sm font-semibold text-slate-900 dark:text-white" title="{{ $instructionName }}">{{ $instructionName }}</p>
                         <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -53,12 +53,12 @@
                 @endif
 
                 @if ($submission && count($submission->fileRecords()) > 0)
-                    <div class="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
+                    <div class="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-neutral-700 dark:bg-neutral-800/50">
                         <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Submitted files</p>
                         <div class="mt-2 space-y-2">
                             @foreach ($submission->fileRecords() as $fi => $sf)
                                 @php $ext = pathinfo($sf['path'], PATHINFO_EXTENSION); @endphp
-                                <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-900">
+                                <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900">
                                     <p class="min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-white" title="{{ $sf['original_name'] }}">{{ $sf['original_name'] }}</p>
                                     <div class="flex items-center gap-2">
                                         <a href="{{ route('submissions.view', [$submission, 'i' => $fi]) }}" target="_blank" class="btn btn-secondary btn-sm" onclick="var _f=window.openSubmissionViewer;if(typeof _f==='function'){event.preventDefault();try{_f(@js(route('submissions.view', [$submission, 'i' => $fi])), @js(route('submissions.download', [$submission, 'i' => $fi])), @js($ext), @js($sf['original_name']));}catch(_e){window.open(this.href,'_blank');}}"><i class="fas fa-eye mr-1"></i>View</a>
@@ -116,7 +116,7 @@
                                 $selected = $resp?->option_id;
                                 $isText = ($q->type ?? 'objective') === 'text';
                             @endphp
-                            <div class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+                            <div class="rounded-xl border border-slate-200 p-4 dark:border-neutral-700">
                                 <p class="text-sm font-semibold text-slate-900 dark:text-white">{{ $qi+1 }}. {{ $q->question }} <span class="text-xs font-normal text-slate-400">({{ rtrim(rtrim(number_format((float)$q->points,2),'0'),'.') }} pt{{ $isText ? ' ? Typed answer' : '' }})</span></p>
                                 @if ($isText)
                                     <div class="mt-3">
@@ -129,10 +129,10 @@
                                     <div class="mt-3 space-y-2">
                                         @foreach ($q->options as $opt)
                                             @php $isSel = (int)$selected === (int)$opt->id; $isCor = (bool)$opt->is_correct; @endphp
-                                            <label class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ $attemptDone ? ($isCor ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10' : ($isSel ? 'border-rose-300 bg-rose-50 dark:border-rose-500/30 dark:bg-rose-500/10' : 'border-slate-200 dark:border-slate-700')) : 'border-slate-200 dark:border-slate-700' }}">
+                                            <label class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm {{ $attemptDone ? ($isCor ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-500/30 dark:bg-emerald-500/10' : ($isSel ? 'border-rose-300 bg-rose-50 dark:border-rose-500/30 dark:bg-rose-500/10' : 'border-slate-200 dark:border-neutral-700')) : 'border-slate-200 dark:border-neutral-700' }}">
                                                 <input type="radio" name="answers[{{ $q->id }}]" value="{{ $opt->id }}" {{ $isSel ? 'checked' : '' }} {{ $attemptDone || ! $assignment->acceptsSubmissions() ? 'disabled' : '' }}>
                                                 <span class="font-semibold text-slate-500">{{ $opt->label }}.</span>
-                                                <span class="text-slate-700 dark:text-slate-200">{{ $opt->option_text }}</span>
+                                                <span class="text-slate-700 dark:text-neutral-200">{{ $opt->option_text }}</span>
                                                 @if ($attemptDone && $isCor)
                                                     <span class="ml-auto text-xs font-semibold text-emerald-600">Correct</span>
                                                 @elseif ($attemptDone && $isSel && ! $isCor)
@@ -159,15 +159,15 @@
         <x-ui.card title="Assignment details" icon="fa-circle-info">
             <dl class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Course</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Course</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ $assignment->course->name ?? 'N/A' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Due date</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Due date</dt>
                     <dd class="font-semibold text-slate-900 dark:text-white">{{ optional($assignment->due_date)->format('M d, Y') ?? '—' }}</dd>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <dt class="text-slate-500 dark:text-slate-400">Status</dt>
+                    <dt class="text-slate-500 dark:text-neutral-400">Status</dt>
                     <dd>
                         @if ($isGraded)
                             <x-ui.badge tone="success">Graded</x-ui.badge>
@@ -184,7 +184,7 @@
                 </div>
                 @if ($isGraded)
                     <div class="flex items-center justify-between gap-3">
-                        <dt class="text-slate-500 dark:text-slate-400">Grade</dt>
+                        <dt class="text-slate-500 dark:text-neutral-400">Grade</dt>
                         <dd class="font-display text-xl font-extrabold text-emerald-600 dark:text-emerald-400">{{ rtrim(rtrim(number_format((float)$submission->grade, 2), '0'), '.') }}%</dd>
                     </div>
                 @endif
@@ -204,7 +204,7 @@
                     <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700" onclick="window.closeSubmissionViewer()"><i class="fas fa-xmark"></i><span>Exit</span></button>
                 </div>
             </div>
-            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-slate-950"></div>
+            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-neutral-950"></div>
         </div>
     </div>
 

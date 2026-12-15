@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="Achievements"
         subtitle="Milestones and recognitions you've earned."
@@ -19,7 +19,7 @@
                     <span class="icon-tile h-11 w-11 shrink-0"><i class="fas fa-trophy"></i></span>
                     <div class="min-w-0 flex-1">
                         <p class="font-display text-lg font-bold text-slate-900 dark:text-white">{{ $achievement->title ?? $achievement->name ?? 'Achievement' }}</p>
-                        <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{{ $achievement->description ?: 'Well done on this achievement.' }}</p>
+                        <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">{{ $achievement->description ?: 'Well done on this achievement.' }}</p>
                         <p class="mt-3 text-[11px] font-medium text-slate-400">{{ optional($achievement->awarded_at ?? $achievement->created_at)->format('M d, Y') }}</p>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-﻿@php
+@php
     $schoolName = $tenant->data['school_name'] ?? 'Unnamed school';
     $isSuspended = (bool) ($tenant->data['suspended'] ?? false);
     $planKey = $tenant->data['payment_plan'] ?? null;
@@ -27,30 +27,30 @@
         <div class="space-y-6 xl:col-span-2">
             <x-ui.card title="School information" icon="fa-circle-info">
                 <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                    <div><dt class="text-slate-500 dark:text-slate-400">School name</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $schoolName }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">School level</dt><dd class="mt-1"><x-ui.badge tone="info">{{ ucfirst($tenant->school_level ?? 'secondary') }}</x-ui.badge></dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Domain</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->domain }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Status</dt><dd class="mt-1"><x-ui.badge :tone="$isSuspended ? 'danger' : 'success'" dot>{{ $isSuspended ? 'Suspended' : 'Active' }}</x-ui.badge></dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Registration payment</dt><dd class="mt-1"><x-ui.badge :tone="$tenant->hasPaidRegistrationFee() ? 'success' : 'warning'">{{ ucfirst($tenant->payment_status ?? 'unpaid') }}</x-ui.badge></dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Verification</dt><dd class="mt-1"><x-ui.badge :tone="$tenant->verification_status === 'verified' ? 'success' : ($tenant->verification_status === 'rejected' ? 'danger' : 'warning')">{{ ucfirst($tenant->verification_status ?? 'pending') }}</x-ui.badge></dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">School name</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $schoolName }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">School level</dt><dd class="mt-1"><x-ui.badge tone="info">{{ ucfirst($tenant->school_level ?? 'secondary') }}</x-ui.badge></dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Domain</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->domain }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Status</dt><dd class="mt-1"><x-ui.badge :tone="$isSuspended ? 'danger' : 'success'" dot>{{ $isSuspended ? 'Suspended' : 'Active' }}</x-ui.badge></dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Registration payment</dt><dd class="mt-1"><x-ui.badge :tone="$tenant->hasPaidRegistrationFee() ? 'success' : 'warning'">{{ ucfirst($tenant->payment_status ?? 'unpaid') }}</x-ui.badge></dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Verification</dt><dd class="mt-1"><x-ui.badge :tone="$tenant->verification_status === 'verified' ? 'success' : ($tenant->verification_status === 'rejected' ? 'danger' : 'warning')">{{ ucfirst($tenant->verification_status ?? 'pending') }}</x-ui.badge></dd></div>
                     @if ($selectedPlan)
-                        <div><dt class="text-slate-500 dark:text-slate-400">Plan</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $selectedPlan['name'] }} · Demo</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Plan</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $selectedPlan['name'] }} · Demo</dd></div>
                     @endif
                     @if ($tenant->latestRegistrationPayment)
-                        <div><dt class="text-slate-500 dark:text-slate-400">Amount paid</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->latestRegistrationPayment->currency }} {{ number_format((float) $tenant->latestRegistrationPayment->amount, 2) }}</dd></div>
-                        <div class="sm:col-span-2"><dt class="text-slate-500 dark:text-slate-400">Payment reference</dt><dd class="mt-1 font-mono text-xs text-slate-700 dark:text-slate-300">{{ $tenant->latestRegistrationPayment->reference }}</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Amount paid</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->latestRegistrationPayment->currency }} {{ number_format((float) $tenant->latestRegistrationPayment->amount, 2) }}</dd></div>
+                        <div class="sm:col-span-2"><dt class="text-slate-500 dark:text-neutral-400">Payment reference</dt><dd class="mt-1 font-mono text-xs text-slate-700 dark:text-neutral-300">{{ $tenant->latestRegistrationPayment->reference }}</dd></div>
                     @endif
-                    <div><dt class="text-slate-500 dark:text-slate-400">Created</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->created_at ? $tenant->created_at->format('M j, Y') : 'N/A' }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Last updated</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->updated_at ? $tenant->updated_at->format('M j, Y') : 'N/A' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Created</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->created_at ? $tenant->created_at->format('M j, Y') : 'N/A' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Last updated</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->updated_at ? $tenant->updated_at->format('M j, Y') : 'N/A' }}</dd></div>
                 </dl>
             </x-ui.card>
 
             <x-ui.card title="Contact information" icon="fa-address-card">
                 <dl class="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-                    <div><dt class="text-slate-500 dark:text-slate-400">Address</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['address'] ?? '—' }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Phone</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['phone'] ?? '—' }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Email</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['email'] ?? '—' }}</dd></div>
-                    <div><dt class="text-slate-500 dark:text-slate-400">Website</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['website'] ?? '—' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Address</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['address'] ?? '—' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Phone</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['phone'] ?? '—' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Email</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['email'] ?? '—' }}</dd></div>
+                    <div><dt class="text-slate-500 dark:text-neutral-400">Website</dt><dd class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $tenant->data['website'] ?? '—' }}</dd></div>
                 </dl>
             </x-ui.card>
 
@@ -85,10 +85,10 @@
             @if ($nameReq && ($nameReq['status'] ?? '') === 'pending')
                 <x-ui.card title="Name change appeal" icon="fa-file-signature">
                     <div class="space-y-3 text-sm">
-                        <div><dt class="text-slate-500 dark:text-slate-400">Current name</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $schoolName }}</dd></div>
-                        <div><dt class="text-slate-500 dark:text-slate-400">Requested name</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $nameReq['requested_name'] ?? '' }}</dd></div>
-                        <div><dt class="text-slate-500 dark:text-slate-400">Reason</dt><dd class="text-slate-700 dark:text-slate-300">{{ $nameReq['reason'] ?? '' }}</dd></div>
-                        <div><dt class="text-slate-500 dark:text-slate-400">Requested by</dt><dd class="text-slate-700 dark:text-slate-300">{{ $nameReq['requested_by_name'] ?? 'School admin' }} ? {{ !empty($nameReq['requested_at']) ? \Illuminate\Support\Carbon::parse($nameReq['requested_at'])->format('M j, Y H:i') : '' }}</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Current name</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $schoolName }}</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Requested name</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $nameReq['requested_name'] ?? '' }}</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Reason</dt><dd class="text-slate-700 dark:text-neutral-300">{{ $nameReq['reason'] ?? '' }}</dd></div>
+                        <div><dt class="text-slate-500 dark:text-neutral-400">Requested by</dt><dd class="text-slate-700 dark:text-neutral-300">{{ $nameReq['requested_by_name'] ?? 'School admin' }} ? {{ !empty($nameReq['requested_at']) ? \Illuminate\Support\Carbon::parse($nameReq['requested_at'])->format('M j, Y H:i') : '' }}</dd></div>
                         <div class="flex gap-2 pt-2">
                             <form method="POST" action="{{ route('superadmin.tenants.name-change.approve', $tenant->id) }}">
                                 @csrf

@@ -33,7 +33,7 @@
                     @foreach ($monthlyRevenue as $month)
                         @php $height = $maxRevenue > 0 ? max(4, round(($month->total / $maxRevenue) * 100)) : 4; @endphp
                         <div class="flex flex-1 flex-col items-center justify-end gap-2">
-                            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${{ number_format($month->total, 0) }}</span>
+                            <span class="text-[10px] font-semibold text-slate-500 dark:text-neutral-400">${{ number_format($month->total, 0) }}</span>
                             <div class="accent-gradient w-full rounded-t-lg transition-all duration-500" style="height: {{ $height }}%"></div>
                             <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ \Carbon\Carbon::create()->month($month->month)->format('M') }}</span>
                         </div>
@@ -50,7 +50,7 @@
                     ['admin.finance.payments', 'fa-receipt', 'Payments', 'Every payment received'],
                     ['admin.finance.analytics', 'fa-chart-pie', 'Analytics', 'Deeper financial insight'],
                 ] as [$route, $icon, $label, $description])
-                    <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-3 transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800/60">
+                    <a href="{{ route($route) }}" class="flex items-center gap-3 rounded-xl border border-slate-200 px-3.5 py-3 transition hover:bg-slate-50 dark:border-neutral-700 dark:hover:bg-neutral-800/60">
                         <span class="icon-tile h-9 w-9 text-xs"><i class="fas {{ $icon }}"></i></span>
                         <span class="min-w-0">
                             <span class="block text-sm font-semibold text-slate-900 dark:text-white">{{ $label }}</span>

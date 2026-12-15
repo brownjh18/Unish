@@ -96,10 +96,10 @@
                     @foreach ($monthly as $row)
                         <div>
                             <div class="mb-1 flex items-center justify-between text-xs">
-                                <span class="font-medium text-slate-600 dark:text-slate-300">{{ $row->month }}</span>
+                                <span class="font-medium text-slate-600 dark:text-neutral-300">{{ $row->month }}</span>
                                 <span class="font-semibold text-slate-900 dark:text-white">{{ $currency }} {{ number_format($row->total, 2) }}</span>
                             </div>
-                            <div class="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                            <div class="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
                                 <div class="h-full rounded-full bg-indigo-500" style="width: {{ max(4, ($row->total / $max) * 100) }}%"></div>
                             </div>
                         </div>

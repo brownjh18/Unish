@@ -39,7 +39,7 @@
                             <td>
                                 <x-ui.badge :tone="$fee->is_active ? 'success' : 'neutral'" dot>{{ $fee->is_active ? 'Active' : 'Inactive' }}</x-ui.badge>
                             </td>
-                            <td class="text-sm text-slate-600 dark:text-slate-300">{{ $fee->invoices_count }}</td>
+                            <td class="text-sm text-slate-600 dark:text-neutral-300">{{ $fee->invoices_count }}</td>
                             <td class="text-right">
                                 <div class="flex justify-end gap-2">
                                     <form method="POST" action="{{ route('admin.finance.fees.generate', $fee) }}">

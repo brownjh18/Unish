@@ -1,4 +1,4 @@
-﻿<x-app-layout>
+<x-app-layout>
     <x-ui.page-header
         title="System analytics"
         subtitle="Platform-wide performance, growth and school health."
@@ -24,15 +24,15 @@
         <div class="space-y-6 xl:col-span-2">
             <x-ui.card title="School status" icon="fa-chart-pie">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-neutral-800/60">
                         <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Active</p>
                         <p class="font-display mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">{{ $activeTenants ?? 0 }}</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-neutral-800/60">
                         <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Pending</p>
                         <p class="font-display mt-1 text-2xl font-extrabold text-amber-600 dark:text-amber-400">{{ $pendingTenants ?? 0 }}</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-neutral-800/60">
                         <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Suspended</p>
                         <p class="font-display mt-1 text-2xl font-extrabold text-rose-600 dark:text-rose-400">{{ $suspendedTenants ?? 0 }}</p>
                     </div>
@@ -68,10 +68,10 @@
         <div class="space-y-6">
             <x-ui.card title="User breakdown" icon="fa-users">
                 <div class="space-y-3 text-sm">
-                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Admins</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalAdmins ?? 0 }}</span></div>
-                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Teachers</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalTeachers ?? 0 }}</span></div>
-                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Students</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalStudents ?? 0 }}</span></div>
-                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-slate-400">Courses</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalCourses ?? 0 }}</span></div>
+                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-neutral-400">Admins</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalAdmins ?? 0 }}</span></div>
+                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-neutral-400">Teachers</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalTeachers ?? 0 }}</span></div>
+                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-neutral-400">Students</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalStudents ?? 0 }}</span></div>
+                    <div class="flex items-center justify-between"><span class="text-slate-500 dark:text-neutral-400">Courses</span><span class="font-semibold text-slate-900 dark:text-white">{{ $totalCourses ?? 0 }}</span></div>
                 </div>
             </x-ui.card>
 
@@ -79,11 +79,11 @@
                 <div class="space-y-3">
                     @forelse (($levelBreakdown ?? collect()) as $level)
                         <div class="flex items-center justify-between text-sm">
-                            <span class="text-slate-600 dark:text-slate-300">{{ ucfirst($level->school_level ?? 'unknown') }}</span>
+                            <span class="text-slate-600 dark:text-neutral-300">{{ ucfirst($level->school_level ?? 'unknown') }}</span>
                             <x-ui.badge tone="accent">{{ $level->total }}</x-ui.badge>
                         </div>
                     @empty
-                        <p class="text-sm text-slate-500 dark:text-slate-400">No level data available.</p>
+                        <p class="text-sm text-slate-500 dark:text-neutral-400">No level data available.</p>
                     @endforelse
                 </div>
             </x-ui.card>

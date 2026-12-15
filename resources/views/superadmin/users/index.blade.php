@@ -81,7 +81,7 @@
                                 </div>
                             </td>
                             <td><x-ui.badge :tone="$roleTone">{{ ucfirst($u->role) }}</x-ui.badge></td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ $school }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ $school }}</td>
                             <td class="text-xs text-slate-500">{{ $u->created_at?->format('M d, Y') }}</td>
                         </tr>
                     @empty
@@ -91,7 +91,7 @@
             </table>
         </div>
         @if ($users->hasPages())
-            <div class="border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:px-6">{{ $users->links() }}</div>
+            <div class="border-t border-slate-100 px-5 py-4 dark:border-neutral-800 sm:px-6">{{ $users->links() }}</div>
         @endif
     </x-ui.card>
 </x-app-layout>

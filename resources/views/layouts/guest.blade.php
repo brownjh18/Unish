@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-['Inter'] antialiased text-gray-900 dark:text-slate-100">
+    <body class="font-['Inter'] antialiased text-gray-900 dark:text-neutral-100">
         <div class="min-h-screen flex flex-col justify-center items-center px-4 py-10 bg-gradient-to-br from-slate-100 via-indigo-50 to-blue-100 dark:from-slate-950 dark:via-indigo-950 dark:to-blue-900 relative overflow-hidden transition-colors duration-200">
             <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.15),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.12),transparent_35%)] dark:bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.25),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(59,130,246,0.2),transparent_35%)]"></div>
             <div class="relative mb-8 text-center">
@@ -27,7 +27,7 @@
                     </div>
                 </a>
             </div>
-            <div class="relative w-full sm:max-w-md px-6 py-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur shadow-2xl border border-white/20 dark:border-slate-700/50 rounded-2xl">
+            <div class="relative w-full sm:max-w-md px-6 py-6 bg-white/95 dark:bg-neutral-900/95 backdrop-blur shadow-2xl border border-white/20 dark:border-neutral-700/50 rounded-2xl">
                 {{ $slot }}
             </div>
             <p class="relative mt-8 text-sm text-slate-500 dark:text-indigo-200/80">&copy; {{ date('Y') }} Unish. All rights reserved.</p>

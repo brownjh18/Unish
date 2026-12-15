@@ -36,12 +36,12 @@
                         <x-ui.input name="term" label="Term" :value="old('term', $schoolFee->term)" />
                     </div>
 
-                    <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                    <label class="flex items-center gap-2.5 text-sm text-slate-700 dark:text-neutral-200">
                         <input type="checkbox" name="is_active" value="1" class="rounded border-slate-300 text-indigo-600" @checked(old('is_active', $schoolFee->is_active))>
                         Active fee
                     </label>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.finance.fees.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-check">Update fee</x-ui.button>
                     </div>

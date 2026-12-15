@@ -25,7 +25,7 @@
                     <x-ui.badge tone="neutral">{{ $class->students_count }} students</x-ui.badge>
                 </div>
                 <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $class->name }}</h3>
-                <p class="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $class->description ?: 'No description provided.' }}</p>
+                <p class="mt-1 line-clamp-2 text-sm text-slate-500 dark:text-neutral-400">{{ $class->description ?: 'No description provided.' }}</p>
                 <div class="mt-4 flex flex-wrap gap-2">
                     @foreach ($class->streams as $stream)
                         <x-ui.badge tone="accent">{{ $stream->name }}</x-ui.badge>
@@ -34,8 +34,8 @@
                         <span class="text-[11px] text-slate-400">No streams</span>
                     @endif
                 </div>
-                <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-slate-800">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">{{ $class->courses->count() }} courses</span>
+                <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4 text-xs dark:border-neutral-800">
+                    <span class="font-semibold text-slate-500 dark:text-neutral-400">{{ $class->courses->count() }} courses</span>
                     <span class="accent-text font-semibold">Open class <i class="fas fa-arrow-right ml-1 text-[10px]"></i></span>
                 </div>
             </a>

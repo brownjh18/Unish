@@ -56,17 +56,17 @@
             </div>
 
             <div class="flex flex-wrap gap-6">
-                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-neutral-200">
                     <input type="checkbox" name="popular" value="1" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" @checked(old('popular', $plan->popular))>
                     Mark as popular
                 </label>
-                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-200">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700 dark:text-neutral-200">
                     <input type="checkbox" name="active" value="1" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" @checked(old('active', $plan->exists ? $plan->active : true))>
                     Active (visible during registration)
                 </label>
             </div>
 
-            <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5 dark:border-slate-800">
+            <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5 dark:border-neutral-800">
                 <x-ui.button :href="route('superadmin.plans.index')" variant="secondary">Cancel</x-ui.button>
                 <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">{{ $plan->exists ? 'Save changes' : 'Create plan' }}</x-ui.button>
             </div>

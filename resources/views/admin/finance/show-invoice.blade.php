@@ -1,4 +1,4 @@
-﻿@php
+@php
     $statusTone = ['paid' => 'success', 'pending' => 'warning', 'unpaid' => 'warning', 'overdue' => 'danger', 'cancelled' => 'neutral'];
     $paid = $invoice->payments->where('status', 'completed')->sum('amount');
     $balance = max(0, $invoice->amount - $paid);
@@ -23,8 +23,8 @@
                         <x-ui.avatar :name="$invoice->student->name ?? 'Student'" size="lg" />
                         <div>
                             <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">{{ $invoice->student->name ?? 'N/A' }}</h2>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">{{ $invoice->student->email ?? '' }}</p>
-                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ $invoice->description }}</p>
+                            <p class="text-xs text-slate-500 dark:text-neutral-400">{{ $invoice->student->email ?? '' }}</p>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-neutral-300">{{ $invoice->description }}</p>
                         </div>
                     </div>
                     <div class="text-right">
@@ -35,15 +35,15 @@
                 </div>
 
                 <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-neutral-800/60">
                         <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Due</p>
                         <p class="mt-1 text-sm font-bold text-slate-900 dark:text-white">{{ optional($invoice->due_date)->format('M d, Y') }}</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-neutral-800/60">
                         <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Paid</p>
                         <p class="mt-1 text-sm font-bold text-emerald-600 dark:text-emerald-400">${{ number_format($paid, 2) }}</p>
                     </div>
-                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-slate-800/60">
+                    <div class="rounded-xl bg-slate-50 px-3 py-3 text-center dark:bg-neutral-800/60">
                         <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Balance</p>
                         <p class="mt-1 text-sm font-bold {{ $balance > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">${{ number_format($balance, 2) }}</p>
                     </div>
@@ -54,7 +54,7 @@
                 </div>
 
                 @if (! empty($invoice->items))
-                    <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+                    <div class="mt-5 overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-700">
                         <table class="table-premium">
                             <thead><tr><th>Item</th><th class="text-right">Amount</th></tr></thead>
                             <tbody>

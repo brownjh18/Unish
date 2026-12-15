@@ -36,7 +36,7 @@
                             </td>
                             <td class="text-xs text-slate-500">#{{ $payment->invoice_id }}</td>
                             <td class="text-sm font-bold text-slate-900 dark:text-white">${{ number_format($payment->amount, 2) }}</td>
-                            <td class="text-xs capitalize text-slate-600 dark:text-slate-300">{{ str_replace('_', ' ', $payment->payment_method ?: '—') }}</td>
+                            <td class="text-xs capitalize text-slate-600 dark:text-neutral-300">{{ str_replace('_', ' ', $payment->payment_method ?: '—') }}</td>
                             <td><x-ui.badge :tone="$statusTone[$payment->status] ?? 'neutral'">{{ ucfirst($payment->status) }}</x-ui.badge></td>
                             <td class="text-right text-xs text-slate-500">{{ $payment->created_at?->format('M d, Y') }}</td>
                         </tr>

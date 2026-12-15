@@ -42,7 +42,7 @@
                             </td>
                             <td><x-ui.badge :tone="$typeTone[$scale->scale_type] ?? 'neutral'">{{ ucfirst($scale->scale_type) }}</x-ui.badge></td>
                             <td><span class="font-display text-lg font-extrabold text-slate-900 dark:text-white">{{ $scale->grade }}</span></td>
-                            <td class="text-xs text-slate-600 dark:text-slate-300">{{ number_format($scale->min_score, 1) }} – {{ number_format($scale->max_score, 1) }}</td>
+                            <td class="text-xs text-slate-600 dark:text-neutral-300">{{ number_format($scale->min_score, 1) }} – {{ number_format($scale->max_score, 1) }}</td>
                             <td>
                                 @if ($scale->is_default)
                                     <x-ui.badge tone="success" dot>Default</x-ui.badge>

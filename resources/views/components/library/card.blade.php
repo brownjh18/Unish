@@ -13,9 +13,9 @@
     $icon = $isVideo ? 'fa-film' : ($isImage ? 'fa-image' : ($isPdf ? 'fa-file-pdf' : (in_array($ext,['doc','docx']) ? 'fa-file-word' : (in_array($ext,['xls','xlsx']) ? 'fa-file-excel' : (in_array($ext,['ppt','pptx']) ? 'fa-file-powerpoint' : 'fa-file-lines')))));
 @endphp
 
-<div class="group relative flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 overflow-hidden">
+<div class="group relative flex flex-col rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 overflow-hidden">
     <a href="{{ $href }}" class="block">
-        <div class="relative aspect-[3/4] overflow-hidden bg-slate-100 dark:bg-slate-800" data-cover-root data-type="{{ $isVideo ? 'video' : ($isImage ? 'image' : ($isPdf ? 'pdf' : ($isOffice ? 'office' : 'file'))) }}" data-src="{{ $fileUrl }}" data-title="{{ e($resource->title) }}">
+        <div class="relative aspect-[3/4] overflow-hidden bg-slate-100 dark:bg-neutral-800" data-cover-root data-type="{{ $isVideo ? 'video' : ($isImage ? 'image' : ($isPdf ? 'pdf' : ($isOffice ? 'office' : 'file'))) }}" data-src="{{ $fileUrl }}" data-title="{{ e($resource->title) }}">
             @if ($isImage && $fileUrl)
                 <img src="{{ $fileUrl }}" alt="{{ $resource->title }}" class="h-full w-full object-cover" loading="lazy">
             @elseif ($isVideo && $fileUrl)
@@ -68,13 +68,13 @@
             <x-ui.badge :tone="$resource->is_global ? 'violet' : 'accent'" size="sm">{{ $resource->is_global ? 'Global' : 'School' }}</x-ui.badge>
         </div>
         <a href="{{ $href }}" class="mt-1 font-display text-base font-bold text-slate-900 dark:text-white line-clamp-2 hover:underline">{{ $resource->title }}</a>
-        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">{{ $resource->description ?: 'No description provided.' }}</p>
+        <p class="mt-1 text-xs text-slate-500 dark:text-neutral-400 line-clamp-2">{{ $resource->description ?: 'No description provided.' }}</p>
         <div class="mt-auto pt-3 flex items-center justify-between text-xs text-slate-400">
             <span class="truncate">{{ $resource->uploader->name ?? '?' }}</span>
             <a href="{{ $href }}" class="font-semibold accent-text shrink-0">Open <i class="fas fa-arrow-right text-[10px]"></i></a>
         </div>
         @if($showActions)
-            <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+            <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3 dark:border-neutral-800">
                 {{ $slot }}
             </div>
         @endif

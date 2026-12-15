@@ -39,7 +39,7 @@
                             </div>
                     <x-ui.textarea name="description" label="Description" :value="$resource->description" :rows="4" />
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('teacher.resources.index')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -50,15 +50,15 @@
         <x-ui.card title="Resource snapshot" icon="fa-circle-info">
             <div class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Category</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Category</span>
                     <x-ui.badge tone="accent">{{ $resource->category ?: 'Uncategorised' }}</x-ui.badge>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Type</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Type</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $resource->file_type ?: '—' }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Uploaded</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Uploaded</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $resource->created_at?->format('M d, Y') }}</span>
                 </div>
             </div>

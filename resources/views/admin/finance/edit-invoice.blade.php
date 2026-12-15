@@ -23,7 +23,7 @@
                         <x-ui.select name="status" label="Status" :options="['pending' => 'Pending', 'unpaid' => 'Unpaid', 'paid' => 'Paid', 'overdue' => 'Overdue', 'cancelled' => 'Cancelled']" :selected="$invoice->status" required />
                     </div>
 
-                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+                    <div class="flex justify-end gap-2 border-t border-slate-100 pt-5 dark:border-neutral-800">
                         <x-ui.button :href="route('admin.finance.invoices')" variant="secondary">Cancel</x-ui.button>
                         <x-ui.button type="submit" variant="primary" icon="fa-floppy-disk">Save changes</x-ui.button>
                     </div>
@@ -34,15 +34,15 @@
         <x-ui.card title="Invoice snapshot" icon="fa-circle-info">
             <div class="space-y-3 text-sm">
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Student</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Student</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $invoice->student->name ?? 'N/A' }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Created</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Created</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $invoice->created_at?->format('M d, Y') }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-3">
-                    <span class="text-slate-500 dark:text-slate-400">Payments</span>
+                    <span class="text-slate-500 dark:text-neutral-400">Payments</span>
                     <span class="font-semibold text-slate-900 dark:text-white">{{ $invoice->payments()->count() }}</span>
                 </div>
             </div>

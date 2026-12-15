@@ -33,13 +33,13 @@
                             Your browser does not support video playback.
                         </video>
                     @elseif ($isImage)
-                        <div id="resourceViewerFrame" class="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex items-center justify-center"><img src="{{ $fileUrl }}" alt="{{ $resource->title }}" class="min-h-[75vh] w-full object-contain"></div>
+                        <div id="resourceViewerFrame" class="overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-700 bg-slate-50 dark:bg-neutral-900 flex items-center justify-center"><img src="{{ $fileUrl }}" alt="{{ $resource->title }}" class="min-h-[75vh] w-full object-contain"></div>
                     @elseif ($isPdf)
-                        <iframe id="resourceViewerFrame" src="{{ $fileUrl }}#toolbar=0" class="min-h-[75vh] w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white" title="{{ $resource->title }}"></iframe>
+                        <iframe id="resourceViewerFrame" src="{{ $fileUrl }}#toolbar=0" class="min-h-[75vh] w-full rounded-xl border border-slate-200 dark:border-neutral-700 bg-white" title="{{ $resource->title }}"></iframe>
                     @elseif ($isOffice)
-                        <iframe id="resourceViewerFrame" src="{{ $officePdfUrl }}#toolbar=1&navpanes=0" class="min-h-[75vh] w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white" title="{{ $resource->title }}"></iframe>
+                        <iframe id="resourceViewerFrame" src="{{ $officePdfUrl }}#toolbar=1&navpanes=0" class="min-h-[75vh] w-full rounded-xl border border-slate-200 dark:border-neutral-700 bg-white" title="{{ $resource->title }}"></iframe>
                     @else
-                        <iframe id="resourceViewerFrame" src="{{ $fileUrl }}" class="min-h-[70vh] w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white" title="{{ $resource->title }}"></iframe>
+                        <iframe id="resourceViewerFrame" src="{{ $fileUrl }}" class="min-h-[70vh] w-full rounded-xl border border-slate-200 dark:border-neutral-700 bg-white" title="{{ $resource->title }}"></iframe>
                     @endif
                 @else
                     <x-ui.empty-state icon="fa-file-circle-xmark" title="No file" message="This resource has no file attached." />
@@ -47,18 +47,18 @@
             </x-ui.card>
 
             <x-ui.card title="About this resource" icon="fa-circle-info">
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ $resource->description ?: 'No description provided.' }}</p>
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-300">{{ $resource->description ?: 'No description provided.' }}</p>
             </x-ui.card>
         </div>
 
         <div class="space-y-6">
             <x-ui.card title="Resource details" icon="fa-tag">
                 <dl class="space-y-3 text-sm">
-                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Category</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $resource->category ?: '?' }}</dd></div>
-                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Source</dt><dd><x-ui.badge :tone="$resource->is_global ? 'violet' : 'accent'" size="sm">{{ $resource->is_global ? 'Super Admin' : 'School' }}</x-ui.badge></dd></div>
-                    @if($resource->target_school_level)<div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Level</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ ucfirst($resource->target_school_level) }}</dd></div>@endif
-                    @if ($resource->file_type)<div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Type</dt><dd class="font-semibold text-slate-900 dark:text-white text-right break-all">{{ $resource->file_type }}</dd></div>@endif
-                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-slate-400">Uploaded by</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $resource->uploader->name ?? '?' }}</dd></div>
+                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Category</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $resource->category ?: '?' }}</dd></div>
+                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Source</dt><dd><x-ui.badge :tone="$resource->is_global ? 'violet' : 'accent'" size="sm">{{ $resource->is_global ? 'Super Admin' : 'School' }}</x-ui.badge></dd></div>
+                    @if($resource->target_school_level)<div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Level</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ ucfirst($resource->target_school_level) }}</dd></div>@endif
+                    @if ($resource->file_type)<div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Type</dt><dd class="font-semibold text-slate-900 dark:text-white text-right break-all">{{ $resource->file_type }}</dd></div>@endif
+                    <div class="flex items-center justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Uploaded by</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ $resource->uploader->name ?? '?' }}</dd></div>
                 </dl>
             </x-ui.card>
         </div>

@@ -20,15 +20,15 @@
                     <x-ui.badge :tone="$course->is_compulsory ? 'amber' : 'neutral'">{{ $course->is_compulsory ? 'Core' : 'Elective' }}</x-ui.badge>
                 </div>
                 <h3 class="font-display mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ $course->name }}</h3>
-                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
-                <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-slate-400">{{ $course->description ?: 'No description provided.' }}</p>
+                <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">{{ $course->teacher->name ?? 'No teacher assigned' }}</p>
+                <p class="mt-2 line-clamp-2 text-sm text-slate-500 dark:text-neutral-400">{{ $course->description ?: 'No description provided.' }}</p>
 
                 <div class="mt-4 flex items-center gap-2">
                     <x-ui.badge tone="violet">{{ $course->assignments->count() }} assignments</x-ui.badge>
                     <span class="text-[11px] text-slate-400">{{ $course->schoolClass->name ?? '' }}</span>
                 </div>
 
-                <div class="mt-auto flex items-center justify-end border-t border-slate-100 pt-4 dark:border-slate-800">
+                <div class="mt-auto flex items-center justify-end border-t border-slate-100 pt-4 dark:border-neutral-800">
                     <span class="text-xs font-semibold accent-text">Open course <i class="fas fa-arrow-right ml-1 text-[10px]"></i></span>
                 </div>
             </a>

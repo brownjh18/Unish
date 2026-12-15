@@ -25,10 +25,10 @@
                                 <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">{{ $tenant->school_name }}</h3>
                                 <x-ui.badge tone="warning" dot>Pending verification</x-ui.badge>
                             </div>
-                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            <p class="mt-1 text-sm text-slate-500 dark:text-neutral-400">
                                 {{ ucfirst($tenant->school_level ?? 'school') }} · {{ $tenant->school_category ?? 'general' }} · registered {{ $tenant->created_at?->diffForHumans() }}
                             </p>
-                            <div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400 sm:grid-cols-2">
+                            <div class="mt-3 grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs text-slate-500 dark:text-neutral-400 sm:grid-cols-2">
                                 <p><i class="fas fa-globe mr-1.5 text-slate-400"></i>{{ $tenant->domain ?: 'No domain' }}</p>
                                 <p><i class="fas fa-envelope mr-1.5 text-slate-400"></i>{{ $data['email'] ?? 'No email' }}</p>
                                 <p><i class="fas fa-phone mr-1.5 text-slate-400"></i>{{ $data['phone'] ?? 'No phone' }}</p>

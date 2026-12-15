@@ -39,7 +39,7 @@
                 <table class="table-premium">
                     <thead>
                         <tr>
-                            <th class="sticky left-0 z-10 bg-slate-50/95 dark:bg-slate-950/95">Student</th>
+                            <th class="sticky left-0 z-10 bg-slate-50/95 dark:bg-neutral-950/95">Student</th>
                             @foreach ($assignments as $assignment)
                                 <th class="text-center">{{ Str::limit($assignment->title, 16) }}</th>
                             @endforeach
@@ -53,7 +53,7 @@
                                 $average = $grades->count() ? $grades->avg() : null;
                             @endphp
                             <tr>
-                                <td class="sticky left-0 z-10 bg-white dark:bg-slate-900">
+                                <td class="sticky left-0 z-10 bg-white dark:bg-neutral-900">
                                     <div class="flex items-center gap-2.5">
                                         <x-ui.avatar :name="$student->name" size="sm" />
                                         <span class="text-sm font-semibold text-slate-900 dark:text-white">{{ $student->name }}</span>
@@ -65,7 +65,7 @@
                                         @if ($grade !== null)
                                             <span class="font-semibold {{ $grade >= 50 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">{{ rtrim(rtrim(number_format((float)$grade, 2), '0'), '.') }}</span>
                                         @else
-                                            <span class="text-slate-300 dark:text-slate-600">—</span>
+                                            <span class="text-slate-300 dark:text-neutral-600">—</span>
                                         @endif
                                     </td>
                                 @endforeach
@@ -88,7 +88,7 @@
                 <table class="table-premium">
                     <thead>
                         <tr>
-                            <th class="sticky left-0 z-10 bg-slate-50/95 dark:bg-slate-950/95">Student</th>
+                            <th class="sticky left-0 z-10 bg-slate-50/95 dark:bg-neutral-950/95">Student</th>
                             @foreach ($exams as $exam)
                                 <th class="text-center">{{ Str::limit($exam->title, 16) }}</th>
                             @endforeach
@@ -106,7 +106,7 @@
                                 $examAvg = $examMarks->count() ? $examMarks->avg() : null;
                             @endphp
                             <tr>
-                                <td class="sticky left-0 z-10 bg-white dark:bg-slate-900">
+                                <td class="sticky left-0 z-10 bg-white dark:bg-neutral-900">
                                     <div class="flex items-center gap-2.5">
                                         <x-ui.avatar :name="$student->name" size="sm" />
                                         <span class="text-sm font-semibold text-slate-900 dark:text-white">{{ $student->name }}</span>
@@ -116,12 +116,12 @@
                                     @php $r = $examResults->get($student->id.'-'.$exam->id); @endphp
                                     <td class="text-center">
                                         @if ($r && $r->marks_obtained !== null)
-                                            <span class="font-semibold text-slate-700 dark:text-slate-200">{{ $r->marks_obtained }}/{{ $exam->total_marks ?? '?' }}</span>
+                                            <span class="font-semibold text-slate-700 dark:text-neutral-200">{{ $r->marks_obtained }}/{{ $exam->total_marks ?? '?' }}</span>
                                             @if ($r->grade)
                                                 <div class="text-[10px] text-slate-400">{{ $r->grade }}</div>
                                             @endif
                                         @else
-                                            <span class="text-slate-300 dark:text-slate-600">?</span>
+                                            <span class="text-slate-300 dark:text-neutral-600">?</span>
                                         @endif
                                     </td>
                                 @endforeach

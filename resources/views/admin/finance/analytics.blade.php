@@ -31,7 +31,7 @@
                     @foreach ($monthlyRevenue->reverse() as $month)
                         @php $height = $maxRevenue > 0 ? max(4, round(($month->total / $maxRevenue) * 100)) : 4; @endphp
                         <div class="flex flex-1 flex-col items-center justify-end gap-2">
-                            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${{ number_format($month->total, 0) }}</span>
+                            <span class="text-[10px] font-semibold text-slate-500 dark:text-neutral-400">${{ number_format($month->total, 0) }}</span>
                             <div class="accent-gradient w-full rounded-t-lg transition-all duration-500" style="height: {{ $height }}%"></div>
                             <span class="text-[10px] font-medium uppercase tracking-wide text-slate-400">{{ \Carbon\Carbon::create()->month($month->month)->format('M') }}</span>
                         </div>
@@ -45,7 +45,7 @@
                 @forelse ($paymentMethods as $method)
                     <div>
                         <div class="mb-1.5 flex items-center justify-between gap-3 text-xs">
-                            <span class="font-semibold capitalize text-slate-600 dark:text-slate-300">{{ str_replace('_', ' ', $method->payment_method ?: 'Unknown') }}</span>
+                            <span class="font-semibold capitalize text-slate-600 dark:text-neutral-300">{{ str_replace('_', ' ', $method->payment_method ?: 'Unknown') }}</span>
                             <span class="text-slate-400">${{ number_format($method->total, 0) }}</span>
                         </div>
                         <x-ui.progress :value="$method->total" :max="max($totalCollected, 1)" :hint="$method->count.' payments'" />

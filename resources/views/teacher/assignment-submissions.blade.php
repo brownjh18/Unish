@@ -57,16 +57,16 @@
                                         @if ($attempt && $attempt->responses->count())
                                             <details class="mt-1">
                                                 <summary class="cursor-pointer text-[11px] font-semibold accent-text">View answers</summary>
-                                                <div class="mt-2 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800/50">
+                                                <div class="mt-2 space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-2 dark:border-neutral-700 dark:bg-neutral-800/50">
                                                     @foreach($attempt->responses as $resp)
                                                         @php $q = $resp->question; @endphp
                                                         <div class="text-[11px]">
-                                                            <p class="font-semibold text-slate-700 dark:text-slate-200">{{ $q?->question }}</p>
+                                                            <p class="font-semibold text-slate-700 dark:text-neutral-200">{{ $q?->question }}</p>
                                                             @if(($q?->type ?? 'objective') === 'text')
-                                                                <p class="mt-0.5 whitespace-pre-wrap text-slate-600 dark:text-slate-300">{{ $resp->answer_text ?: '?' }}</p>
+                                                                <p class="mt-0.5 whitespace-pre-wrap text-slate-600 dark:text-neutral-300">{{ $resp->answer_text ?: '?' }}</p>
                                                                 <p class="text-amber-600">Typed answer ? {{ $attempt->status === 'graded' ? 'Awarded '.rtrim(rtrim(number_format((float)$resp->points_awarded,2),'0'),'.').' pt' : 'Pending review' }}</p>
                                                             @else
-                                                                <p class="text-slate-600 dark:text-slate-300">Answer: {{ $resp->option?->label ? $resp->option->label.'. '.$resp->option->option_text : '?' }} @if($resp->is_correct)<span class="text-emerald-600 font-semibold">(Correct)</span>@else<span class="text-rose-600 font-semibold">(Incorrect)</span>@endif</p>
+                                                                <p class="text-slate-600 dark:text-neutral-300">Answer: {{ $resp->option?->label ? $resp->option->label.'. '.$resp->option->option_text : '?' }} @if($resp->is_correct)<span class="text-emerald-600 font-semibold">(Correct)</span>@else<span class="text-rose-600 font-semibold">(Incorrect)</span>@endif</p>
                                                             @endif
                                                         </div>
                                                     @endforeach
@@ -83,7 +83,7 @@
                                         @foreach ($files as $fi => $sf)
                                             @php $ext = pathinfo($sf['path'], PATHINFO_EXTENSION); @endphp
                                             <div class="flex items-center gap-2">
-                                                <span class="max-w-[10rem] truncate text-[11px] font-medium text-slate-600 dark:text-slate-300" title="{{ $sf['original_name'] }}">{{ $sf['original_name'] }}</span>
+                                                <span class="max-w-[10rem] truncate text-[11px] font-medium text-slate-600 dark:text-neutral-300" title="{{ $sf['original_name'] }}">{{ $sf['original_name'] }}</span>
                                                 <a href="{{ route('submissions.view', [$submission, 'i' => $fi]) }}" target="_blank" class="text-[11px] font-semibold accent-text hover:underline" onclick="var _f=window.openSubmissionViewer;if(typeof _f==='function'){event.preventDefault();try{_f(@js(route('submissions.view', [$submission, 'i' => $fi])), @js(route('submissions.download', [$submission, 'i' => $fi])), @js($ext), @js($sf['original_name']));}catch(_e){window.open(this.href,'_blank');}}">View</a>
                                                 <a href="{{ route('submissions.download', [$submission, 'i' => $fi]) }}" class="text-[11px] font-semibold text-slate-500 hover:underline">Download</a>
                                             </div>
@@ -132,7 +132,7 @@
                     <button type="button" class="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-3 py-2 text-sm font-semibold text-white hover:bg-rose-700" onclick="window.closeSubmissionViewer()"><i class="fas fa-xmark"></i><span>Exit</span></button>
                 </div>
             </div>
-            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-slate-950"></div>
+            <div id="submission-viewer-body" class="flex-1 overflow-hidden bg-slate-100 dark:bg-neutral-950"></div>
         </div>
     </div>
 

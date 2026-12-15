@@ -45,7 +45,7 @@
             <i class="fas fa-layer-group"></i> Payment plan
         </p>
         <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Choose a plan for {{ $tenant->school_name }}</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">Select a plan below. No payment is collected in this demo.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Select a plan below. No payment is collected in this demo.</p>
     </div>
 
     <!-- Progress -->
@@ -92,7 +92,7 @@
                 @endphp
                 <label class="relative block cursor-pointer">
                     <input type="radio" name="payment_plan" value="{{ $key }}" class="peer sr-only" @checked($selectedPlan === $key)>
-                    <span class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition peer-checked:border-fuchsia-500 peer-checked:ring-2 peer-checked:ring-fuchsia-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-fuchsia-500 dark:border-slate-800 dark:bg-slate-900 dark:peer-checked:border-fuchsia-400">
+                    <span class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition peer-checked:border-fuchsia-500 peer-checked:ring-2 peer-checked:ring-fuchsia-500/20 peer-focus-visible:ring-2 peer-focus-visible:ring-fuchsia-500 dark:border-neutral-800 dark:bg-neutral-900 dark:peer-checked:border-fuchsia-400">
                         @if ($isPopular)
                             <span class="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-fuchsia-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-fuchsia-700 dark:bg-fuchsia-500/15 dark:text-fuchsia-300">
                                 <i class="fas fa-star text-[10px]"></i> Most popular
@@ -100,16 +100,16 @@
                         @endif
 
                         <span class="font-display text-lg font-extrabold text-slate-900 dark:text-white">{{ $plan['name'] }}</span>
-                        <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ $plan['tagline'] ?? '' }}</span>
+                        <span class="mt-1 text-xs text-slate-500 dark:text-neutral-400">{{ $plan['tagline'] ?? '' }}</span>
 
                         <span class="mt-4 flex items-end gap-1.5">
                             <span class="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">{{ $priceLabel }}</span>
                             @if ($price > 0)
-                                <span class="pb-1 text-xs font-medium text-slate-500 dark:text-slate-400">/ {{ $plan['period'] ?? 'term' }}</span>
+                                <span class="pb-1 text-xs font-medium text-slate-500 dark:text-neutral-400">/ {{ $plan['period'] ?? 'term' }}</span>
                             @endif
                         </span>
 
-                        <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600 dark:text-neutral-400">
                             @foreach (($plan['features'] ?? []) as $feature)
                                 <li class="flex items-start gap-2">
                                     <i class="fas fa-check mt-0.5 text-[10px] text-emerald-500"></i>
@@ -127,10 +127,10 @@
             @endforeach
         </div>
 
-        <div class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
-            <div class="flex items-start gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
+        <div class="mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-6">
+            <div class="flex items-start gap-3 rounded-2xl bg-slate-50 p-4 dark:bg-neutral-950/50">
                 <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><i class="fas fa-shield-halved text-xs"></i></span>
-                <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                <p class="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
                     After this step, your school enters the <span class="font-semibold text-slate-900 dark:text-white">superadmin review queue</span>. You'll get an email when it is verified.
                 </p>
             </div>
@@ -142,7 +142,7 @@
                 <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5"></i>
             </button>
 
-            <p class="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+            <p class="mt-4 text-center text-xs text-slate-500 dark:text-neutral-400">
                 Your data is saved. You can update the plan later from your school settings.
             </p>
         </div>

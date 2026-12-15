@@ -28,7 +28,7 @@
                                 </span>
                             </td>
                             <td class="text-xs">
-                                <p class="font-semibold text-slate-700 dark:text-slate-200">{{ $log->user->name ?? 'System' }}</p>
+                                <p class="font-semibold text-slate-700 dark:text-neutral-200">{{ $log->user->name ?? 'System' }}</p>
                                 <p class="text-slate-400">{{ $log->user->email ?? '?' }}</p>
                             </td>
                             <td class="text-xs text-slate-500">
@@ -44,7 +44,7 @@
             </table>
         </div>
         @if ($logs->hasPages())
-            <div class="border-t border-slate-100 px-5 py-4 dark:border-slate-800 sm:px-6">{{ $logs->links() }}</div>
+            <div class="border-t border-slate-100 px-5 py-4 dark:border-neutral-800 sm:px-6">{{ $logs->links() }}</div>
         @endif
     </x-ui.card>
 </x-app-layout>
