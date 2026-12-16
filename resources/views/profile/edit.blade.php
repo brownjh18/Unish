@@ -123,6 +123,9 @@
                 </div>
                 <dl class="space-y-3 text-sm">
                     <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">Role</dt><dd><x-ui.badge tone="accent">{{ ucfirst(auth()->user()->role ?? 'user') }}</x-ui.badge></dd></div>
+                    @if (auth()->user()->tenant)
+                        <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">School</dt><dd class="font-semibold text-right text-slate-900 dark:text-white">{{ auth()->user()->tenant->school_name }}</dd></div>
+                    @endif
                     @if (in_array(auth()->user()->role, ['student','teacher']))
                         @php auth()->user()->ensureStudentNumber(); @endphp
                         <div class="flex justify-between gap-3"><dt class="text-slate-500 dark:text-neutral-400">{{ auth()->user()->role === 'teacher' ? 'Staff number' : 'Student number' }}</dt><dd class="font-semibold text-slate-900 dark:text-white">{{ auth()->user()->student_number ?? '?' }}</dd></div>

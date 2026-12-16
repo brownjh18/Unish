@@ -5,13 +5,26 @@
     $rejected = ($tenant?->verification_status ?? 'pending') === 'rejected';
     $verified = $tenant?->isVerified() ?? false;
 
-    $planKey = $tenant ? ($tenant->data['payment_plan'] ?? null) : null;
-    $plan = $planKey ? config('registration.plans.'.$planKey) : null;
-    $currency = strtoupper((string) config('registration.currency', 'UGX'));
-    $price = (float) ($plan['price'] ?? 0);
-    $planLabel = $plan
-        ? ($price <= 0 ? 'Free' : $currency.' '.number_format($price, $currency === 'UGX' ? 0 : 2).' / '.($plan['period'] ?? 'term'))
+    $planKey = $tenant ? ($tenant->data['payment_plan_key'] ?? $tenant->data['payment_plan'] ?? null) : null;
+    $plans = \App\Models\Plan::registrationPlans();
+    $lookupKey = is_string($planKey) && str_contains($planKey, ':') ? explode(':', $planKey, 2)[0] : $planKey;
+    $plan = ($lookupKey && isset($plans[$lookupKey])) ? $plans[$lookupKey] : ($planKey ? (config('registration.plans.'.$lookupKey) ?: null) : null);
+
+    $currency = strtoupper((string) ($tenant?->data['payment_plan_currency'] ?? ($plan['currency'] ?? config('registration.currency', 'UGX'))));
+    $price = isset($tenant?->data['payment_plan_amount']) ? (float) $tenant->data['payment_plan_amount'] : (float) ($plan['price'] ?? 0);
+    $planYears = isset($tenant?->data['payment_plan_years']) ? (int) $tenant->data['payment_plan_years'] : null;
+    $period = (string) ($tenant?->data['payment_plan_period'] ?? ($plan['period'] ?? 'term'));
+    $periodLabel = match($period) {
+        'monthly' => 'month',
+        'annually' => 'year',
+        'multi_year' => ($planYears ? $planYears.' years' : 'multi-year'),
+        default => $period,
+    };
+    $planName = (string) ($tenant?->data['payment_plan_name'] ?? ($plan['name'] ?? 'Plan'));
+    $planLabel = $planKey
+        ? ($price <= 0 ? 'Free' : $currency.' '.number_format($price, $currency === 'UGX' ? 0 : 2).' / '.$periodLabel)
         : null;
+    $paymentPending = $tenant && $price > 0 && ! $tenant->hasPaidRegistrationFee() && ($tenant->payment_status !== 'demo');
 @endphp
 
 @section('title', 'Verification pending · Unish')
@@ -68,7 +81,7 @@
             <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg {{ $plan ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/5 text-xs' }}">
                 <i class="fas {{ $plan ? 'fa-check' : 'fa-layer-group' }}"></i>
             </span>
-            <span class="text-sm">{{ $plan ? $plan['name'].' plan selected (demo)' : 'Choose a payment plan' }}</span>
+            <span class="text-sm">{{ $plan ? $planName.' plan selected'.($paymentPending ? ' (payment pending)' : '') : 'Choose a payment plan' }}</span>
         </li>
     </ul>
 @endsection
@@ -170,7 +183,7 @@
         @elseif (! $plan)
             <div class="mt-6 rounded-2xl border border-indigo-100 bg-indigo-50 p-4 text-sm leading-relaxed text-indigo-800 dark:border-indigo-500/20 dark:bg-indigo-500/10 dark:text-indigo-200">
                 <i class="fas fa-circle-info mr-1.5"></i>
-                Choose a demo payment plan to complete your registration.
+                Choose a payment plan to complete your registration.
             </div>
             <a href="{{ route('school.plans.show') }}"
                 class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-indigo-700">
