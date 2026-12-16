@@ -90,6 +90,9 @@ class SchoolRegistrationController extends Controller
         try {
             $tenantId = Str::slug($validated['school_name']).'-'.Str::lower(Str::random(6));
 
+        // Free emails held by orphan/archived-school accounts so they can be reused.
+        $this->releaseReusableEmail($validated['admin_email']);
+
             $tenant = Tenant::create([
                 'id' => $tenantId,
                 'school_level' => $validated['school_level'],
@@ -774,5 +777,25 @@ class SchoolRegistrationController extends Controller
         }
 
         return $classes ?: ['Year 1', 'Year 2', 'Year 3'];
+    }
+    /**
+     * Free an email held only by orphan/archived-school user records.
+     */
+    private function releaseReusableEmail(string $email): void
+    {
+        $activeTenantIds = \App\Models\Tenant::query()->select('id');
+
+        $conflicts = \App\Models\User::withoutGlobalScopes()
+            ->where('email', $email)
+            ->whereNotNull('tenant_id')
+            ->whereNotIn('tenant_id', $activeTenantIds)
+            ->get(['id']);
+
+        foreach ($conflicts as $user) {
+            \Illuminate\Support\Facades\DB::table('users')->where('id', $user->id)->update([
+                'email' => 'deleted+'.$user->id.'+'.strtolower(\Illuminate\Support\Str::random(10)).'@deleted.unish.local',
+                'updated_at' => now(),
+            ]);
+        }
     }
 }

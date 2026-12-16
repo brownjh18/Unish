@@ -211,6 +211,9 @@ class SuperAdminController extends Controller
         // Create domain
         $tenant->domains()->create(['domain' => $request->domain]);
 
+        // Free emails held by orphan/archived-school accounts so they can be reused.
+        $this->releaseReusableEmail((string) $request->admin_email);
+
         // Create admin user in central database (simplified for now)
         \App\Models\User::create([
             'name' => $request->admin_first_name.' '.$request->admin_last_name,
@@ -277,7 +280,7 @@ class SuperAdminController extends Controller
         $message = 'School verified successfully. Essential functions are now active.';
         $message .= $mailed
             ? ' A confirmation email has been sent to the school email address.'
-            : ' The confirmation email could not be sent ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â please check the mail configuration.';
+            : ' The confirmation email could not be sent ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -298,7 +301,7 @@ class SuperAdminController extends Controller
         $message = 'School verification rejected.';
         $message .= $mailed
             ? ' The school email address has been notified.'
-            : ' The notification email could not be sent ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â please check the mail configuration.';
+            : ' The notification email could not be sent ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -858,4 +861,19 @@ class SuperAdminController extends Controller
         return redirect()->route('superadmin.library.index')->with('success', 'Resource deleted.');
     }
 
+    private function releaseReusableEmail(string $email): void
+    {
+        $activeTenantIds = Tenant::query()->select('id');
+        $conflicts = User::withoutGlobalScopes()
+            ->where('email', $email)
+            ->whereNotNull('tenant_id')
+            ->whereNotIn('tenant_id', $activeTenantIds)
+            ->get(['id']);
+        foreach ($conflicts as $user) {
+            \Illuminate\Support\Facades\DB::table('users')->where('id', $user->id)->update([
+                'email' => 'deleted+'.$user->id.'+'.strtolower(\Illuminate\Support\Str::random(10)).'@deleted.unish.local',
+                'updated_at' => now(),
+            ]);
+        }
+    }
 }
