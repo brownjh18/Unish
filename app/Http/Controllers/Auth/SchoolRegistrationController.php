@@ -199,7 +199,7 @@ class SchoolRegistrationController extends Controller
         return back()
             ->with('verification_email_sent', $sent)
             ->with($sent ? 'success' : 'error', $sent
-                ? 'A new verification code has been sent to '.$tenant->email.'. It expires in 30 minutes.'
+                ? 'A new verification code has been sent to '.$tenant->email.'. It expires in 5 minutes.'
                 : 'We could not send the verification code. Please check the mail configuration.');
     }
 
@@ -301,12 +301,42 @@ class SchoolRegistrationController extends Controller
             $years = (int) $m[1];
         }
 
+        $plan = $plans[$planKey] ?? null;
+        abort_unless(is_array($plan), 422, 'Selected plan is no longer available.');
+
+        $currency = strtoupper((string) ($plan['currency'] ?? config('registration.currency', 'UGX')));
+        $amount = (float) ($plan['price'] ?? 0);
+        $period = (string) ($plan['period'] ?? 'monthly');
+
+        if ($period === \App\Models\Plan::PERIOD_MULTI_YEAR) {
+            $years = max(2, (int) ($years ?: 2));
+            $manual = is_array($plan['year_prices'] ?? null) ? ($plan['year_prices'][$years] ?? $plan['year_prices'][(string) $years] ?? null) : null;
+            $amount = ($manual !== null && $manual !== '') ? (float) $manual : round($amount * $years, 2);
+        }
+
+        $amount = round(max(0, $amount), 2);
+
         $data = $tenant->data ?? [];
         $data['payment_plan'] = $selection;
         $data['payment_plan_key'] = $planKey;
+        $data['payment_plan_name'] = $plan['name'] ?? $planKey;
+        $data['payment_plan_period'] = $period;
         $data['payment_plan_years'] = $years;
+        $data['payment_plan_amount'] = $amount;
+        $data['payment_plan_currency'] = $currency;
         $data['payment_plan_selected_at'] = now()->toDateTimeString();
         $data['status'] = 'pending_verification';
+
+        // Paid plans go to Pesapal. Free/demo plans skip payment.
+        if ($amount > 0 && ! $tenant->hasPaidRegistrationFee()) {
+            $tenant->update([
+                'data' => $data,
+                'payment_status' => 'pending',
+            ]);
+
+            return redirect()->route('school.payment.show')
+                ->with('success', 'Plan selected. Complete Pesapal payment to continue.');
+        }
 
         $tenant->update([
             'data' => $data,
@@ -338,9 +368,15 @@ class SchoolRegistrationController extends Controller
                 ->with('success', 'Your registration payment is already confirmed.');
         }
 
+        $plan = $this->selectedPlanDetails($tenant);
+        if (($plan['amount'] ?? 0) <= 0) {
+            return redirect()->route('school.plans.show')
+                ->with('error', 'Select a paid plan before continuing to payment.');
+        }
+
         $payment = $this->latestPayment($tenant);
 
-        return view('auth.register-payment', compact('tenant', 'payment'));
+        return view('auth.register-payment', compact('tenant', 'payment', 'plan'));
     }
 
     /**
@@ -364,15 +400,21 @@ class SchoolRegistrationController extends Controller
                 ->with('success', 'Your registration payment is already confirmed.');
         }
 
+        $plan = $this->selectedPlanDetails($tenant);
+        if (($plan['amount'] ?? 0) <= 0) {
+            return redirect()->route('school.plans.show')
+                ->with('error', 'Select a paid plan before continuing to payment.');
+        }
+
         $payment = $this->latestPayment($tenant);
 
         // Reuse an untouched pending record, otherwise start a fresh attempt.
-        if (! $payment || $payment->tracking_id || $payment->status !== 'pending') {
+        if (! $payment || $payment->tracking_id || $payment->status !== 'pending' || (float) $payment->amount !== (float) $plan['amount'] || strtoupper((string) $payment->currency) !== strtoupper((string) $plan['currency'])) {
             $payment = RegistrationPayment::create([
                 'tenant_id' => $tenant->id,
                 'reference' => 'UNISH-'.strtoupper(Str::random(14)),
-                'amount' => config('registration.fee'),
-                'currency' => config('registration.currency', 'UGX'),
+                'amount' => $plan['amount'],
+                'currency' => $plan['currency'],
                 'status' => 'pending',
             ]);
         }
@@ -540,7 +582,7 @@ class SchoolRegistrationController extends Controller
                 return false;
             }
 
-            Mail::to($to)->send(new SchoolVerificationMail($tenant, $status, $tenant->school_name, $code, 30));
+            Mail::to($to)->send(new SchoolVerificationMail($tenant, $status, $tenant->school_name, $code, 5));
 
             return true;
         } catch (\Throwable $e) {
@@ -563,6 +605,58 @@ class SchoolRegistrationController extends Controller
         return ($tenant->data['registration_source'] ?? null) === 'self_service';
     }
 
+
+    /**
+     * Resolve the selected registration plan amount/currency for this tenant.
+     *
+     * @return array{name:string,amount:float,currency:string,period:string,years:?int,key:?string}
+     */
+    private function selectedPlanDetails(Tenant $tenant): array
+    {
+        $data = $tenant->data ?? [];
+        $key = $data['payment_plan_key'] ?? null;
+        $selection = $data['payment_plan'] ?? null;
+        $years = isset($data['payment_plan_years']) && $data['payment_plan_years'] !== null ? (int) $data['payment_plan_years'] : null;
+        $currency = strtoupper((string) ($data['payment_plan_currency'] ?? config('registration.currency', 'UGX')));
+
+        $plans = \App\Models\Plan::registrationPlans();
+        $plan = $key && isset($plans[$key]) ? $plans[$key] : null;
+
+        // Backward compatibility: older selections stored only the key/selection.
+        if (! $plan && is_string($selection) && isset($plans[$selection])) {
+            $plan = $plans[$selection];
+            $key = $selection;
+        }
+
+        $amount = isset($data['payment_plan_amount']) ? (float) $data['payment_plan_amount'] : null;
+        $period = (string) ($data['payment_plan_period'] ?? ($plan['period'] ?? 'monthly'));
+        $name = (string) ($data['payment_plan_name'] ?? ($plan['name'] ?? 'Subscription plan'));
+
+        if ($amount === null && $plan) {
+            $amount = (float) ($plan['price'] ?? 0);
+            $currency = strtoupper((string) ($plan['currency'] ?? $currency));
+            if ($period === \App\Models\Plan::PERIOD_MULTI_YEAR) {
+                $years = max(2, (int) ($years ?: 2));
+                $manual = is_array($plan['year_prices'] ?? null) ? ($plan['year_prices'][$years] ?? $plan['year_prices'][(string) $years] ?? null) : null;
+                $amount = ($manual !== null && $manual !== '') ? (float) $manual : round($amount * $years, 2);
+            }
+        }
+
+        if ($amount === null) {
+            // Legacy fallback (old flow used fixed registration fee).
+            $amount = (float) config('registration.fee', 0);
+        }
+
+        return [
+            'key' => $key,
+            'name' => $name,
+            'amount' => round(max(0, (float) $amount), 2),
+            'currency' => $currency,
+            'period' => $period,
+            'years' => $years,
+            'selection' => $selection,
+        ];
+    }
     private function latestPayment(Tenant $tenant): ?RegistrationPayment
     {
         return $tenant->latestRegistrationPayment()->first();

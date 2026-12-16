@@ -66,9 +66,9 @@
         </li>
     </ol>
 
-    <div class="mb-5 flex items-start gap-3 rounded-2xl border border-fuchsia-200 bg-fuchsia-50 px-4 py-3 text-sm text-fuchsia-800 dark:border-fuchsia-500/30 dark:bg-fuchsia-500/10 dark:text-fuchsia-300">
-        <i class="fas fa-flask mt-0.5"></i>
-        <span><strong>Demo plans.</strong> Selecting a plan saves your choice for now. Billing and checkout will be connected later — nothing is charged today.</span>
+        <div class="mb-5 flex items-start gap-3 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+        <i class="fas fa-credit-card mt-0.5"></i>
+        <span><strong>Select a plan to continue.</strong> Free plans finish setup now. Paid plans continue to secure Pesapal checkout.</span>
     </div>
 
     @error('payment_plan')
@@ -133,7 +133,8 @@
                                 @for ($years = 2; $years <= $maxYears; $years++)
                                     @php
                                         $value = $key.':'.$years.'y';
-                                        $total = $price * $years;
+                                        $manual = is_array($plan['year_prices'] ?? null) ? ($plan['year_prices'][$years] ?? $plan['year_prices'][(string)$years] ?? null) : null;
+                                        $total = ($manual !== null && $manual !== '') ? (float) $manual : ($price * $years);
                                         $totalLabel = $planCurrency.' '.number_format($total, $planCurrency === 'UGX' ? 0 : 2);
                                     @endphp
                                     <label class="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-sm transition has-[:checked]:border-fuchsia-500 has-[:checked]:bg-fuchsia-50 dark:border-neutral-700 dark:has-[:checked]:border-fuchsia-400 dark:has-[:checked]:bg-fuchsia-500/10">

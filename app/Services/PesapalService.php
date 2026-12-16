@@ -33,11 +33,16 @@ class PesapalService
 
         $this->ensureConfigured();
 
+        $planName = (string) (($tenant->data['payment_plan_name'] ?? null) ?: config('registration.description', 'Unish school registration fee'));
+        if (($tenant->data['payment_plan_period'] ?? null) === 'multi_year' && ! empty($tenant->data['payment_plan_years'])) {
+            $planName .= ' ('.$tenant->data['payment_plan_years'].' years)';
+        }
+
         return $this->submit([
             'id' => $payment->reference,
             'currency' => strtoupper($payment->currency),
             'amount' => (float) $payment->amount,
-            'description' => Str::limit((string) config('registration.description', 'Unish school registration fee'), 100),
+            'description' => Str::limit($planName, 100),
             'callback_url' => $this->callbackUrl(),
             'notification_id' => $this->ipnId(),
             'billing_address' => $this->billingAddress($tenant, $admin),

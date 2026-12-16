@@ -18,6 +18,7 @@ class Plan extends Model
         'active',
         'sort_order',
         'max_years',
+        'year_prices',
     ];
 
     protected $casts = [
@@ -27,6 +28,7 @@ class Plan extends Model
         'active' => 'boolean',
         'sort_order' => 'integer',
         'max_years' => 'integer',
+        'year_prices' => 'array',
     ];
 
     public const PERIOD_MONTHLY = 'monthly';
@@ -69,6 +71,7 @@ class Plan extends Model
                 'currency' => $plan->currency,
                 'period' => $plan->period,
                 'max_years' => $plan->max_years,
+                'year_prices' => is_array($plan->year_prices) ? $plan->year_prices : [],
                 'tagline' => $plan->tagline,
                 'features' => array_values((array) $plan->features),
                 'popular' => (bool) $plan->popular,
@@ -94,11 +97,23 @@ class Plan extends Model
     public function yearOptions(): array
     {
         $max = max(2, (int) ($this->max_years ?: 5));
+        $manual = is_array($this->year_prices) ? $this->year_prices : [];
         $options = [];
         for ($years = 2; $years <= $max; $years++) {
-            $options[$years] = round((float) $this->price * $years, 2);
+            if (isset($manual[$years]) && $manual[$years] !== '' && $manual[$years] !== null) {
+                $options[$years] = round((float) $manual[$years], 2);
+            } elseif (isset($manual[(string) $years]) && $manual[(string) $years] !== '' && $manual[(string) $years] !== null) {
+                $options[$years] = round((float) $manual[(string) $years], 2);
+            } else {
+                $options[$years] = round((float) $this->price * $years, 2);
+            }
         }
         return $options;
+    }
+
+    public function priceForYears(int $years): float
+    {
+        return (float) ($this->yearOptions()[$years] ?? round((float) $this->price * $years, 2));
     }
 
     /**

@@ -52,11 +52,44 @@ Route::middleware('auth')->group(function () {
         $user = auth()->user();
         $tenant = $user && $user->tenant_id ? \App\Models\Tenant::find($user->tenant_id) : null;
 
-        if ($tenant
-            && ($tenant->data['registration_source'] ?? null) === 'self_service'
-            && ! $tenant->isEmailVerified()) {
-            return redirect()->route('school.verification.show')
-                ->with('error', 'Confirm your school email with the 6-digit code before continuing.');
+        if ($tenant && ($tenant->data['registration_source'] ?? null) === 'self_service' && ! $tenant->isVerified()) {
+            if (! $tenant->isEmailVerified()) {
+                return redirect()->route('school.verification.show')
+                    ->with('error', 'Confirm your school email with the 6-digit code before continuing.');
+            }
+
+            $planKey = $tenant->data['payment_plan_key'] ?? $tenant->data['payment_plan'] ?? null;
+            $planAmount = isset($tenant->data['payment_plan_amount']) ? (float) $tenant->data['payment_plan_amount'] : null;
+
+            // Infer amount for older records that don't have it stored.
+            if ($planAmount === null && $planKey) {
+                $plans = \App\Models\Plan::registrationPlans();
+                $lookupKey = str_contains((string) $planKey, ':') ? explode(':', (string) $planKey, 2)[0] : (string) $planKey;
+                $plan = $plans[$lookupKey] ?? null;
+                if ($plan) {
+                    $planAmount = (float) ($plan['price'] ?? 0);
+                    $years = isset($tenant->data['payment_plan_years']) ? (int) $tenant->data['payment_plan_years'] : null;
+                    if (($plan['period'] ?? null) === \App\Models\Plan::PERIOD_MULTI_YEAR && $years) {
+                        $manual = is_array($plan['year_prices'] ?? null) ? ($plan['year_prices'][$years] ?? $plan['year_prices'][(string) $years] ?? null) : null;
+                        $planAmount = ($manual !== null && $manual !== '') ? (float) $manual : round($planAmount * $years, 2);
+                    }
+                } else {
+                    $planAmount = 0.0;
+                }
+            }
+            $planAmount = (float) ($planAmount ?? 0);
+
+            // If no plan selected yet, resume at plan selection.
+            if (! $planKey) {
+                return redirect()->route('school.plans.show')
+                    ->with('error', 'Select a plan to continue your school registration.');
+            }
+
+            // Paid plan selected but not paid: resume at payment.
+            if ($planAmount > 0 && ! $tenant->hasPaidRegistrationFee() && $tenant->payment_status !== 'demo') {
+                return redirect()->route('school.payment.show')
+                    ->with('error', 'Complete your Pesapal payment to continue registration.');
+            }
         }
 
         return view('auth.tenant-pending');

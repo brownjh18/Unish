@@ -49,7 +49,7 @@
                 <div id="max-years-wrap">
                     <label class="field-label" for="max_years">Maximum years (for “More than a year”)</label>
                     <input id="max_years" name="max_years" type="number" min="2" max="10" class="field-input" value="{{ old('max_years', $plan->max_years ?: 5) }}">
-                    <p class="mt-1 text-[11px] text-slate-400">Schools will see options from 2 years up to this number, with totaled amounts.</p>
+                    <p class="mt-1 text-[11px] text-slate-400">Schools will see options from 2 years up to this number.</p>
                     @error('max_years')<p class="field-error">{{ $message }}</p>@enderror
                 </div>
                 <div>
@@ -59,6 +59,21 @@
                 </div>
             </div>
 
+            <div id="year-prices-wrap" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-neutral-800 dark:bg-neutral-950/40">
+                <div class="mb-3">
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">Manual prices per duration (multi-year)</p>
+                    <p class="mt-1 text-[11px] text-slate-500 dark:text-neutral-400">Set the total amount for each year option. Leave blank to auto-calculate as (price per year × years).</p>
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @for ($y = 2; $y <= 10; $y++)
+                        @php $existing = is_array($plan->year_prices ?? null) ? ($plan->year_prices[$y] ?? $plan->year_prices[(string)$y] ?? '') : ''; @endphp
+                        <div class="year-price-row" data-year="{{ $y }}">
+                            <label class="field-label" for="year_price_{{ $y }}">{{ $y }} years total</label>
+                            <input id="year_price_{{ $y }}" name="year_prices[{{ $y }}]" type="number" step="0.01" min="0" class="field-input" value="{{ old('year_prices.'.$y, $existing) }}" placeholder="Auto">
+                        </div>
+                    @endfor
+                </div>
+            </div>
             <div>
                 <label class="field-label" for="features_text">Features (one per line)</label>
                 <textarea id="features_text" name="features_text" rows="7" class="field-input" placeholder="Up to 150 students&#10;Classes, streams and attendance&#10;Email support">{{ old('features_text', implode("\n", (array) ($plan->features ?? []))) }}</textarea>
@@ -88,12 +103,24 @@
             var period = document.getElementById('period');
             var wrap = document.getElementById('max-years-wrap');
             var hint = document.getElementById('price-hint');
+            var yearWrap = document.getElementById('year-prices-wrap');
+            var maxYears = document.getElementById('max_years');
             function sync() {
                 var v = period.value;
-                wrap.style.display = v === 'multi_year' ? '' : 'none';
-                hint.textContent = v === 'monthly' ? '(per month)' : (v === 'annually' ? '(per year)' : '(per year, billed by selected years)');
+                var multi = v === 'multi_year';
+                wrap.style.display = multi ? '' : 'none';
+                yearWrap.style.display = multi ? '' : 'none';
+                hint.textContent = v === 'monthly' ? '(per month)' : (v === 'annually' ? '(per year)' : '(per year, fallback for unset totals)');
+                var max = parseInt(maxYears.value || '5', 10);
+                if (isNaN(max) || max < 2) max = 2;
+                document.querySelectorAll('.year-price-row').forEach(function (row) {
+                    var y = parseInt(row.getAttribute('data-year'), 10);
+                    row.style.display = (multi && y <= max) ? '' : 'none';
+                });
             }
             period.addEventListener('change', sync);
+            maxYears.addEventListener('input', sync);
+            maxYears.addEventListener('change', sync);
             sync();
         })();
     </script>

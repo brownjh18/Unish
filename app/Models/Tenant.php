@@ -191,7 +191,7 @@ class Tenant extends Model
      * Generate a fresh verification code, store only its hash, and return the
      * plain code so it can be emailed to the school.
      */
-    public function issueEmailVerificationCode(int $minutes = 30): string
+    public function issueEmailVerificationCode(int $minutes = 5): string
     {
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 

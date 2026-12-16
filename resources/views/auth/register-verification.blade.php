@@ -130,7 +130,7 @@
                     6-digit verification code
                 </label>
                 <p class="mt-1 text-xs text-slate-500 dark:text-neutral-400">
-                    Enter the code exactly as it appears in the email. It expires 30 minutes after it is sent.
+                    Enter the code exactly as it appears in the email. It expires 5 minutes after it is sent.
                 </p>
 
                 <input

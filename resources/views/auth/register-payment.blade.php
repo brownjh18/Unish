@@ -1,9 +1,18 @@
 @extends('layouts.auth')
 
 @php
-    $currency = strtoupper((string) config('registration.currency', 'UGX'));
-    $fee = (float) config('registration.fee', 0);
+    $currency = strtoupper((string) ($plan['currency'] ?? config('registration.currency', 'UGX')));
+    $fee = (float) ($plan['amount'] ?? config('registration.fee', 0));
     $feeLabel = $currency.' '.number_format($fee, $currency === 'UGX' ? 0 : 2);
+    $planName = $plan['name'] ?? 'Subscription plan';
+    $planPeriod = $plan['period'] ?? '';
+    $planYears = $plan['years'] ?? null;
+    $periodLabel = match($planPeriod) {
+        'monthly' => 'Monthly',
+        'annually' => 'Annually',
+        'multi_year' => ($planYears ? $planYears.' years' : 'Multi-year'),
+        default => ucfirst(str_replace('_',' ', (string) $planPeriod)),
+    };
     $isMock = (bool) config('services.pesapal.mock', false);
     $status = $payment?->status ?? 'unpaid';
 @endphp
@@ -48,10 +57,10 @@
 @section('content')
     <div class="mb-7">
         <p class="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-            <i class="fas fa-receipt"></i> Registration fee
+            <i class="fas fa-receipt"></i> Subscription payment
         </p>
         <h2 class="font-display mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Complete your payment</h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Your workspace is ready. Finish the payment to send it for verification.</p>
+        <p class="mt-2 text-sm text-slate-600 dark:text-neutral-400 sm:text-base">Your workspace is ready. Finish the Pesapal payment for your selected plan to send it for verification.</p>
     </div>
 
     <!-- Progress -->
@@ -126,8 +135,8 @@
 
             <dl class="mt-6 space-y-3 rounded-2xl bg-slate-50 p-5 text-sm dark:bg-neutral-950/50">
                 <div class="flex items-center justify-between gap-4">
-                    <dt class="text-slate-500 dark:text-neutral-400">Fee</dt>
-                    <dd class="font-semibold text-slate-900 dark:text-white">{{ config('registration.description', 'School registration fee') }}</dd>
+                    <dt class="text-slate-500 dark:text-neutral-400">Plan</dt>
+                    <dd class="font-semibold text-slate-900 dark:text-white">{{ $planName }} ({{ $periodLabel }})</dd>
                 </div>
                 <div class="flex items-center justify-between gap-4">
                     <dt class="text-slate-500 dark:text-neutral-400">Gateway</dt>

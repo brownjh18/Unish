@@ -280,7 +280,7 @@ class SuperAdminController extends Controller
         $message = 'School verified successfully. Essential functions are now active.';
         $message .= $mailed
             ? ' A confirmation email has been sent to the school email address.'
-            : ' The confirmation email could not be sent ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â please check the mail configuration.';
+            : ' The confirmation email could not be sent ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -301,7 +301,7 @@ class SuperAdminController extends Controller
         $message = 'School verification rejected.';
         $message .= $mailed
             ? ' The school email address has been notified.'
-            : ' The notification email could not be sent ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â please check the mail configuration.';
+            : ' The notification email could not be sent ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â please check the mail configuration.';
 
         return redirect($redirectTo)->with('success', $message);
     }
@@ -738,6 +738,8 @@ class SuperAdminController extends Controller
             'currency' => 'required|string|max:8',
             'period' => 'required|in:monthly,annually,multi_year',
             'max_years' => 'nullable|integer|min:2|max:10|required_if:period,multi_year',
+            'year_prices' => 'nullable|array',
+            'year_prices.*' => 'nullable|numeric|min:0',
             'tagline' => 'nullable|string|max:160',
             'features_text' => 'nullable|string|max:4000',
             'sort_order' => 'nullable|integer|min:0|max:999',
@@ -757,6 +759,7 @@ class SuperAdminController extends Controller
             'currency' => strtoupper($validated['currency']),
             'period' => $validated['period'],
             'max_years' => $validated['period'] === 'multi_year' ? (int) ($validated['max_years'] ?? 3) : null,
+            'year_prices' => $validated['period'] === 'multi_year' ? collect((array) ($validated['year_prices'] ?? []))->filter(fn($v) => $v !== null && $v !== '')->map(fn($v) => round((float) $v, 2))->all() : null,
             'tagline' => $validated['tagline'] ?: null,
             'features' => $features,
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
